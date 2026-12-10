@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- AURA Mobile v7.56 — lupa scanner na NF-e, sem alterar a ordem ou os dados -->
 <!-- Coleta Tablet v7.55 — correção de reenvio NF-e e falha temporária Planilhas -->
 <!-- Envio de coletas idempotente; permissões legadas preservadas; preços com contraste reforçado -->
 <!-- AURA Coleta Tablet v7.00 — proteção anti pull-to-refresh + rascunho do item em andamento -->
@@ -1339,6 +1340,24 @@ html,body{overscroll-behavior-y:none!important;}
   #retiradaLista{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 }
 </style>
+<style>
+/* v7.56 — lupa NF-e, somente localização */
+#nfeLocalBtn[hidden],#nfeLocalNext[hidden],#nfeLocalModal[hidden]{display:none!important}
+#nfeLocalBtn{flex:none;width:auto;min-width:40px;padding:0 9px;gap:5px;color:#1D9E75;border-color:rgba(29,158,117,.5);font-weight:800;font-size:11px}
+#nfeLocalBtn i{font-size:20px}#nfeLocalNext{flex:none;width:auto;min-width:36px;padding:0 6px;color:#1D9E75;font-size:11px;font-weight:900}
+@media(max-width:400px){#nfeLocalBtn span{display:none}.nfe-head{gap:6px}}
+.nfe-item.nfe-local-hit{outline:3px solid #1D9E75;outline-offset:1px;box-shadow:0 0 0 5px rgba(29,158,117,.14)}
+.nfe-local-label{background:#1D9E75;color:#fff;font-size:11px;font-weight:800;padding:7px 10px;letter-spacing:.02em}
+#nfeLocalModal{position:fixed;inset:0;z-index:100800;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));}
+.nfe-local-panel{width:min(100%,480px);max-height:100%;overflow:auto;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:15px;padding:14px;box-shadow:0 14px 40px #0005}
+.nfe-local-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:16px;font-weight:900}
+.nfe-local-camera{position:relative;height:clamp(120px,28vh,210px);background:#111;border-radius:10px;overflow:hidden;margin-bottom:10px}
+#nfeLocalVideo{width:100%;height:100%;object-fit:cover;display:block}
+.nfe-local-guide{position:absolute;inset:22% 8%;border:2px solid #1D9E75;border-radius:8px;pointer-events:none;box-shadow:0 0 0 100px #0003}
+#nfeLocalStatus{font-size:12px;font-weight:700;line-height:1.4;min-height:34px;margin-bottom:6px;color:var(--tx2)}#nfeLocalStatus.err{color:#d97706}
+.nfe-local-manual{display:flex;align-items:center;gap:6px;margin-top:9px}.nfe-local-manual input{min-width:0;flex:1;height:43px;padding:0 9px;background:var(--surf);border:1px solid var(--bds);border-radius:8px;color:var(--tx);font-size:16px}
+.nfe-local-action{height:40px;border:1px solid var(--bd);border-radius:8px;background:var(--surf);color:var(--tx);font-size:12px;font-weight:800;padding:0 12px;cursor:pointer}.nfe-local-action.primary{background:#1D9E75;color:#fff;border-color:#1D9E75}.nfe-local-action:disabled{opacity:.55;cursor:default}
+</style>
 </head>
 <body>
 
@@ -1725,6 +1744,8 @@ html,body{overscroll-behavior-y:none!important;}
         <div class="nfe-head-title">Recebimento por NF-e</div>
         <div class="nfe-head-sub" id="nfeHeadSub">Chave de acesso → produtos → validades</div>
       </div>
+      <button type="button" id="nfeLocalBtn" hidden class="nfe-head-back" onclick="nfeLocalAbrir_()" title="Localizar produto pelo código de barras" aria-label="Localizar produto pelo código de barras"><i class="ti ti-search"></i><span>Localizar</span></button>
+      <button type="button" id="nfeLocalNext" hidden class="nfe-head-back" onclick="nfeLocalProximo_()" aria-label="Próxima ocorrência"></button>
       <button class="nfe-head-back" onclick="nfeColetaNova()" title="Nova NF-e"><i class="ti ti-refresh"></i></button>
     </div>
     <div class="nfe-body" id="nfeBody"></div>
@@ -4997,14 +5018,14 @@ function nfeConcluirRecebimento_(info,confirmado){
   if(body)body.innerHTML='<div class="nfe-state"><i class="ti '+((esperaTelecon||estoqueProcessando)?'ti-hourglass':'ti-circle-check')+'" style="color:'+((esperaTelecon||estoqueProcessando)?'#B76E00':'#1D9E75')+'"></i><b>'+(esperaTelecon?'Validades confirmadas · aguardando Telecon':(estoqueProcessando?'Recebimento confirmado · atualizando estoque':'Recebimento concluído'))+'</b><div style="font-size:10px;margin-top:6px"><b>'+linhasFisicas+' de '+ck.esperadas+' linha(s)/lote(s)</b> foram confirmados fisicamente em Respostas ao formulário 1. O rascunho local só será removido agora, após esta confirmação completa.'+(esperaTelecon?' Os EANs novos serão vinculados quando entrarem no Banco AURA/Telecon.':'')+(estoqueProcessando?' O lançamento já está confirmado; a atualização da aba anual segue em segundo plano.':'')+'</div><div style="font-size:9px;margin-top:5px;color:var(--tx2)">Voltando para a coleta…</div></div>';
   var actions=document.getElementById('nfeActions');if(actions)actions.style.display='none';
   nfeLimparRascunho_();
-  _nfeColetaNota=null;
+  _nfeColetaNota=null; nfeLocalReset_();
   setTimeout(function(){nfeColetaFechar();try{if(typeof resetCodigo==='function')resetCodigo();}catch(e){}},1600);
   return true;
 }
 function nfeAbrir_(){ document.getElementById('nfeOverlay').classList.add('open'); document.body.style.overflow='hidden'; }
-function nfeColetaFechar(){ nfeAutosaveAgora_(); document.getElementById('nfeOverlay').classList.remove('open'); document.body.style.overflow=''; _nfeModoScan=false; }
-function nfeColetaNova(){ _nfeColetaNota=null; nfeRenderEntradaChave_(); }
-function nfeRenderEntradaChave_(){
+function nfeColetaFechar(){ nfeLocalReset_(); nfeAutosaveAgora_(); document.getElementById('nfeOverlay').classList.remove('open'); document.body.style.overflow=''; _nfeModoScan=false; }
+function nfeColetaNova(){ nfeLocalReset_(); _nfeColetaNota=null; nfeRenderEntradaChave_(); }
+function nfeRenderEntradaChave_(){ nfeLocalReset_();
   var dg=document.getElementById('nfeTabletDiag');if(dg){dg.className='nfe-tablet-diag';dg.innerHTML='';}
   nfeAbrir_(); document.getElementById('nfeActions').style.display='none'; document.getElementById('nfeHeadSub').textContent='Chave de acesso → produtos → validades';
   document.getElementById('nfeBody').innerHTML=nfeDraftEntradaHtml_()+'<div class="nfe-keybox"><div class="nfe-key-row"><input id="nfeKeyInput" inputmode="numeric" maxlength="44" placeholder="Digite ou cole os 44 dígitos da NF-e" onkeydown="if(event.key===\'Enter\'){event.preventDefault();nfeColetaBuscarChave(this.value)}"><button onclick="nfeColetaBuscarChave(document.getElementById(\'nfeKeyInput\').value)">BUSCAR</button></div><div class="nfe-hint">Você também pode fechar esta tela e bipar a chave diretamente com a câmera. Chaves de 44 dígitos são reconhecidas automaticamente.</div><div class="nfe-xml-box"><b style="font-size:11px">XML ainda não chegou ao Drive?</b><div class="nfe-hint" style="margin:4px 0 8px">Importe o XML como contingência. Depois podemos automatizar isso pelo e-mail que recebe as notas.</div><input type="file" accept=".xml,text/xml,application/xml" onchange="nfeColetaLerArquivoXml(this.files&&this.files[0])"></div></div>';
@@ -5433,6 +5454,7 @@ function nfeRenderNota_(){
   html+='<div class="nfe-warn"><b>Conferência:</b> nos itens com validade, confirme vínculo, setor, fabricação, validade e quantidade dos lotes. Nos itens sem controle de validade, desmarque <b>Controlar validade</b> para concluir sem criar lote. A nota só conclui após confirmar todos os itens recebidos.</div>';
   (n.itens||[]).forEach(function(it,i){html+=nfeItemHtml_(it,i);});
   document.getElementById('nfeBody').innerHTML=html;
+  nfeLocalAtualizar_();
   document.getElementById('nfeActions').style.display='block';
   nfeShelfLifeAtualizarNota_(false);
   nfeAtualizarResumoConferencia_();
@@ -7231,6 +7253,102 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
     var stamp=window._auraBancoAtualizadoEm_||'',dt=stamp?new Date(stamp):null;context+=(context?' · ':'')+(stamp?'Preço do banco atualizado em '+(dt&&!isNaN(dt.getTime())?dt.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):stamp):'Data da atualização do banco não registrada · confirme no caixa');
     return '<div class="aura-validade-price'+(eligible&&d<=10?' urgent':'')+'">'+badgeHtml(sale,promo,status,context)+'</div>';};
 })();
+</script>
+<div id="nfeLocalModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="nfeLocalTitle">
+  <div class="nfe-local-panel">
+    <div class="nfe-local-head"><span id="nfeLocalTitle"><i class="ti ti-scan"></i> Localizar na NF-e</span><button type="button" class="nfe-head-back" onclick="nfeLocalFechar_()" aria-label="Fechar localização"><i class="ti ti-x"></i></button></div>
+    <div class="nfe-local-camera"><video id="nfeLocalVideo" playsinline webkit-playsinline muted autoplay></video><div class="nfe-local-guide"></div></div>
+    <div id="nfeLocalStatus" role="status" aria-live="polite">Aponte para o código de barras.</div>
+    <button id="nfeLocalRetry" type="button" class="nfe-local-action" onclick="nfeLocalIniciar_()"><i class="ti ti-camera"></i> Ativar câmera</button>
+    <form class="nfe-local-manual" onsubmit="event.preventDefault();nfeLocalReceber_(document.getElementById('nfeLocalInput').value);">
+      <input id="nfeLocalInput" inputmode="numeric" autocomplete="off" maxlength="14" aria-label="Código de barras" placeholder="Ou digite/bipe o EAN">
+      <button type="submit" class="nfe-local-action primary">Buscar</button>
+    </form>
+    <div style="font-size:10px;color:var(--tx2);margin-top:8px">Somente localiza o item. Não altera quantidades, vínculos ou conferência.</div>
+  </div>
+</div>
+<script>
+/* AURA Mobile v7.56 — localização por EAN na NF-e (somente navegação). */
+var _nfeLocalNota=null,_nfeLocalCodigo='',_nfeLocalIdx=-1,_nfeLocalCamera=null,_nfeLocalToken=0;
+function nfeLocalEl_(id){return document.getElementById(id);}
+function nfeLocalGtin_(v){var s=String(v==null?'':v).trim();return /^(?:\d{8}|\d{12}|\d{13}|\d{14})$/.test(s)&&/[1-9]/.test(s)?s.padStart(14,'0'):'';}
+function nfeLocalMatches_(nota,code){var k=nfeLocalGtin_(code);if(!k||!nota||!Array.isArray(nota.itens))return [];var out=[];nota.itens.forEach(function(it,i){if(it&&[it.eanAura,it.cEAN,it.cEANTrib,it.gtinXmlCom,it.gtinXmlTrib,it.ean].some(function(x){return nfeLocalGtin_(x)===k;}))out.push(i);});return out;}
+function nfeLocalPendente_(it){return !!it&&!it._salvoParcial&&String(it.recebimentoStatus||'').toUpperCase()!=='NAO_RECEBIDO'&&!nfeConferenciaConfirmada_(it);}
+function nfeLocalPrimeiro_(nota,arr){var i=arr.find(function(x){return nfeLocalPendente_(nota.itens[x]);});return i===undefined?arr[0]:i;}
+function nfeLocalStatus_(s,erro){var el=nfeLocalEl_('nfeLocalStatus');if(el){el.textContent=s;el.classList.toggle('err',!!erro);}}
+function nfeLocalParar_(){
+  ++_nfeLocalToken;var c=_nfeLocalCamera;_nfeLocalCamera=null;
+  if(c){if(c.raf)cancelAnimationFrame(c.raf);try{if(c.controls)c.controls.stop();}catch(e){}try{if(c.stream)c.stream.getTracks().forEach(function(t){t.stop();});}catch(e){}}
+  var v=nfeLocalEl_('nfeLocalVideo');if(v){try{v.pause();}catch(e){}v.srcObject=null;}
+  var b=nfeLocalEl_('nfeLocalRetry');if(b)b.disabled=false;
+}
+function nfeLocalFechar_(){nfeLocalParar_();var m=nfeLocalEl_('nfeLocalModal');if(m){m.hidden=true;m.setAttribute('aria-hidden','true');}}
+function nfeLocalReset_(){nfeLocalFechar_();_nfeLocalNota=null;_nfeLocalCodigo='';_nfeLocalIdx=-1;var b=nfeLocalEl_('nfeLocalBtn'),p=nfeLocalEl_('nfeLocalNext');if(b)b.hidden=true;if(p)p.hidden=true;}
+function nfeLocalAtualizar_(){
+  var n=_nfeColetaNota,b=nfeLocalEl_('nfeLocalBtn'),p=nfeLocalEl_('nfeLocalNext');if(!b||!p)return;
+  if(!n||!n.itens||!n.itens.length||!nfeLocalEl_('nfeItem0')){nfeLocalReset_();return;}
+  if(_nfeLocalNota!==n){nfeLocalReset_();_nfeLocalNota=n;}
+  b.hidden=false;
+  var arr=nfeLocalMatches_(n,_nfeLocalCodigo),pos=arr.indexOf(_nfeLocalIdx);
+  p.hidden=arr.length<2||pos<0;p.textContent=pos<0?'':(pos+1)+'/'+arr.length+' ›';p.title='Próxima ocorrência do produto na NF-e';
+  document.querySelectorAll('#nfeBody .nfe-local-hit').forEach(function(el){el.classList.remove('nfe-local-hit');});
+  document.querySelectorAll('#nfeBody .nfe-local-label').forEach(function(el){el.remove();});
+  var card=pos>=0?nfeLocalEl_('nfeItem'+_nfeLocalIdx):null;
+  if(card){card.classList.add('nfe-local-hit');var tag=document.createElement('div');tag.className='nfe-local-label';tag.textContent='LOCALIZADO · Item '+(n.itens[_nfeLocalIdx].nItem||(_nfeLocalIdx+1))+' · '+(pos+1)+' de '+arr.length+' ocorrência(s)'+(nfeLocalPendente_(n.itens[_nfeLocalIdx])?' · Pendente':' · Já tratado');card.insertBefore(tag,card.firstChild);}
+}
+function nfeLocalIr_(i){_nfeLocalIdx=i;nfeLocalAtualizar_();var card=nfeLocalEl_('nfeItem'+i),ov=nfeLocalEl_('nfeOverlay');if(!card||!ov)return;var h=ov.querySelector('.nfe-head');var top=ov.scrollTop+card.getBoundingClientRect().top-ov.getBoundingClientRect().top-(h?h.offsetHeight:0)-10;try{ov.scrollTo({top:Math.max(0,top),behavior:'smooth'});}catch(e){ov.scrollTop=Math.max(0,top);}}
+function nfeLocalProximo_(){var n=_nfeColetaNota,arr=nfeLocalMatches_(n,_nfeLocalCodigo);if(arr.length)nfeLocalIr_(arr[(arr.indexOf(_nfeLocalIdx)+1)%arr.length]);}
+function nfeLocalReceber_(code){
+  var m=nfeLocalEl_('nfeLocalModal'),n=_nfeColetaNota;if(!m||m.hidden||n!==_nfeLocalNota)return false;
+  var s=String(code==null?'':code).trim();if(!nfeLocalGtin_(s)){nfeLocalStatus_('Leia ou digite um EAN/GTIN de produto (8, 12, 13 ou 14 dígitos).',true);return false;}
+  var arr=nfeLocalMatches_(n,s);if(!arr.length){nfeLocalStatus_('Código '+s+' não localizado nesta NF-e. Tente outro produto ou use o vínculo manual existente.',true);return false;}
+  _nfeLocalCodigo=s;var i=nfeLocalPrimeiro_(n,arr);nfeLocalFechar_();try{tocarBip();}catch(e){}try{if(navigator.vibrate)navigator.vibrate([45,25,45]);}catch(e){}nfeLocalIr_(i);return true;
+}
+function nfeLocalAbrir_(){
+  if(!_nfeColetaNota||!nfeLocalEl_('nfeItem0'))return;
+  nfeLocalAtualizar_();var m=nfeLocalEl_('nfeLocalModal');if(!m)return;
+  nfeLocalEl_('nfeLocalInput').value='';m.hidden=false;m.setAttribute('aria-hidden','false');
+  try{initAudioContext();if(audioContext&&audioContext.state==='suspended')audioContext.resume().catch(function(){});}catch(e){}
+  nfeLocalIniciar_();
+}
+async function nfeLocalIniciar_(){
+  var m=nfeLocalEl_('nfeLocalModal');if(!m||m.hidden)return;
+  nfeLocalParar_();var token=_nfeLocalToken,c={stream:null,controls:null,raf:0,last:'',lastAt:0};_nfeLocalCamera=c;
+  var video=nfeLocalEl_('nfeLocalVideo'),retry=nfeLocalEl_('nfeLocalRetry');retry.disabled=true;nfeLocalStatus_('Abrindo câmera…',false);
+  function ativo(){return _nfeLocalCamera===c&&_nfeLocalToken===token&&!m.hidden&&_nfeColetaNota===_nfeLocalNota;}
+  function ler(s){if(!ativo())return;var now=Date.now();if(s===c.last&&now-c.lastAt<1500)return;c.last=s;c.lastAt=now;nfeLocalReceber_(s);}
+  try{
+    if(typeof pararScanner==='function')pararScanner();
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Error('Câmera indisponível');
+    var stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    if(!ativo()){stream.getTracks().forEach(function(t){t.stop();});return;}
+    c.stream=stream;video.srcObject=stream;try{scannerAplicarZoomInicial_(stream);}catch(e){}await video.play();if(!ativo())return;
+    nfeLocalStatus_('Aponte para o código de barras do produto.',false);
+    var formatos=['ean_13','ean_8','upc_a','upc_e','itf','code_128','code_39'];
+    async function zxing(){
+      for(var j=0;j<15&&ativo()&&(typeof ZXingBrowser==='undefined'||!ZXingBrowser.BrowserMultiFormatReader);j++)await new Promise(function(r){setTimeout(r,200);});
+      if(!ativo())return;
+      if(typeof ZXingBrowser==='undefined'||!ZXingBrowser.BrowserMultiFormatReader)throw Error('Leitor não carregado');
+      var reader=new ZXingBrowser.BrowserMultiFormatReader();reader.timeBetweenScansMillis=150;
+      var controls=await reader.decodeFromStream(stream,video,function(result){if(result&&ativo())ler(result.getText());});
+      if(!ativo()){try{controls.stop();}catch(e){}return;}c.controls=controls;
+    }
+    if(typeof BarcodeDetector!=='undefined'&&!isIOS()){
+      try{
+        var supported=await BarcodeDetector.getSupportedFormats();if(!ativo())return;
+        var fmts=formatos.filter(function(f){return supported.indexOf(f)>=0;});if(!fmts.length)throw Error('Sem formatos');
+        var det=new BarcodeDetector({formats:fmts});
+        var canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+        var loop=async function(){if(!ativo())return;try{if(video.readyState>=2){canvas.width=video.videoWidth||640;canvas.height=video.videoHeight||480;ctx.drawImage(video,0,0);var results=await det.detect(canvas);if(!ativo())return;if(results&&results.length)ler(results[0].rawValue);}}catch(e){if(ativo())try{await zxing();}catch(err){if(ativo()){nfeLocalParar_();nfeLocalStatus_('Leitura indisponível. Digite o código ou tente a câmera novamente.',true);}}return;}if(ativo())c.raf=requestAnimationFrame(loop);};c.raf=requestAnimationFrame(loop);return;
+      }catch(e){if(!ativo())return;}
+    }
+    await zxing();
+  }catch(e){if(ativo()){nfeLocalParar_();nfeLocalStatus_('Não foi possível usar a câmera. Confira a permissão ou digite o código.',true);}}
+}
+document.addEventListener('keydown',function(e){var m=nfeLocalEl_('nfeLocalModal');if(e.key==='Escape'&&m&&!m.hidden)nfeLocalFechar_();});
+window.addEventListener('pagehide',nfeLocalFechar_);
+document.addEventListener('visibilitychange',function(){if(document.hidden){var m=nfeLocalEl_('nfeLocalModal');if(m&&!m.hidden){nfeLocalParar_();nfeLocalStatus_('Câmera pausada. Toque em Ativar câmera para continuar.',false);}}});
+console.info('[AURA] Coleta v7.56 — lupa por EAN na NF-e; ordem XML e lançamentos preservados');
 </script>
 </body>
 </html>
