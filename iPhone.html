@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- AURA Coleta iPhone v8.72.2 — câmera 2x, captura HD, foco contínuo quando suportado e vídeo sem letterbox -->
 <!-- AURA Mobile v7.56 — lupa scanner na NF-e, sem alterar a ordem ou os dados -->
 <!-- AURA Coleta v8.72.1 — correção de estrutura HTML; conferência colaborativa + lupa v7.56 preservada -->
 <!-- Coleta Individual iPhone 15 v7.54 — zoom inicial automático e aprendizado de setor -->
@@ -1339,6 +1340,25 @@ body.tarefas-hist-aberta{overflow:hidden}
 .nfe-local-action{height:40px;border:1px solid var(--bd);border-radius:8px;background:var(--surf);color:var(--tx);font-size:12px;font-weight:800;padding:0 12px;cursor:pointer}.nfe-local-action.primary{background:#1D9E75;color:#fff;border-color:#1D9E75}.nfe-local-action:disabled{opacity:.55;cursor:default}
 </style>
 <style> .nfe-live-bar{position:sticky;top:0;z-index:4;background:var(--surf,#fff);border:1px solid #238569;border-radius:10px;padding:9px 11px;margin-bottom:10px;font-size:11px;color:var(--tx,#222);box-shadow:0 2px 8px #0001}.nfe-live-state{display:block;color:var(--tx2,#666);margin:3px 0}.nfe-live-people{display:flex;gap:5px;flex-wrap:wrap}.nfe-live-person{background:#e4f4ee;color:#176a50;border-radius:12px;padding:3px 7px;font-weight:750}.nfe-live-item{font-size:10px;color:#176a50;background:#e4f4ee;padding:5px 8px;border-radius:6px;margin:4px}.nfe-live-editing{outline:2px solid #268cbe;outline-offset:-2px}.nfe-live-bar button{margin-top:7px;color:#8a5200}</style>
+<style id="aura-iphone-camera-8722">
+/* A prévia é dimensionada pela proporção real da câmera, não pela moldura. */
+#scannerView,.nfe-local-camera{overflow:hidden!important}
+#scannerView video,#nfeLocalVideo{
+  position:absolute!important;inset:auto!important;left:50%!important;top:50%!important;
+  width:var(--aura-camera-w,100%)!important;height:var(--aura-camera-h,100%)!important;
+  min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;
+  margin:0!important;padding:0!important;display:block!important;
+  object-fit:cover!important;object-position:50% 50%!important;
+  transform:translate(-50%,-50%) scale(var(--aura-preview-zoom,1))!important;
+  transform-origin:center center!important;pointer-events:none;
+}
+.aura-iphone-zoom{position:absolute;z-index:9;top:7px;right:10px;display:flex;align-items:center;gap:3px;padding:3px;background:rgba(0,0,0,.72);border:1px solid #ffffff50;border-radius:20px;color:#fff}
+.aura-iphone-zoom[hidden]{display:none!important}
+.aura-iphone-zoom button{height:30px;min-width:38px;padding:0 7px;border:0;border-radius:15px;background:transparent;color:#fff;font-size:12px;font-weight:800;touch-action:manipulation}
+.aura-iphone-zoom button[aria-pressed="true"]{background:#fff;color:#222}
+.aura-iphone-zoom button:disabled{opacity:.6}
+.aura-iphone-zoom small{font-size:9px;padding:0 4px;color:#fff;white-space:nowrap}
+</style>
 </head>
 <body>
 
@@ -1443,6 +1463,7 @@ body.tarefas-hist-aberta{overflow:hidden}
   <div class="corner bl"></div>
   <div class="corner br"></div>
   <div class="laser" id="laser"></div>
+  <div id="auraZoomMain" class="aura-iphone-zoom" hidden aria-label="Zoom da câmera"><button type="button" data-zoom="1" aria-pressed="false" onclick="scannerEscolherZoom_(false,1)">1x</button><button type="button" data-zoom="2" aria-pressed="true" onclick="scannerEscolherZoom_(false,2)">2x</button><small></small></div>
 
   <!-- Idle — irmão do scannerView, posição absolute sobre ele -->
   <div class="scan-state" id="stateIdle">
@@ -1911,25 +1932,90 @@ var _motorAtivo  = null;
 // referências para parar
 var _videoStream  = null;
 var _videoEl      = null;
-function scannerAplicarZoomInicial_(stream){
-  try{
-    var track=stream&&stream.getVideoTracks&&stream.getVideoTracks()[0];
-    if(!track||!track.getCapabilities||!track.applyConstraints)return;
-    var caps=track.getCapabilities()||{},range=caps.zoom;
-    if(!range||!isFinite(Number(range.min))||!isFinite(Number(range.max))||Number(range.max)<=Number(range.min))return;
-    var settings=track.getSettings?track.getSettings():{},current=Number(settings.zoom)||Number(range.min);
-    var target=Math.max(Number(range.min),Math.min(Number(range.max),1.5));
-    var step=Number(range.step)||0.1;
-    target=Number(range.min)+Math.round((target-Number(range.min))/step)*step;
-    target=Math.max(Number(range.min),Math.min(Number(range.max),target));
-    if(current>=target-0.04)return;
-    track.applyConstraints({advanced:[{zoom:target}]}).then(function(){
-      console.info('[AURA Scanner] Zoom inicial aplicado:',target+'x');
-    }).catch(function(err){
-      console.info('[AURA Scanner] Zoom da câmera indisponível; mantendo padrão:',String(err&&err.name||err||''));
-    });
-  }catch(e){console.info('[AURA Scanner] Zoom da câmera não exposto; mantendo padrão.');}
+// iPhone: solicitar resolução maior sem exigir um modo específico da câmera.
+function scannerCameraConstraints_(){
+  return {video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false};
 }
+function scannerEnquadrarVideo_(video){
+  if(!video||!video.parentElement)return;
+  var frame=video.parentElement,w=frame.clientWidth,h=frame.clientHeight;
+  var vw=video.videoWidth,vh=video.videoHeight;
+  if(!w||!h||!vw||!vh)return;
+  var k=Math.max(w/vw,h/vh);
+  video.style.setProperty('--aura-camera-w',Math.ceil(vw*k)+'px');
+  video.style.setProperty('--aura-camera-h',Math.ceil(vh*k)+'px');
+}
+function scannerPrepararVideo_(video){
+  if(!video)return;
+  patchVideoForIOS(video);
+  video.style.setProperty('--aura-preview-zoom','1');
+  if(!video._auraCameraLayout){
+    video._auraCameraLayout=true;
+    var fit=function(){scannerEnquadrarVideo_(video);};
+    video.addEventListener('loadedmetadata',fit);video.addEventListener('loadeddata',fit);
+    video.addEventListener('resize',fit);video.addEventListener('playing',fit);
+  }
+  scannerEnquadrarVideo_(video);
+}
+window.addEventListener('resize',function(){
+  document.querySelectorAll('#scannerView video,#nfeLocalVideo').forEach(scannerEnquadrarVideo_);
+});
+function scannerZoomBar_(video){return video&&document.getElementById(video.id==='nfeLocalVideo'?'auraZoomLocal':'auraZoomMain');}
+function scannerZoomMostrar_(video,requested,mode,actual){
+  var bar=scannerZoomBar_(video);if(!bar)return;
+  bar.hidden=false;
+  bar.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(Number(b.dataset.zoom)===requested));});
+  var label=bar.querySelector('small');
+  if(label){label.textContent=mode==='visual'?'Visual':mode==='camera'?'Câmera':mode==='requested'?'Solicitado':'';label.title=mode==='visual'?'Ampliação da prévia; leitura usa o quadro original em alta resolução.':mode==='camera'?'Zoom da câmera: '+actual.toFixed(1)+'x':'Zoom solicitado ao navegador';}
+}
+async function scannerAplicarZoomInicial_(stream,video,requested){
+  requested=Number(requested)===1?1:2;
+  if(!video||!stream)return;
+  var track=stream.getVideoTracks&&stream.getVideoTracks()[0];if(!track)return;
+  var bar=scannerZoomBar_(video),mode='visual',actual=1;
+  if(video._auraZoomBusy===stream)return;
+  video._auraZoomBusy=stream;
+  if(bar)bar.querySelectorAll('button').forEach(function(b){b.disabled=true;});
+  try{
+    var caps=track.getCapabilities?track.getCapabilities()||{}:{};
+    if(track.applyConstraints){
+      if(!video._auraFocusTried){
+        video._auraFocusTried=true;
+        if(Array.isArray(caps.focusMode)&&caps.focusMode.indexOf('continuous')>=0){
+          try{await track.applyConstraints({advanced:[{focusMode:'continuous'}]});}catch(e){}
+        }
+      }
+      var range=caps.zoom;
+      if(range&&isFinite(Number(range.min))&&isFinite(Number(range.max))&&Number(range.max)>=Number(range.min)){
+        var min=Number(range.min),max=Number(range.max),step=Number(range.step)||0;
+        var target=Math.max(min,Math.min(max,requested));
+        if(step>0)target=Math.max(min,Math.min(max,min+Math.round((target-min)/step)*step));
+        var applied=false;
+        try{await track.applyConstraints({advanced:[{zoom:target}]});applied=true;}catch(e){}
+        var setting=track.getSettings?Number((track.getSettings()||{}).zoom):NaN;
+        if(isFinite(setting)&&setting>0){actual=setting;mode='camera';}
+        else if(applied){actual=target;mode='requested';}
+      }
+    }
+  }catch(e){console.info('[AURA iPhone] Controle de câmera indisponível:',String(e&&e.name||e));}
+  finally{
+    if(video._auraZoomBusy===stream)video._auraZoomBusy=null;
+    if(video.srcObject===stream&&track.readyState!=='ended'){
+      // Se Safari não expõe zoom, ampliar apenas a prévia, mantendo todos os pixels para o ZXing.
+      var visual=Math.max(1,requested/Math.max(.01,actual));
+      video.style.setProperty('--aura-preview-zoom',String(visual));
+      if(visual>1.05)mode='visual';
+      scannerEnquadrarVideo_(video);scannerZoomMostrar_(video,requested,mode,actual);
+      if(bar)bar.querySelectorAll('button').forEach(function(b){b.disabled=false;});
+      console.info('[AURA iPhone] câmera '+requested+'x · '+mode+' · '+video.videoWidth+'x'+video.videoHeight);
+    }
+  }
+}
+function scannerEscolherZoom_(local,requested){
+  var video=local?document.getElementById('nfeLocalVideo'):document.querySelector('#scannerView video');
+  if(video&&video.srcObject)scannerAplicarZoomInicial_(video.srcObject,video,requested);
+}
+function scannerOcultarZoom_(id){var el=document.getElementById(id);if(el){el.hidden=true;el.querySelectorAll('button').forEach(function(b){b.disabled=false;});}}
 
 var _nativeLoop   = null;
 
@@ -2127,11 +2213,10 @@ async function iniciarScanner() {
   // Em iOS pulamos esse motor: o BarcodeDetector do WebKit existe mas
   // .detect() nunca retorna resultado real (bug WebKit #281848).
   if (typeof BarcodeDetector !== 'undefined' && !isIOS()) {
-    var constraints = { video: { facingMode: { ideal: 'environment' } } };
+    var constraints = scannerCameraConstraints_();
     try {
       var stream = await navigator.mediaDevices.getUserMedia(constraints);
       _videoStream = stream;
-      scannerAplicarZoomInicial_(_videoStream);
 
       // Mantém o foco automático contínuo sem fixar zoom ou distância de foco.
 
@@ -2145,7 +2230,9 @@ async function iniciarScanner() {
       wrap.appendChild(vid);
       _videoEl = vid;
       vid.srcObject = stream;
+      scannerPrepararVideo_(vid);
       await vid.play().catch(function(){});
+      scannerAplicarZoomInicial_(stream,vid,2);
 
       var formatos = ['ean_13','ean_8','code_128','code_39','upc_a','upc_e','itf'];
       var supported = await BarcodeDetector.getSupportedFormats().catch(function(){ return formatos; });
@@ -2222,14 +2309,14 @@ async function iniciarScanner() {
       // ser concedida, recebe um device "fantasma" sem deviceId real, e a
       // constraint falha silenciosamente sem nunca mostrar o popup de permissão
       // (é por isso que "Permissão de câmera" ficava travada em "prompt").
-      var zxStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } } });
+      var zxStream = await navigator.mediaDevices.getUserMedia(scannerCameraConstraints_());
       _videoStream = zxStream;
-      scannerAplicarZoomInicial_(_videoStream);
 
       videoEl.muted = true;
       videoEl.autoplay = true;
       videoEl.playsInline = true;
       videoEl.srcObject = zxStream;
+      scannerPrepararVideo_(videoEl);
       await videoEl.play().catch(function(){});
       if (videoEl.readyState < 2) {
         await new Promise(function(resolve){
@@ -2239,6 +2326,8 @@ async function iniciarScanner() {
       }
 
       // Mantém o foco automático contínuo sem fixar zoom ou distância de foco.
+
+      scannerAplicarZoomInicial_(zxStream,videoEl,2);
 
       // Agora entrega o stream já autorizado pro ZXing decodificar
       // decodeFromStream() retorna uma Promise que resolve num objeto de
@@ -2371,11 +2460,13 @@ function pararScanner() {
 
   var wrap = document.getElementById('scannerView');
   wrap.innerHTML = '';
+  scannerOcultarZoom_('auraZoomMain');
   document.getElementById('stateIdle').style.display = 'flex';
   document.getElementById('stateErro').style.display = 'none';
 }
 
 function mostrarErroScanner(msg) {
+  scannerOcultarZoom_('auraZoomMain');
   document.getElementById('erroMsg').textContent = msg;
   document.getElementById('stateErro').style.display = 'flex';
   document.getElementById('laser').style.display = 'none';
@@ -7190,11 +7281,11 @@ async function nfeHistSalvarEdicao_(idx){
     return '<div class="aura-validade-price'+(eligible&&d<=10?' urgent':'')+'">'+badgeHtml(sale,promo,status,context)+'</div>';};
 })();
 </script>
-<script>window.AURA_IPHONE15_BUILD='v7.55-nfe-reenvio-seguro-planilhas-validade-indeterminada';console.info('[AURA] Coleta iPhone 15 v7.55 — reenvio seguro e validade indeterminada');</script>
+<script>window.AURA_IPHONE15_BUILD='v8.72.2-camera-2x-hd';console.info('[AURA] Coleta iPhone 15 v7.55 — reenvio seguro e validade indeterminada');</script>
 <div id="nfeLocalModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="nfeLocalTitle">
   <div class="nfe-local-panel">
     <div class="nfe-local-head"><span id="nfeLocalTitle"><i class="ti ti-scan"></i> Localizar na NF-e</span><button type="button" class="nfe-head-back" onclick="nfeLocalFechar_()" aria-label="Fechar localização"><i class="ti ti-x"></i></button></div>
-    <div class="nfe-local-camera"><video id="nfeLocalVideo" playsinline webkit-playsinline muted autoplay></video><div class="nfe-local-guide"></div></div>
+    <div class="nfe-local-camera"><video id="nfeLocalVideo" playsinline webkit-playsinline muted autoplay></video><div class="nfe-local-guide"></div><div id="auraZoomLocal" class="aura-iphone-zoom" hidden aria-label="Zoom da câmera"><button type="button" data-zoom="1" aria-pressed="false" onclick="scannerEscolherZoom_(true,1)">1x</button><button type="button" data-zoom="2" aria-pressed="true" onclick="scannerEscolherZoom_(true,2)">2x</button><small></small></div></div>
     <div id="nfeLocalStatus" role="status" aria-live="polite">Aponte para o código de barras.</div>
     <button id="nfeLocalRetry" type="button" class="nfe-local-action" onclick="nfeLocalIniciar_()"><i class="ti ti-camera"></i> Ativar câmera</button>
     <form class="nfe-local-manual" onsubmit="event.preventDefault();nfeLocalReceber_(document.getElementById('nfeLocalInput').value);">
@@ -7214,7 +7305,7 @@ function nfeLocalPendente_(it){return !!it&&!it._salvoParcial&&String(it.recebim
 function nfeLocalPrimeiro_(nota,arr){var i=arr.find(function(x){return nfeLocalPendente_(nota.itens[x]);});return i===undefined?arr[0]:i;}
 function nfeLocalStatus_(s,erro){var el=nfeLocalEl_('nfeLocalStatus');if(el){el.textContent=s;el.classList.toggle('err',!!erro);}}
 function nfeLocalParar_(){
-  ++_nfeLocalToken;var c=_nfeLocalCamera;_nfeLocalCamera=null;
+  ++_nfeLocalToken;var c=_nfeLocalCamera;_nfeLocalCamera=null;scannerOcultarZoom_('auraZoomLocal');
   if(c){if(c.raf)cancelAnimationFrame(c.raf);try{if(c.controls)c.controls.stop();}catch(e){}try{if(c.stream)c.stream.getTracks().forEach(function(t){t.stop();});}catch(e){}}
   var v=nfeLocalEl_('nfeLocalVideo');if(v){try{v.pause();}catch(e){}v.srcObject=null;}
   var b=nfeLocalEl_('nfeLocalRetry');if(b)b.disabled=false;
@@ -7257,9 +7348,9 @@ async function nfeLocalIniciar_(){
   try{
     if(typeof pararScanner==='function')pararScanner();
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Error('Câmera indisponível');
-    var stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    var stream=await navigator.mediaDevices.getUserMedia(scannerCameraConstraints_());
     if(!ativo()){stream.getTracks().forEach(function(t){t.stop();});return;}
-    c.stream=stream;video.srcObject=stream;try{scannerAplicarZoomInicial_(stream);}catch(e){}await video.play();if(!ativo())return;
+    c.stream=stream;video.srcObject=stream;video._auraFocusTried=false;scannerPrepararVideo_(video);await video.play();if(!ativo())return;scannerAplicarZoomInicial_(stream,video,2);
     nfeLocalStatus_('Aponte para o código de barras do produto.',false);
     var formatos=['ean_13','ean_8','upc_a','upc_e','itf','code_128','code_39'];
     async function zxing(){
