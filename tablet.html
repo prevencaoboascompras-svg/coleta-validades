@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <!-- AURA Mobile v7.56 — lupa scanner na NF-e, sem alterar a ordem ou os dados -->
-<!-- AURA Coleta v8.72 — conferência colaborativa + lupa v7.56 preservada -->
 <!-- Coleta Tablet v7.55 — correção de reenvio NF-e e falha temporária Planilhas -->
 <!-- Envio de coletas idempotente; permissões legadas preservadas; preços com contraste reforçado -->
 <!-- AURA Coleta Tablet v7.00 — proteção anti pull-to-refresh + rascunho do item em andamento -->
@@ -1359,7 +1358,6 @@ html,body{overscroll-behavior-y:none!important;}
 .nfe-local-manual{display:flex;align-items:center;gap:6px;margin-top:9px}.nfe-local-manual input{min-width:0;flex:1;height:43px;padding:0 9px;background:var(--surf);border:1px solid var(--bds);border-radius:8px;color:var(--tx);font-size:16px}
 .nfe-local-action{height:40px;border:1px solid var(--bd);border-radius:8px;background:var(--surf);color:var(--tx);font-size:12px;font-weight:800;padding:0 12px;cursor:pointer}.nfe-local-action.primary{background:#1D9E75;color:#fff;border-color:#1D9E75}.nfe-local-action:disabled{opacity:.55;cursor:default}
 </style>
-<style> .nfe-live-bar{position:sticky;top:0;z-index:4;background:var(--surf,#fff);border:1px solid #238569;border-radius:10px;padding:9px 11px;margin-bottom:10px;font-size:11px;color:var(--tx,#222);box-shadow:0 2px 8px #0001}.nfe-live-state{display:block;color:var(--tx2,#666);margin:3px 0}.nfe-live-people{display:flex;gap:5px;flex-wrap:wrap}.nfe-live-person{background:#e4f4ee;color:#176a50;border-radius:12px;padding:3px 7px;font-weight:750}.nfe-live-item{font-size:10px;color:#176a50;background:#e4f4ee;padding:5px 8px;border-radius:6px;margin:4px}.nfe-live-editing{outline:2px solid #268cbe;outline-offset:-2px}.nfe-live-bar button{margin-top:7px;color:#8a5200}</style>
 </head>
 <body>
 
@@ -4826,7 +4824,7 @@ function nfeRetomarPendenteLocal_(){
   if(!d||!d.nota){mostrarToast('Não encontrei rascunho local desta NF-e. Abra o Histórico de NF-e para tentar restaurar do servidor.','warn');return;}
   if(!nfeRascunhoPertenceUsuarioAtual_(d)){mostrarToast('Este rascunho pertence a outro colaborador do tablet. Selecione o usuário correto para continuar.','warn');return;}
   _nfeColetaNota=d.nota;
-  if(!_nfeColetaNota._auraLive)nfePrepararLotes_(_nfeColetaNota);
+  nfePrepararLotes_(_nfeColetaNota);
   nfeAbrir_();
   nfeRenderNota_();
   var r=nfeDraftResumo_(_nfeColetaNota);
@@ -4842,79 +4840,63 @@ function nfeDraftEntradaHtml_(){
     +nfeEsc_(titulo)+'<br><b style="color:#1D9E75">'+nfeEsc_(resumo)+'</b><br><span style="font-size:9px;color:var(--tx2)">Último salvamento: '+nfeEsc_(nfeFmtRascunhoHora_(d.salvoEm))+'</span>'
     +'<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px"><button class="nfe-mini-btn" style="background:#1D9E75;color:#fff;border-color:#1D9E75" onclick="nfeRestaurarRascunho_()"><i class="ti ti-player-play"></i> CONTINUAR NF-e</button><button class="nfe-mini-btn" onclick="nfeDescartarRascunho_()"><i class="ti ti-trash"></i> DESCARTAR</button></div></div>';
 }
-// v8.72 — conferência compartilhada por número do item (nItem), nunca por EAN.
 var _nfeServerSyncTimer_=null,_nfeServerSyncAtivo_=false,_nfeServerSyncPendente_=false;
-var _nfeLiveSession_=Date.now().toString(36)+'_'+Math.random().toString(36).slice(2),_nfeLivePeople_=[],_nfeLiveStatus_='Conectando…',_nfeLiveConflict_=null,_nfeLiveFinal_=false,_nfeLiveClosed_=false,_nfeLiveKey_='';
 function nfeOperadorAtual_(){var c={};try{c=loadCfg()||{};}catch(e){}return String(c.email||'').trim().toLowerCase();}
-function nfeNotaLimpaSync_(nota){return JSON.parse(JSON.stringify(nota,function(k,v){return ['fotoDataUrl','fotoCarregando','_erroGravacao','_salvoParcial','conversaoManualAberta','conversaoFatorFracionadoIgnorado'].indexOf(k)>=0?undefined:v;}));}
-function nfeLiveCanon_(v){if(v===null||typeof v!=='object')return v;if(Array.isArray(v))return v.map(nfeLiveCanon_);var o={};Object.keys(v).sort().forEach(function(k){if(['fotoDataUrl','fotoCarregando','_campoBusca','_erroGravacao','_salvoParcial','conversaoManualAberta','conversaoFatorFracionadoIgnorado','_liveAutor','_liveEm','_liveNome','_shelfAlertKey'].indexOf(k)<0)o[k]=nfeLiveCanon_(v[k]);});return o;}
-function nfeLiveIgual_(a,b){return JSON.stringify(nfeLiveCanon_(a))===JSON.stringify(nfeLiveCanon_(b));}
-function nfeLiveId_(it){return String(it&&it.nItem||'');}
-function nfeLiveMap_(nota){var m=Object.create(null);(nota&&nota.itens||[]).forEach(function(it){m[nfeLiveId_(it)]=it;});return m;}
-function nfeLiveMudou_(a,b){if(!a||!b)return true;return !nfeLiveIgual_(a.itens,b.itens)||!nfeLiveIgual_(a.recebidoEm,b.recebidoEm)||!nfeLiveIgual_(a.canhotoRetido,b.canhotoRetido);}
-function nfeLiveVisivel_(){var el=document.getElementById('nfeOverlay');return !!(el&&el.classList.contains('open')&&_nfeColetaNota&&!_nfeColetaNota.jaProcessada);}
-function nfeLiveFoco_(){var el=document.activeElement,c=el&&el.closest&&el.closest('[id^="nfeItem"]');if(!c)return '';var m=c.id.match(/^nfeItem(\d+)$/);return m&&_nfeColetaNota?nfeLiveId_(_nfeColetaNota.itens[Number(m[1])]):'';}
-function nfeLiveCor_(s){var n=0;String(s||'').split('').forEach(function(c){n=(n*31+c.charCodeAt(0))>>>0;});return ['#176a50','#2854a0','#8a4c12','#7744a0','#a32c59','#236a83'][n%6];}
-function nfeLiveModal_(){return !!document.querySelector('#nfeDatePicker.open,#nfeVinculoManualModal,#nfeLocalModal:not([hidden])');}
-function nfeLiveBar_(){
-  var body=document.getElementById('nfeBody');if(!body||!_nfeColetaNota||!document.getElementById('nfeItem0'))return;
-  var bar=document.getElementById('nfeLiveBar');if(!bar){bar=document.createElement('div');bar.id='nfeLiveBar';bar.className='nfe-live-bar';body.insertBefore(bar,body.firstChild);}
-  var p=_nfeLivePeople_,html='<b><i class="ti ti-users"></i> CONFERÊNCIA AO VIVO</b><span class="nfe-live-state">'+nfeEsc_(_nfeLiveStatus_)+'</span><div class="nfe-live-people">'+(p.length?p.map(function(x){return '<span class="nfe-live-person" style="border-left:4px solid '+nfeLiveCor_(x.autor)+'">'+nfeEsc_(x.nome||x.autor)+(x.sessao===_nfeLiveSession_?' (você)':'')+(x.item?' · item '+nfeEsc_(x.item):'')+'</span>';}).join(''):'<span>Conectando os conferentes…</span>')+'</div>';
-  if(_nfeLiveConflict_)html+='<button type="button" class="nfe-mini-btn" onclick="nfeLiveResolver_()">Revisar conflito de edição</button>';
-  bar.innerHTML=html;
-  (_nfeColetaNota.itens||[]).forEach(function(it,i){var card=document.getElementById('nfeItem'+i);if(!card)return;var mark=card.querySelector('.nfe-live-item'),others=p.filter(function(x){return x.sessao!==_nfeLiveSession_&&x.item===nfeLiveId_(it);});if(!mark){mark=document.createElement('div');mark.className='nfe-live-item';card.insertBefore(mark,card.firstChild);}mark.textContent=(others.length?'Editando: '+others.map(function(x){return x.nome||x.autor;}).join(', ')+' · ':'')+(it._liveAutor?'Última edição: '+(it._liveNome||it._liveAutor):'');mark.hidden=!mark.textContent;mark.style.borderLeft=mark.textContent?'4px solid '+nfeLiveCor_(others.length?others[0].autor:it._liveAutor):'';card.classList.toggle('nfe-live-editing',!!others.length);if(others.length)card.style.outlineColor=nfeLiveCor_(others[0].autor);else card.style.removeProperty('outline-color');});
+function nfeNotaLimpaSync_(nota){try{return JSON.parse(JSON.stringify(nota,function(k,v){if(k==='fotoDataUrl'||k==='fotoCarregando')return undefined;return v;}));}catch(e){return nota;}}
+function nfeSalvarRascunho_(){
+  try{
+    if(!_nfeColetaNota||!_nfeColetaNota.chave)return;
+    var copia=nfeNotaLimpaSync_(_nfeColetaNota),agora=new Date().toISOString(),ant=nfeLerRascunho_(),mesma=!!(ant&&ant.nota&&nfeDigitos_(ant.nota.chave)===nfeDigitos_(copia.chave));
+    var obj={salvoEm:agora,operadorEmail:nfeOperadorAtual_(),nota:copia,serverVersion:mesma?(Number(ant.serverVersion)||0):0,serverSalvoEm:mesma?(ant.serverSalvoEm||''):'',dirty:true};
+    localStorage.setItem(NFE_DRAFT_KEY,JSON.stringify(obj));
+    setTimeout(nfeAtualizarCardPendente_,0);nfeAgendarSyncServidor_(false);
+  }catch(e){console.warn('Não foi possível salvar rascunho NF-e:',e);}
 }
-function nfeLiveReset_(ch){if(_nfeLiveKey_!==ch){_nfeLiveKey_=ch;_nfeLivePeople_=[];_nfeLiveStatus_='Conectando…';_nfeLiveConflict_=null;_nfeLiveClosed_=false;}}
-function nfeSalvarRascunho_(){try{if(!_nfeColetaNota||!_nfeColetaNota.chave||_nfeColetaNota.jaProcessada||_nfeLiveClosed_)return;var ch=nfeDigitos_(_nfeColetaNota.chave);nfeLiveReset_(ch);if(_nfeColetaNota.canhotoRetido===undefined)_nfeColetaNota.canhotoRetido=false;(_nfeColetaNota.itens||[]).forEach(function(it){if(it.recebimentoStatus===undefined)it.recebimentoStatus='RECEBIDO';if(it.qtdRecebida===undefined)it.qtdRecebida=Number(it.qCom)||0;});var copia=nfeNotaLimpaSync_(_nfeColetaNota),ant=nfeLerRascunho_(),mesma=!!(ant&&ant.nota&&nfeDigitos_(ant.nota.chave)===ch),obj=mesma?ant:{serverVersion:0,liveBase:nfeNotaLimpaSync_(copia)};if(mesma&&!nfeRascunhoPertenceUsuarioAtual_(ant))return;obj.nota=copia;obj.operadorEmail=nfeOperadorAtual_();obj.salvoEm=new Date().toISOString();obj.dirty=!obj.serverVersion||nfeLiveMudou_(obj.liveBase,copia);nfeEscreverRascunhoLocal_(obj);if(!_nfeLiveFinal_)nfeAgendarSyncServidor_(false);}catch(e){console.warn('[NF-e live] Rascunho local:',e);}}
 function nfeLerRascunho_(){try{var s=localStorage.getItem(NFE_DRAFT_KEY);if(!s)return null;var d=JSON.parse(s);return d&&d.nota&&d.nota.chave?d:null;}catch(e){return null;}}
-function nfeEscreverRascunhoLocal_(d){try{localStorage.setItem(NFE_DRAFT_KEY,JSON.stringify(d));setTimeout(nfeAtualizarCardPendente_,0);return true;}catch(e){mostrarToast('Não foi possível guardar a conferência neste aparelho.','warn');return false;}}
-function nfeAgendarSyncServidor_(imediato){if(_nfeServerSyncTimer_)clearTimeout(_nfeServerSyncTimer_);if(_nfeLiveFinal_||_nfeLiveClosed_||navigator.onLine===false)return;_nfeServerSyncTimer_=setTimeout(function(){_nfeServerSyncTimer_=null;nfeSincronizarRascunhoServidor_();},imediato?20:450);}
-// Aplica versão remota sem reescrever itens que o usuário alterou depois do envio.
-function nfeLiveRebase_(remote,base,local,choices){var out=nfeNotaLimpaSync_(remote),b=nfeLiveMap_(base),l=nfeLiveMap_(local),conf=[];choices=choices||{};
-  out.itens=out.itens.map(function(it){var k=nfeLiveId_(it),x=l[k],y=b[k];if(!x)return it;if(!y){if(choices[k]===true)return x;if(choices[k]===false)return it;conf.push(k);return x;}if(nfeLiveIgual_(x,y)||nfeLiveIgual_(x,it))return it;if(!nfeLiveIgual_(it,y)){if(choices[k]===false)return it;if(choices[k]!==true)conf.push(k);}return x;});
-  ['recebidoEm','canhotoRetido'].forEach(function(k){var x=local[k],y=base&&base[k],z=remote[k],id='@'+k;if(nfeLiveIgual_(x,y)||nfeLiveIgual_(x,z))return;if(!nfeLiveIgual_(y,z)){if(choices[id]===false)return;if(choices[id]!==true)conf.push(id);}out[k]=x;});return {nota:out,conflitos:conf};}
-function nfeLiveRenderMudancas_(antes,depois){if(!nfeLiveVisivel_())return;var b=nfeLiveMap_(antes),foco=nfeLiveFoco_(),active=document.activeElement;
-  (depois.itens||[]).forEach(function(it,i){var old=b[nfeLiveId_(it)],card=document.getElementById('nfeItem'+i);if(!card||nfeLiveIgual_(old,it))return;var aberto=card.querySelector('details[open]');card.outerHTML=nfeItemHtml_(it,i);if(aberto){var el=document.getElementById('nfeItem'+i),det=el&&el.querySelector('details');if(det)det.open=true;}});
-  var data=document.getElementById('nfeRecebidoEm');if(data&&data.value!==String(depois.recebidoEm||''))data.value=depois.recebidoEm||'';var can=document.getElementById('nfeCanhotoRetido');if(can)can.checked=!!depois.canhotoRetido;
-  nfeShelfLifeAtualizarNota_(false);nfeAtualizarResumoConferencia_();nfeLocalAtualizar_();nfeLiveBar_();setTimeout(nfeCarregarFotosPendentes_,0);
+function nfeEscreverRascunhoLocal_(d){try{localStorage.setItem(NFE_DRAFT_KEY,JSON.stringify(d));setTimeout(nfeAtualizarCardPendente_,0);return true;}catch(e){return false;}}
+function nfeAgendarSyncServidor_(imediato){
+  if(_nfeServerSyncTimer_)clearTimeout(_nfeServerSyncTimer_);
+  if(typeof navigator!=='undefined'&&navigator.onLine===false)return;
+  _nfeServerSyncTimer_=setTimeout(function(){_nfeServerSyncTimer_=null;nfeSincronizarRascunhoServidor_();},imediato?20:1200);
 }
-function nfeLiveAplicar_(d,remote,base,choices,version){var antes=_nfeColetaNota&&nfeDigitos_(_nfeColetaNota.chave)===nfeDigitos_(d.nota.chave)?_nfeColetaNota:null,local=antes?nfeNotaLimpaSync_(antes):d.nota,m=nfeLiveRebase_(remote,base,local,choices);if(m.conflitos.length){_nfeLiveConflict_={nota:remote,base:base,versao:version,conflitos:m.conflitos};_nfeLiveStatus_='Conflito: revise os itens';nfeLiveBar_();return false;}d.liveBase=nfeNotaLimpaSync_(remote);d.serverVersion=Number(version)||0;d.nota=m.nota;d.dirty=nfeLiveMudou_(d.liveBase,m.nota);d.serverConflict=false;d.salvoEm=new Date().toISOString();if(!nfeEscreverRascunhoLocal_(d))return false;if(antes){var old=nfeLiveMap_(antes);m.nota.itens.forEach(function(it){var x=old[nfeLiveId_(it)];if(x&&String(x.eanAura||'')===String(it.eanAura||'')){it.fotoDataUrl=x.fotoDataUrl||'';it.fotoCarregando=false;if(nfeLiveIgual_(x,it)&&x._campoBusca!==undefined)it._campoBusca=x._campoBusca;}});var anterior=Object.assign({},antes);Object.assign(antes,m.nota);_nfeColetaNota=antes;nfeLiveRenderMudancas_(anterior,antes);}return true;}
-async function nfeSincronizarRascunhoServidor_(force){
-  if(_nfeServerSyncAtivo_){_nfeServerSyncPendente_=true;return null;}if((_nfeLiveFinal_&&!force)||_nfeLiveClosed_||_nfeLiveConflict_||navigator.onLine===false)return null;
-  var d=nfeLerRascunho_();if(!d||!d.nota||!nfeRascunhoPertenceUsuarioAtual_(d))return null;if(!d.dirty&&!nfeLiveVisivel_()&&!force)return null;if(nfeLiveModal_()&&!force)return null;
-  var ch=nfeDigitos_(d.nota.chave),actor=nfeOperadorAtual_();nfeLiveReset_(ch);_nfeServerSyncAtivo_=true;var sent=nfeNotaLimpaSync_(d.nota),base=d.liveBase||null,send=!!d.dirty||!d.serverVersion||!!force||!sent._auraLive;
-  try{var req={action:'nfeLiveSync',actor:actor,chave:ch,sessao:_nfeLiveSession_,foco:nfeLiveFoco_(),versao:Number(d.serverVersion)||0};if(send){req.nota=sent;req.base=base;}
-    var j=await nfePost_(req),atual=nfeLerRascunho_();if(!atual||!atual.nota||nfeDigitos_(atual.nota.chave)!==ch||nfeOperadorAtual_()!==actor)return null;
-    if(j&&j.presentes)_nfeLivePeople_=j.presentes;if(nfeLiveModal_()&&!force){_nfeLiveStatus_='Atualização recebida · aguardando fechar o seletor';nfeLiveBar_();return j;}
-    if(j&&j.finalizada){_nfeLiveClosed_=true;_nfeLiveStatus_='NF-e finalizada por outro conferente';var st=await nfeConsultarStatus_(ch);if(st&&nfeConcluirRecebimento_(st,true))return j;var btn=document.getElementById('nfeSaveBtn');if(btn)btn.disabled=true;mostrarToast('NF-e já finalizada. Consulte o histórico antes de descartar o rascunho local.','warn');}
-    else if(j&&j.finalizando){_nfeLiveStatus_='Outro usuário está finalizando';}
-    else if(j&&j.conflito&&j.nota){_nfeLiveConflict_={nota:j.nota,base:base,versao:j.versao,conflitos:j.conflitos||['@base']};_nfeLiveStatus_='Conflito: revise os itens';}
-    else if(j&&j.ok){_nfeLiveStatus_='Sincronizado · v'+(j.versao||0);if(j.nota){var ref=send?sent:base||sent;var foco=nfeLiveFoco_(),old=nfeLiveMap_(ref),newmap=nfeLiveMap_(j.nota);if(foco&&old[foco]&&newmap[foco]&&!nfeLiveIgual_(old[foco],newmap[foco])){_nfeLiveConflict_={nota:j.nota,base:ref,versao:j.versao,conflitos:[foco]};_nfeLiveStatus_='Item em edição foi atualizado; revise';}else if(!nfeLiveAplicar_(atual,j.nota,ref,null,j.versao))return null;}else if(!j.encontrado){atual.dirty=true;atual.serverVersion=0;nfeEscreverRascunhoLocal_(atual);_nfeLiveStatus_='Reconectando sessão…';}}
-    else{_nfeLiveStatus_=(j&&j.erro)||'Sem sincronização';}
-    nfeLiveBar_();return j;
-  }catch(e){_nfeLiveStatus_='Sem conexão com servidor · salvo neste aparelho';nfeLiveBar_();return null;}finally{_nfeServerSyncAtivo_=false;if(_nfeServerSyncPendente_){_nfeServerSyncPendente_=false;if(!_nfeLiveFinal_)nfeAgendarSyncServidor_(true);}}
+async function nfeSincronizarRascunhoServidor_(){
+  if(_nfeServerSyncAtivo_){_nfeServerSyncPendente_=true;return null;}
+  var d=nfeLerRascunho_();if(!d||!d.nota||!d.dirty)return null;
+  if(typeof navigator!=='undefined'&&navigator.onLine===false)return null;
+  _nfeServerSyncAtivo_=true;var salvoLocal=String(d.salvoEm||''),ch=nfeDigitos_(d.nota.chave||'');
+  try{
+    var j=await nfePost_({action:'nfeSalvarRascunhoAtivo',nota:nfeNotaLimpaSync_(d.nota),chave:ch,operador:d.operadorEmail||nfeOperadorAtual_(),origemCliente:'tablet',baseVersion:Number(d.serverVersion)||0,clientSalvoEm:salvoLocal});
+    var atual=nfeLerRascunho_();
+    if(j&&j.finalizada&&atual&&atual.nota&&nfeDigitos_(atual.nota.chave)===ch){
+      var stFinal=await nfeConsultarStatus_(ch);var ckFinal=(stFinal&&typeof nfeConfirmacaoCompleta_==='function')?nfeConfirmacaoCompleta_(stFinal,atual.nota):null;
+      if(ckFinal&&ckFinal.ok){nfeLimparRascunho_();if(_nfeColetaNota&&nfeDigitos_(_nfeColetaNota.chave)===ch)_nfeColetaNota=null;mostrarToast('NF-e já estava 100% confirmada na planilha. Rascunho local encerrado com segurança.','ok');}
+    }else if(j&&j.ok&&atual&&atual.nota&&nfeDigitos_(atual.nota.chave)===ch){
+      atual.serverVersion=Number(j.versao)||Number(atual.serverVersion)||0;atual.serverSalvoEm=j.salvoEm||atual.serverSalvoEm||'';atual.syncEm=new Date().toISOString();atual.serverConflict=false;
+      if(String(atual.salvoEm||'')===salvoLocal)atual.dirty=false;nfeEscreverRascunhoLocal_(atual);
+    }else if(j&&j.conflito&&atual&&atual.nota&&nfeDigitos_(atual.nota.chave)===ch){
+      atual.serverVersion=Math.max(Number(atual.serverVersion)||0,Number(j.versao)||0);atual.serverSalvoEm=j.salvoEm||atual.serverSalvoEm||'';atual.serverConflict=true;nfeEscreverRascunhoLocal_(atual);
+    }
+    return j;
+  }catch(e){console.warn('[AURA NF-e] Rascunho local preservado; sincronização com servidor falhou:',e);return null;}
+  finally{_nfeServerSyncAtivo_=false;if(_nfeServerSyncPendente_){_nfeServerSyncPendente_=false;nfeAgendarSyncServidor_(true);}}
 }
-function nfeLiveResumoItem_(it){if(!it)return '—';return 'EAN '+(it.eanAura||'—')+' · '+(it.setor||'—')+' · recebido '+(it.qtdRecebida===undefined?'—':it.qtdRecebida)+' · '+(it.recebimentoStatus||'')+' · '+(it.controlar===false?'sem validade':(it.lotes||[]).map(function(l){return (l.validade||'sem data')+' / '+l.quantidade;}).join('; '))+' · '+(it.conferenciaManual?'conferido':'não confirmado')+(it._liveAutor?' · '+it._liveAutor:'');}
-function nfeLiveResolver_(){var c=_nfeLiveConflict_,d=nfeLerRascunho_();if(!c||!d||!d.nota)return;var local=_nfeColetaNota||d.nota,base=c.base,rm=nfeLiveMap_(c.nota),lm=nfeLiveMap_(local),choices={};var ids=c.conflitos.slice();if(ids.indexOf('@base')>=0)ids=Object.keys(rm).concat(['@recebidoEm','@canhotoRetido']);var extra=nfeLiveRebase_(c.nota,base,local,null).conflitos;ids=Array.from(new Set(ids.concat(extra)));
-  for(var i=0;i<ids.length;i++){var k=ids[i],msg=k[0]==='@'?'Campo '+k.slice(1)+'\nServidor: '+String(c.nota[k.slice(1)])+'\nNeste aparelho: '+String(local[k.slice(1)]):'Item '+k+' — '+String((lm[k]||rm[k]||{}).nome||'')+'\nServidor: '+nfeLiveResumoItem_(rm[k])+'\nNeste aparelho: '+nfeLiveResumoItem_(lm[k]);choices[k]=confirm(msg+'\n\nOK = usar dados do servidor.\nCancelar = manter meus dados e enviar novamente.');choices[k]=!choices[k];}
-  _nfeLiveConflict_=null;if(nfeLiveAplicar_(d,c.nota,base,choices,c.versao)){_nfeLiveStatus_='Revisado · sincronizando';nfeAgendarSyncServidor_(true);}nfeLiveBar_();}
 async function nfeObterRascunhoServidor_(chave){try{var j=await nfePost_({action:'nfeRascunhoAtivo',chave:nfeDigitos_(chave)});return j&&j.ok?j:null;}catch(e){return null;}}
-function nfeAdotarRascunhoServidor_(r){if(!r||!r.nota)return false;nfeLiveReset_(nfeDigitos_(r.nota.chave));var obj={salvoEm:r.salvoEm||new Date().toISOString(),operadorEmail:nfeOperadorAtual_(),nota:nfeNotaLimpaSync_(r.nota),liveBase:nfeNotaLimpaSync_(r.nota),serverVersion:Number(r.versao)||0,dirty:false,serverConflict:false};nfeEscreverRascunhoLocal_(obj);_nfeColetaNota=obj.nota;nfeAbrir_();nfeRenderNota_();nfeAgendarSyncServidor_(true);return true;}
-function nfeExcluirRascunhoServidor_(chave){/* Descartar neste aparelho nunca apaga trabalho dos demais. */}
-setInterval(function(){if(!nfeLiveVisivel_()||document.visibilityState==='hidden'||_nfeLiveFinal_||_nfeLiveClosed_||_nfeLiveConflict_||_nfeServerSyncAtivo_)return;nfeSincronizarRascunhoServidor_();},4000);
-async function nfeLiveFinalizar_(original){if(_nfeLiveFinal_||_nfeLiveClosed_)return {ok:false,error:'NF-e indisponível para gravação.'};if(_nfeLiveConflict_){mostrarToast('Resolva o conflito de edição antes de gravar.','warn');return {ok:false,error:'Conflito de edição.'};}if(navigator.onLine===false){mostrarToast('Conecte-se à internet antes de finalizar a nota compartilhada.','warn');return {ok:false,error:'Sem conexão.'};}if(_nfeServerSyncAtivo_){mostrarToast('Sincronização em andamento. Tente gravar novamente após a atualização.','warn');return {ok:false,error:'Sincronização em andamento.'};}
-  if(_nfeDraftTimer_){clearTimeout(_nfeDraftTimer_);_nfeDraftTimer_=null;}_nfeLiveFinal_=true;var body=document.getElementById('nfeBody'),btn=document.getElementById('nfeSaveBtn');if(body)body.inert=true;if(btn)btn.disabled=true;try{nfeSalvarRascunho_();var j=await nfeSincronizarRascunhoServidor_(true),d=nfeLerRascunho_();if(!j||!j.ok||!d||!d.serverVersion||d.dirty||_nfeLiveConflict_||_nfeLiveClosed_){mostrarToast('Sincronize e revise a conferência antes de finalizar.','warn');return {ok:false,error:'Conferência não sincronizada.'};}return await original();}finally{_nfeLiveFinal_=false;if(body)body.inert=false;if(btn&&!_nfeLiveClosed_)btn.disabled=false;if(nfeLiveVisivel_()&&!_nfeLiveClosed_)nfeAgendarSyncServidor_(true);}}
-
+function nfeAdotarRascunhoServidor_(r){
+  if(!r||!r.nota)return false;var cfg={};try{cfg=loadCfg()||{};}catch(e){}
+  var obj={salvoEm:r.salvoEm||new Date().toISOString(),operadorEmail:String(r.operador||cfg.email||'').toLowerCase(),nota:nfeNotaLimpaSync_(r.nota),serverVersion:Number(r.versao)||0,serverSalvoEm:r.salvoEm||'',syncEm:new Date().toISOString(),dirty:false,serverConflict:false};
+  nfeEscreverRascunhoLocal_(obj);_nfeColetaNota=obj.nota;nfePrepararLotes_(_nfeColetaNota);nfeAbrir_();nfeRenderNota_();return true;
+}
+function nfeExcluirRascunhoServidor_(chave){try{if(typeof navigator!=='undefined'&&navigator.onLine===false)return;nfePost_({action:'nfeExcluirRascunhoAtivo',chave:nfeDigitos_(chave)}).catch(function(){});}catch(e){}}
 function nfeLimparRascunho_(){try{localStorage.removeItem(NFE_DRAFT_KEY);}catch(e){}setTimeout(nfeAtualizarCardPendente_,0);}
 function nfeRestaurarRascunho_(){
   var d=nfeLerRascunho_();if(!d||!d.nota){mostrarToast('Nenhum rascunho de NF-e salvo','warn');return;}
   if(!nfeRascunhoPertenceUsuarioAtual_(d)){mostrarToast('Este rascunho pertence a outro colaborador.','warn');return;}
-  _nfeColetaNota=d.nota;if(!_nfeColetaNota._auraLive)nfePrepararLotes_(_nfeColetaNota);nfeRenderNota_();nfeAtualizarCardPendente_();mostrarToast('Rascunho da NF-e restaurado','ok');
+  _nfeColetaNota=d.nota;nfePrepararLotes_(_nfeColetaNota);nfeRenderNota_();nfeAtualizarCardPendente_();mostrarToast('Rascunho da NF-e restaurado','ok');
 }
 function nfeDescartarRascunho_(){
-  if(!confirm('Descartar somente a cópia deste aparelho? Alterações ainda não sincronizadas serão perdidas; a conferência compartilhada será preservada.'))return;
+  if(!confirm('Descartar o rascunho salvo desta NF-e?'))return;
   var d=nfeLerRascunho_(),ch=d&&d.nota?nfeDigitos_(d.nota.chave||''):'';if(ch)nfeExcluirRascunhoServidor_(ch);
-  nfeLimparRascunho_();_nfeColetaNota=null;_nfeLiveKey_='';_nfeLiveConflict_=null;mostrarToast('Cópia local descartada. A conferência compartilhada foi preservada.','ok');nfeRenderEntradaChave_();
+  nfeLimparRascunho_();mostrarToast('Rascunho descartado neste aparelho e sinalizado para remoção no servidor','ok');nfeRenderEntradaChave_();
 }
 
 window.addEventListener('pagehide',function(){try{nfeAutosaveAgora_();}catch(e){}});
@@ -4941,7 +4923,7 @@ async function nfePost_(dados){
   var url=nfeCfgUrl_(); if(!url) throw new Error('Configure a URL da AURA nas configurações.');
   var opts={method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(dados)};
   var action=String((dados&&dados.action)||'');
-  var timeoutNFe=(action==='nfeBuscarChave'||action==='nfeLiveAbrir')?90000:(action==='nfeRegistrarValidades'?180000:60000);
+  var timeoutNFe=action==='nfeBuscarChave'?90000:(action==='nfeRegistrarValidades'?180000:60000);
   var r=(typeof fetchComTimeout==='function')?await fetchComTimeout(url,opts,timeoutNFe):await fetch(url,opts);
   var txt=await r.text(); var j; try{j=JSON.parse(txt);}catch(e){
     if(/service spreadsheets failed|spreadsheets service|servi[cç]o planilhas|falha ao acessar o documento|failed while accessing document/i.test(txt))throw new Error('Falha temporária do serviço Planilhas ao acessar a planilha.');
@@ -5076,14 +5058,13 @@ confirmarManual = function(){
 async function nfeColetaBuscarChave(chave){
   chave=nfeDigitos_(chave);if(chave.length!==44){mostrarToast('Chave da NF-e inválida','warn');return {ok:false,error:'Chave da NF-e inválida.'};}
   var local=nfeLerRascunho_(),localMesma=!!(local&&local.nota&&nfeDigitos_(local.nota.chave||'')===chave);
-  if(localMesma&&!nfeRascunhoPertenceUsuarioAtual_(local)&&!local.dirty){nfeLimparRascunho_();local=null;localMesma=false;}
   if(localMesma&&!nfeRascunhoPertenceUsuarioAtual_(local)){
     nfeAbrir_();document.getElementById('nfeActions').style.display='none';document.getElementById('nfeHeadSub').textContent='NF-e salva neste aparelho';
     document.getElementById('nfeBody').innerHTML='<div class="nfe-state"><i class="ti ti-user-lock" style="color:#B76E00"></i><b>Esta NF-e já possui uma conferência salva neste aparelho.</b><div style="font-size:10px;margin-top:7px">O rascunho pertence a outro colaborador. Selecione o usuário correto para continuar.</div></div>';return;
   }
   // Alteração local ainda não sincronizada sempre vence: abre imediatamente e tenta enviar ao servidor em seguida.
-  if(localMesma&&local.dirty){
-    _nfeColetaNota=local.nota;if(!_nfeColetaNota._auraLive)nfePrepararLotes_(_nfeColetaNota);nfeAbrir_();nfeRenderNota_();nfeAgendarSyncServidor_(true);
+  if(localMesma&&local.dirty&&!local.serverConflict){
+    _nfeColetaNota=local.nota;nfePrepararLotes_(_nfeColetaNota);nfeAbrir_();nfeRenderNota_();nfeAgendarSyncServidor_(true);
     var lr=nfeDraftResumo_(_nfeColetaNota);mostrarToast('NF-e recuperada da memória local: '+lr.conferidos+' conferido(s) e '+lr.pendentes+' pendente(s).','ok');return;
   }
   // Se existe outro rascunho local ainda pendente, protege-o contra sobrescrita.
@@ -5094,20 +5075,31 @@ async function nfeColetaBuscarChave(chave){
 
   nfeAbrir_();document.getElementById('nfeActions').style.display='none';document.getElementById('nfeHeadSub').textContent=chave;
   document.getElementById('nfeBody').innerHTML='<div class="nfe-state"><i class="ti ti-loader-2 nfe-spin"></i><b>Procurando conferência salva…</b><div style="font-size:10px;margin-top:5px">Verificando este aparelho e o rascunho compartilhado da AURA.</div></div>';
+  var srv=await nfeObterRascunhoServidor_(chave);
+  if(srv&&srv.encontrado&&srv.nota){
+    var atual=nfeOperadorAtual_(),dono=String(srv.operador||'').trim().toLowerCase();
+    if(dono&&atual&&dono!==atual){document.getElementById('nfeBody').innerHTML='<div class="nfe-state"><i class="ti ti-user-lock" style="color:#B76E00"></i><b>Conferência em andamento por outro colaborador.</b><div style="font-size:10px;margin-top:7px">Responsável: '+nfeEsc_(dono)+'. Selecione esse colaborador para continuar no tablet.</div></div>';return;}
+    if(localMesma&&local.serverConflict){
+      var usarServidor=confirm('Existe uma versão mais nova desta NF-e no servidor.\n\nOK = abrir a versão do servidor.\nCancelar = manter a versão deste aparelho e sincronizá-la por cima do servidor.');
+      if(!usarServidor){local.serverConflict=false;local.serverVersion=Number(srv.versao)||Number(local.serverVersion)||0;nfeEscreverRascunhoLocal_(local);_nfeColetaNota=local.nota;nfePrepararLotes_(_nfeColetaNota);nfeRenderNota_();nfeAgendarSyncServidor_(true);return;}
+    }else if(localMesma&&Number(local.serverVersion||0)>=Number(srv.versao||0)){_nfeColetaNota=local.nota;nfePrepararLotes_(_nfeColetaNota);nfeRenderNota_();return;}
+    nfeAdotarRascunhoServidor_(srv);var rr=nfeDraftResumo_(_nfeColetaNota);mostrarToast('Conferência recuperada do servidor: '+rr.conferidos+' conferido(s) e '+rr.pendentes+' pendente(s).','ok');return;
+  }
+  if(localMesma){_nfeColetaNota=local.nota;nfePrepararLotes_(_nfeColetaNota);nfeRenderNota_();return;}
+
+  document.getElementById('nfeBody').innerHTML='<div class="nfe-state"><i class="ti ti-loader-2 nfe-spin"></i><b>Buscando NF-e…</b><div style="font-size:10px;margin-top:5px">Nenhum rascunho foi encontrado. Localizando XML e cruzando os itens com o Banco AURA.</div></div>';
   try{
-    var j=await nfePost_({action:'nfeLiveAbrir',actor:nfeOperadorAtual_(),chave:chave});
-    if(j&&j.ok&&j.rascunho&&j.rascunho.nota){nfeAdotarRascunhoServidor_(j.rascunho);mostrarToast('Conferência compartilhada aberta.','ok');return;}
-    if(localMesma&&(!j||!j.ok)){_nfeColetaNota=local.nota;nfeRenderNota_();nfeAgendarSyncServidor_(true);return;}
+    var j=await nfePost_({action:'nfeBuscarChave',actor:nfeOperadorAtual_(),email:nfeOperadorAtual_(),chave:chave});
     if(!j||!j.ok){var msg=(j&&j.erro)||'NF-e não localizada.';if(window.AuraLoader)window.AuraLoader.markFailure(msg);document.getElementById('nfeBody').innerHTML='<div class="nfe-keybox"><div class="nfe-warn danger"><b>Não foi possível abrir esta NF-e.</b><br>'+nfeEsc_(msg)+'</div><div class="nfe-xml-box"><b style="font-size:11px">Importar XML desta nota</b><div class="nfe-hint">Selecione o XML recebido do fornecedor. A AURA salva o arquivo no Drive para as próximas consultas.</div><input type="file" accept=".xml,text/xml,application/xml" onchange="nfeColetaLerArquivoXml(this.files&&this.files[0])"></div><button class="nfe-mini-btn" style="margin-top:10px" onclick="nfeColetaNova()">Tentar outra chave</button></div>';return;}
     if(j.nota&&j.nota.jaProcessada){var overlay=document.getElementById('nfeOverlay');if(overlay)overlay.classList.remove('open');document.body.style.overflow='';abrirHistoricoNFe();await abrirDetalheNFe_(chave);mostrarToast('NF-e já lançada. Abrimos os itens e lotes gravados para consulta e correção autorizada.','ok');return {ok:true,jaProcessada:true};}
-    _nfeColetaNota=j.nota;if(!_nfeColetaNota._auraLive)nfePrepararLotes_(_nfeColetaNota);nfeSalvarRascunho_();nfeRenderNota_();
+    _nfeColetaNota=j.nota;nfePrepararLotes_(_nfeColetaNota);nfeSalvarRascunho_();nfeRenderNota_();
   }catch(e){var em=String(e&&e.message||e||'Erro');if(window.AuraLoader)window.AuraLoader.markFailure(em);if(/abort/i.test(em))em='A busca da NF-e demorou além do esperado. Tente novamente; se persistir, importe o XML desta nota como contingência.';document.getElementById('nfeBody').innerHTML='<div class="nfe-state"><i class="ti ti-alert-triangle"></i>'+nfeEsc_(em)+'</div>';}
 }
 function nfeColetaLerArquivoXml(file){
   if(!file)return; var ticket=window.AuraLoader?window.AuraLoader.start({message:'Lendo o XML da NF-e e salvando a nota…',complete:'NF-e importada e pronta para conferência'}):0; var r=new FileReader();
   r.onload=async function(){
     nfeAbrir_(); document.getElementById('nfeBody').innerHTML='<div class="nfe-state"><i class="ti ti-loader-2 nfe-spin"></i>Lendo XML…</div>';
-    try{var j=await nfePost_({action:'nfeLerXml',actor:nfeOperadorAtual_(),email:nfeOperadorAtual_(),xml:String(r.result||''),salvarDrive:true});if(!j||!j.ok)throw new Error((j&&j.erro)||'Falha ao ler XML.');_nfeColetaNota=j.nota;if(!_nfeColetaNota._auraLive)nfePrepararLotes_(_nfeColetaNota);nfeSalvarRascunho_();nfeRenderNota_();if(ticket&&window.AuraLoader)window.AuraLoader.done();}catch(e){var err=String(e&&e.message||e||'Falha ao importar XML');document.getElementById('nfeBody').innerHTML='<div class="nfe-state"><i class="ti ti-alert-triangle"></i>'+nfeEsc_(err)+'</div>';if(ticket&&window.AuraLoader)window.AuraLoader.fail(err);}
+    try{var j=await nfePost_({action:'nfeLerXml',actor:nfeOperadorAtual_(),email:nfeOperadorAtual_(),xml:String(r.result||''),salvarDrive:true});if(!j||!j.ok)throw new Error((j&&j.erro)||'Falha ao ler XML.');_nfeColetaNota=j.nota;nfePrepararLotes_(_nfeColetaNota);nfeSalvarRascunho_();nfeRenderNota_();if(ticket&&window.AuraLoader)window.AuraLoader.done();}catch(e){var err=String(e&&e.message||e||'Falha ao importar XML');document.getElementById('nfeBody').innerHTML='<div class="nfe-state"><i class="ti ti-alert-triangle"></i>'+nfeEsc_(err)+'</div>';if(ticket&&window.AuraLoader)window.AuraLoader.fail(err);}
   }; r.onerror=function(){var err='Não foi possível ler o arquivo XML.';if(ticket&&window.AuraLoader)window.AuraLoader.fail(err);}; r.readAsText(file);
 }
 // v6.99 — conversão universal de unidades XML + total manual
@@ -5224,7 +5216,7 @@ function nfePrepararLotes_(nota){
     if(!Array.isArray(it.lotes)||!it.lotes.length){
       it.lotes=[{validade:'',quantidade:Number(it.qtdEstoque||it.qCom||0)||0,lote:''}];
     }else{
-      it.lotes=it.lotes.map(function(l){return {validade:String(l.validade||''),fabricacao:String(l.fabricacao||''),quantidade:Number(l.quantidade)||0,lote:String(l.lote||'')};});
+      it.lotes=it.lotes.map(function(l){return {validade:String(l.validade||''),quantidade:Number(l.quantidade)||0,lote:String(l.lote||'')};});
     }
   });
 }
@@ -5466,8 +5458,7 @@ function nfeRenderNota_(){
   document.getElementById('nfeActions').style.display='block';
   nfeShelfLifeAtualizarNota_(false);
   nfeAtualizarResumoConferencia_();
-  var b=document.getElementById('nfeSaveBtn');if(b){b.disabled=!!n.jaProcessada||_nfeLiveClosed_||_nfeLiveFinal_;b.innerHTML=n.jaProcessada?'<i class="ti ti-lock"></i> NF-e JÁ PROCESSADA':'<i class="ti ti-device-floppy"></i> GRAVAR VALIDADES DA NF-e';}
-  nfeLiveReset_(nfeDigitos_(n.chave));nfeLiveBar_();
+  var b=document.getElementById('nfeSaveBtn');if(b){b.disabled=!!n.jaProcessada;b.innerHTML=n.jaProcessada?'<i class="ti ti-lock"></i> NF-e JÁ PROCESSADA':'<i class="ti ti-device-floppy"></i> GRAVAR VALIDADES DA NF-e';}
   setTimeout(nfeCarregarFotosPendentes_,0);
   setTimeout(nfeEscudoGarantirCatalogo_,0);
 }
@@ -5990,7 +5981,7 @@ function nfeTabletColetarPayload_(){
     erros:erros,
     diagnostico:diag,
     payload:{
-      action:'nfeRegistrarValidades',liveVersion:Number((nfeLerRascunho_()||{}).serverVersion)||0,
+      action:'nfeRegistrarValidades',
       actor:email,email:email,
       chave:n.chave,cnpjFornecedor:n.cnpjFornecedor,fornecedor:n.fornecedor,
       numero:n.numero,serie:n.serie,emissao:n.emissao,recebidoEm:String(n.recebidoEm||''),fonte:n.fonte||'',
@@ -6038,8 +6029,7 @@ function nfeTabletMostrarDiagnostico_(c,tipo,extra){
   el.innerHTML=linhas.join('<br>');
 }
 
-async function nfeColetaSalvar(){return nfeLiveFinalizar_(nfeColetaSalvarOriginal872_);}
-async function nfeColetaSalvarOriginal872_(){
+async function nfeColetaSalvar(){
   var n=_nfeColetaNota;if(!n)return;
   nfeSalvarRascunho_();
 
@@ -6441,8 +6431,7 @@ function exportarRetiradasPDF(){
     +cards
     +'<button class="print" onclick="window.print()">🖨️ Salvar como PDF</button>'
     +'<div class="foot">AURA Vencimentos · Coleta de Validades · '+retiradaEsc_(new Date().toLocaleString('pt-BR'))+'</div>'
-    +'<script>window.AURA_NFE_LIVE_BUILD="v8.72-nfe-live-xml-paralelo";</script>
-</body></html>';
+    +'</body></html>';
 
   var w=window.open('','_blank','width=460,height=860');
   if(!w){
@@ -6494,7 +6483,7 @@ function renderHistoricoNFe_(){
   if(!dados.length){list.innerHTML='<div class="nfe-hist-empty"><i class="ti ti-file-search"></i>'+(q?'Nenhuma NF-e encontrada para esta pesquisa.':'Nenhuma NF-e disponível no histórico.')+'</div>';return;}
   list.innerHTML=dados.map(function(n){
     var sc=nfeHistStatusClass_(n.status),dono=!!cfg.email&&nfeHistNorm_(n.operador)===nfeHistNorm_(cfg.email),autor=n.operador?(nomeDoEmail(n.operador)||n.operador):'Usuário não identificado';
-    var retomar=(['PENDENTE_ITENS','PARCIAL','RASCUNHO'].indexOf(String(n.status||'').toUpperCase())>=0);
+    var retomar=dono&&(['PENDENTE_ITENS','PARCIAL','RASCUNHO'].indexOf(String(n.status||'').toUpperCase())>=0);
     return '<div class="nfe-hist-card" onclick="abrirDetalheNFe_(\''+nfeHistEsc_(n.chave)+'\')"><div class="nfe-hist-card-top"><div class="nfe-hist-card-icon"><i class="ti ti-file-invoice"></i></div><div class="nfe-hist-card-main"><div class="nfe-hist-forn">NF '+nfeHistEsc_(n.numero||'—')+' · '+nfeHistEsc_(n.fornecedor||'Fornecedor')+'</div><div class="nfe-hist-meta">'+nfeHistEsc_(nfeHistDataFmt_(n.processadaEm))+' · '+nfeHistEsc_(n.itens||0)+' item(ns) · '+nfeHistEsc_(n.lotes||0)+' lote(s)<br>Registrada por: '+nfeHistEsc_(autor)+'<br><span style="font-family:var(--mono)">'+nfeHistEsc_(n.chave)+'</span></div><span class="nfe-hist-status-badge '+sc+'">'+nfeHistEsc_(n.status||'—')+'</span>'+(retomar?'<button type="button" class="nfe-hist-resume-chip" onclick="event.stopPropagation();nfeHistRetomarPendente_(\''+nfeHistEsc_(n.chave)+'\')"><i class="ti ti-player-play"></i> CONTINUAR</button>':'')+'</div><i class="ti ti-chevron-right" style="color:var(--tx2);margin-top:10px"></i></div></div>';
   }).join('');
 }
@@ -6593,7 +6582,7 @@ function nfeHistEhPendente_(n,itens){
 async function nfeHistRetomarPendente_(chave){
   chave=nfeDigitos_(chave);if(chave.length!==44){mostrarToast('Chave da NF-e inválida','warn');return;}
   var cfg=loadCfg(),nota=(_nfeHistDetalhe&&_nfeHistDetalhe.nota&&String(_nfeHistDetalhe.nota.chave||'')===chave)?_nfeHistDetalhe.nota:_nfeHistNotas.filter(function(n){return String(n.chave||'')===chave;})[0];
-  if(!nota){mostrarToast('NF-e não localizada.','warn');return;}
+  if(!nota||nfeHistNorm_(nota.operador)!==nfeHistNorm_(cfg.email)){mostrarToast('Você pode visualizar esta nota, mas somente o usuário responsável pode retomar a conferência.','warn');return;}
   try{fecharHistoricoNFe();}catch(e){}
   await nfeColetaBuscarChave(chave);
 }
