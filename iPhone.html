@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- AURA Mobile v7.56 — lupa scanner na NF-e, sem alterar a ordem ou os dados -->
-<!-- AURA Coleta v8.72 — conferência colaborativa + lupa v7.56 preservada -->
+<!-- AURA Coleta v8.72.1 — correção de estrutura HTML; conferência colaborativa + lupa v7.56 preservada -->
 <!-- Coleta Individual iPhone 15 v7.54 — zoom inicial automático e aprendizado de setor -->
 <!-- Envio de coletas idempotente; permissões legadas preservadas; preços com contraste reforçado -->
 <!-- Coleta NF-e v6.99 — histórico NF-e com layout visual da conferência + fotos -->
@@ -6456,8 +6456,7 @@ function exportarRetiradasPDF(){
     +cards
     +'<button class="print" onclick="window.print()">🖨️ Salvar como PDF</button>'
     +'<div class="foot">AURA Vencimentos · Coleta de Validades · '+retiradaEsc_(new Date().toLocaleString('pt-BR'))+'</div>'
-    +'<script>window.AURA_NFE_LIVE_BUILD="v8.72-nfe-live-xml-paralelo";</script>
-</body></html>';
+    +'</body></html>';
 
   var w=window.open('','_blank','width=460,height=860');
   if(!w){
@@ -7288,5 +7287,6 @@ window.addEventListener('pagehide',nfeLocalFechar_);
 document.addEventListener('visibilitychange',function(){if(document.hidden){var m=nfeLocalEl_('nfeLocalModal');if(m&&!m.hidden){nfeLocalParar_();nfeLocalStatus_('Câmera pausada. Toque em Ativar câmera para continuar.',false);}}});
 console.info('[AURA] Coleta v7.56 — lupa por EAN na NF-e; ordem XML e lançamentos preservados');
 </script>
+<script>window.AURA_NFE_LIVE_BUILD="v8.72.1-nfe-live-xml-paralelo";</script>
 </body>
 </html>
