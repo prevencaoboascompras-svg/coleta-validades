@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- AURA Coleta v8.73.2 — finalização NF-e sem concorrência com sincronização -->
 <!-- AURA Coleta iPhone v8.72.3 — manifesto exclusivo PWA, início no iPhone.html e versão visível -->
 <!-- AURA Coleta iPhone v8.72.2 — câmera 2x, captura HD, foco contínuo quando suportado e vídeo sem letterbox -->
 <!-- AURA Mobile v7.56 — lupa scanner na NF-e, sem alterar a ordem ou os dados -->
@@ -4963,7 +4964,7 @@ function nfeLiveAplicar_(d,remote,base,choices,version){var antes=_nfeColetaNota
 async function nfeSincronizarRascunhoServidor_(force){
   if(_nfeServerSyncAtivo_){_nfeServerSyncPendente_=true;return null;}if((_nfeLiveFinal_&&!force)||_nfeLiveClosed_||_nfeLiveConflict_||navigator.onLine===false)return null;
   var d=nfeLerRascunho_();if(!d||!d.nota||!nfeRascunhoPertenceUsuarioAtual_(d))return null;if(!d.dirty&&!nfeLiveVisivel_()&&!force)return null;if(nfeLiveModal_()&&!force)return null;
-  var ch=nfeDigitos_(d.nota.chave),actor=nfeOperadorAtual_();nfeLiveReset_(ch);_nfeServerSyncAtivo_=true;var sent=nfeNotaLimpaSync_(d.nota),base=d.liveBase||null,send=!!d.dirty||!d.serverVersion||!!force||!sent._auraLive;
+  var ch=nfeDigitos_(d.nota.chave),actor=nfeOperadorAtual_();nfeLiveReset_(ch);_nfeServerSyncAtivo_=true;var sent=nfeNotaLimpaSync_(d.nota),base=d.liveBase||null,send=!!d.dirty||!d.serverVersion||!sent._auraLive;
   try{var req={action:'nfeLiveSync',actor:actor,chave:ch,sessao:_nfeLiveSession_,foco:nfeLiveFoco_(),versao:Number(d.serverVersion)||0};if(send){req.nota=sent;req.base=base;}
     var j=await nfePost_(req),atual=nfeLerRascunho_();if(!atual||!atual.nota||nfeDigitos_(atual.nota.chave)!==ch||nfeOperadorAtual_()!==actor)return null;
     if(j&&j.presentes)_nfeLivePeople_=j.presentes;if(nfeLiveModal_()&&!force){_nfeLiveStatus_='Atualização recebida · aguardando fechar o seletor';nfeLiveBar_();return j;}
@@ -4983,8 +4984,50 @@ async function nfeObterRascunhoServidor_(chave){try{var j=await nfePost_({action
 function nfeAdotarRascunhoServidor_(r){if(!r||!r.nota)return false;nfeLiveReset_(nfeDigitos_(r.nota.chave));var obj={salvoEm:r.salvoEm||new Date().toISOString(),operadorEmail:nfeOperadorAtual_(),nota:nfeNotaLimpaSync_(r.nota),liveBase:nfeNotaLimpaSync_(r.nota),serverVersion:Number(r.versao)||0,dirty:false,serverConflict:false};nfeEscreverRascunhoLocal_(obj);_nfeColetaNota=obj.nota;nfeAbrir_();nfeRenderNota_();nfeAgendarSyncServidor_(true);return true;}
 function nfeExcluirRascunhoServidor_(chave){/* Descartar neste aparelho nunca apaga trabalho dos demais. */}
 setInterval(function(){if(!nfeLiveVisivel_()||document.visibilityState==='hidden'||_nfeLiveFinal_||_nfeLiveClosed_||_nfeLiveConflict_||_nfeServerSyncAtivo_)return;nfeSincronizarRascunhoServidor_();},4000);
-async function nfeLiveFinalizar_(original){if(_nfeLiveFinal_||_nfeLiveClosed_)return {ok:false,error:'NF-e indisponível para gravação.'};if(_nfeLiveConflict_){mostrarToast('Resolva o conflito de edição antes de gravar.','warn');return {ok:false,error:'Conflito de edição.'};}if(navigator.onLine===false){mostrarToast('Conecte-se à internet antes de finalizar a nota compartilhada.','warn');return {ok:false,error:'Sem conexão.'};}if(_nfeServerSyncAtivo_){mostrarToast('Sincronização em andamento. Tente gravar novamente após a atualização.','warn');return {ok:false,error:'Sincronização em andamento.'};}
-  if(_nfeDraftTimer_){clearTimeout(_nfeDraftTimer_);_nfeDraftTimer_=null;}_nfeLiveFinal_=true;var body=document.getElementById('nfeBody'),btn=document.getElementById('nfeSaveBtn');if(body)body.inert=true;if(btn)btn.disabled=true;try{nfeSalvarRascunho_();var j=await nfeSincronizarRascunhoServidor_(true),d=nfeLerRascunho_();if(!j||!j.ok||!d||!d.serverVersion||d.dirty||_nfeLiveConflict_||_nfeLiveClosed_){mostrarToast('Sincronize e revise a conferência antes de finalizar.','warn');return {ok:false,error:'Conferência não sincronizada.'};}return await original();}finally{_nfeLiveFinal_=false;if(body)body.inert=false;if(btn&&!_nfeLiveClosed_)btn.disabled=false;if(nfeLiveVisivel_()&&!_nfeLiveClosed_)nfeAgendarSyncServidor_(true);}}
+// v8.73.2 — a finalização assume a fila de sincronização, sem disputar com o polling.
+async function nfeLiveFinalizar_(original){
+  if(_nfeLiveFinal_)return {ok:false,error:'Gravação já em andamento.'};
+  if(_nfeLiveClosed_||!_nfeColetaNota)return {ok:false,error:'NF-e indisponível para gravação.'};
+  if(_nfeLiveConflict_){mostrarToast('Resolva o conflito de edição antes de gravar.','warn');return {ok:false,error:'Conflito de edição.'};}
+  if(navigator.onLine===false){mostrarToast('Sem internet. Rascunho preservado; conecte-se para gravar.','warn');return {ok:false,error:'Sem conexão.'};}
+  var ch=nfeDigitos_(_nfeColetaNota.chave),actor=nfeOperadorAtual_(),body=document.getElementById('nfeBody'),btn=document.getElementById('nfeSaveBtn');
+  _nfeLiveFinal_=true;
+  function cancelarTimers(){if(_nfeDraftTimer_){clearTimeout(_nfeDraftTimer_);_nfeDraftTimer_=null;}if(_nfeServerSyncTimer_){clearTimeout(_nfeServerSyncTimer_);_nfeServerSyncTimer_=null;}}
+  function mensagem(msg){_nfeLiveStatus_=msg;nfeLiveBar_();if(btn)btn.innerHTML='<i class="ti ti-loader-2 nfe-spin"></i> '+nfeEsc_(msg);}
+  function falha(msg){mostrarToast(msg,'warn');return {ok:false,error:msg};}
+  function mesma(){return _nfeColetaNota&&nfeDigitos_(_nfeColetaNota.chave)===ch&&nfeOperadorAtual_()===actor;}
+  try{
+    // Dispara change/blur antes de congelar os campos, e salva o último preenchimento.
+    var ativo=document.activeElement;if(ativo&&body&&body.contains(ativo)&&ativo.blur)ativo.blur();
+    cancelarTimers();if(body)body.inert=true;if(btn)btn.disabled=true;
+    nfeSalvarRascunho_();mensagem('Sincronizando últimos dados…');
+    var inicio=Date.now();while(_nfeServerSyncAtivo_&&Date.now()-inicio<65000)await new Promise(function(r){setTimeout(r,120);});
+    if(!_nfeColetaNota)return _nfeLiveClosed_?{ok:true,confirmadaPorSincronizacao:true}:falha('A conferência foi fechada. Reabra a nota para gravar.');
+    if(!mesma())return falha('A nota ou o usuário mudou. Reabra a conferência.');
+    if(_nfeServerSyncAtivo_)return falha('O servidor ainda está respondendo. Rascunho preservado; tente gravar novamente.');
+    if(_nfeLiveClosed_)return falha('A NF-e foi encerrada em outro aparelho. Consulte o histórico.');
+    if(_nfeLiveConflict_)return falha('Revise o conflito de edição antes de gravar.');
+    // O coletor original normaliza EAN/quantidade. Faça isso antes de fechar a versão compartilhada.
+    for(var tentativa=0;tentativa<2;tentativa++){
+      var c=nfeIndividualColetarPayload_();
+      if(c.erros.length){if(body)body.inert=false;return await original(c);} // original exibe diagnóstico, sem POST
+      nfeSalvarRascunho_();
+      var j=await nfeSincronizarRascunhoServidor_(true);
+      if(!_nfeColetaNota)return _nfeLiveClosed_?{ok:true,confirmadaPorSincronizacao:true}:falha('A conferência foi fechada. Reabra a nota para gravar.');
+      if(!mesma())return falha('A nota ou o usuário mudou. Reabra a conferência.');
+      if(_nfeLiveConflict_)return falha('Outro conferente alterou um item. Revise o conflito antes de gravar.');
+      if(_nfeLiveClosed_)return falha('A NF-e foi encerrada em outro aparelho. Consulte o histórico.');
+      if(!j||!j.ok)return falha((j&&j.erro)||'Não foi possível sincronizar os últimos dados. Rascunho preservado.');
+      var revisao=nfeIndividualColetarPayload_();
+      if(revisao.erros.length){if(body)body.inert=false;return await original(revisao);}
+      nfeSalvarRascunho_();var d=nfeLerRascunho_();
+      if(d&&d.serverVersion&&!d.dirty&&!nfeLiveMudou_(d.liveBase,nfeNotaLimpaSync_(_nfeColetaNota))){mensagem('Gravando recebimento…');return await original();}
+    }
+    return falha('Ainda existem alterações não sincronizadas. Rascunho preservado; revise antes de gravar.');
+  }catch(e){console.warn('[NF-e finalização]',e);return falha(String(e&&e.message||e||'Falha ao finalizar. Rascunho preservado.'));}
+  finally{_nfeLiveFinal_=false;_nfeServerSyncPendente_=false;if(body)body.inert=false;if(btn){btn.disabled=!!_nfeLiveClosed_;btn.innerHTML='<i class="ti ti-device-floppy"></i> GRAVAR VALIDADES DA NF-e';}if(nfeLiveVisivel_()&&!_nfeLiveClosed_){nfeLiveBar_();nfeAgendarSyncServidor_(true);}}
+}
+
 
 function nfeLimparRascunho_(){try{localStorage.removeItem(NFE_DRAFT_KEY);}catch(e){}setTimeout(nfeAtualizarCardPendente_,0);}
 function nfeRestaurarRascunho_(){
@@ -6146,11 +6189,11 @@ function nfeIndividualMostrarDiagnostico_(c,tipo,extra){
 }
 
 async function nfeColetaSalvar(){return nfeLiveFinalizar_(nfeColetaSalvarOriginal872_);}
-async function nfeColetaSalvarOriginal872_(){
+async function nfeColetaSalvarOriginal872_(prevalidado){
   var n=_nfeColetaNota;if(!n)return;
   nfeSalvarRascunho_();
 
-  var c=nfeIndividualColetarPayload_();
+  var c=prevalidado||nfeIndividualColetarPayload_();
   nfeIndividualMostrarDiagnostico_(c,c.erros.length?'err':'ok',
     c.erros.length
       ?'<span class="bad">Corrija os itens abaixo. Nenhuma linha será enviada enquanto existir pendência.</span>'
@@ -6184,6 +6227,8 @@ async function nfeColetaSalvarOriginal872_(){
   }
 
   try{
+    var sessaoFinal=nfeLerRascunho_();
+    if(!sessaoFinal||!sessaoFinal.serverVersion||sessaoFinal.dirty||nfeLiveMudou_(sessaoFinal.liveBase,nfeNotaLimpaSync_(_nfeColetaNota))){nfeSalvarRascunho_();throw new Error('Os dados foram alterados durante a preparação. Sincronize e grave novamente.');}
     var j=await nfePost_(c.payload);
     var falhaPlanilhas=/service spreadsheets failed|spreadsheets service|servi[cç]o planilhas|falha ao acessar o documento|failed while accessing document/i.test(String(j&&j.erro||''));
     if(falhaPlanilhas){
@@ -6231,12 +6276,13 @@ async function nfeColetaSalvarOriginal872_(){
 
   }catch(e){
     var em=String(e&&e.message||e||'Falha ao gravar NF-e.');
-    var ambiguo=/abort|timeout|fetch|network|failed to fetch|load failed|conex[aã]o|demor|j[aá] foi conclu[ií]da|service spreadsheets failed|spreadsheets service|servi[cç]o planilhas|falha ao acessar o documento|failed while accessing document/i.test(em);
+    var ambiguo=/abort|timeout|fetch|network|failed to fetch|load failed|conex[aã]o|demor|j[aá] foi conclu[ií]da|sess[aã]o compartilhada n[aã]o est[aá] mais ativa|outro colaborador est[aá] finalizando|resposta inv[aá]lida|service spreadsheets failed|spreadsheets service|servi[cç]o planilhas|falha ao acessar o documento|failed while accessing document/i.test(em);
 
     if(ambiguo){
       nfeIndividualMostrarDiagnostico_(c,'warn','<b>A resposta demorou. Confirmando diretamente na aba Respostas…</b>');
       mostrarToast('A resposta demorou. Conferindo a gravação em Respostas…','warn');
       var st=await nfeConsultarStatus_(n.chave);
+      if(!st||!st.segura){await new Promise(function(r){setTimeout(r,1200);});st=await nfeConsultarStatus_(n.chave);}
       if(st&&st.segura&&st.confirmacaoRespostas===true&&(Number(st.linhasRespostas)>0||Number(st.itensSemValidade)>0||st.divergenciasRegistradas===true)&&nfeConcluirRecebimento_(st,true)){
         restaurar();return;
       }
