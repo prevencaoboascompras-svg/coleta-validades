@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- AURA Coleta v8.76 — fila central de prioridades por setor; base v8.75.1 -->
 <!-- AURA Coleta v8.75.1 - protecao da conferencia e recuperacao local -->
 <!-- AURA Coleta v8.73.2 — finalização NF-e sem concorrência com sincronização -->
 <!-- AURA Mobile v7.56 — lupa scanner na NF-e, sem alterar a ordem ou os dados -->
@@ -1362,6 +1363,7 @@ html,body{overscroll-behavior-y:none!important;}
 .nfe-local-action{height:40px;border:1px solid var(--bd);border-radius:8px;background:var(--surf);color:var(--tx);font-size:12px;font-weight:800;padding:0 12px;cursor:pointer}.nfe-local-action.primary{background:#1D9E75;color:#fff;border-color:#1D9E75}.nfe-local-action:disabled{opacity:.55;cursor:default}
 </style>
 <style> .nfe-live-bar{position:sticky;top:0;z-index:4;background:var(--surf,#fff);border:1px solid #238569;border-radius:10px;padding:9px 11px;margin-bottom:10px;font-size:11px;color:var(--tx,#222);box-shadow:0 2px 8px #0001}.nfe-live-state{display:block;color:var(--tx2,#666);margin:3px 0}.nfe-live-people{display:flex;gap:5px;flex-wrap:wrap}.nfe-live-person{background:#e4f4ee;color:#176a50;border-radius:12px;padding:3px 7px;font-weight:750}.nfe-live-item{font-size:10px;color:#176a50;background:#e4f4ee;padding:5px 8px;border-radius:6px;margin:4px}.nfe-live-editing{outline:2px solid #268cbe;outline-offset:-2px}.nfe-live-bar button{margin-top:7px;color:#8a5200}</style>
+<style>.aura-task-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.aura-task-filter-grid select{min-width:0;width:100%}</style>
 </head>
 <body>
 
@@ -1417,7 +1419,7 @@ html,body{overscroll-behavior-y:none!important;}
 <header class="hdr">
   <div>
     <div class="hdr-title">Coleta de <span>Validades</span></div>
-    <div class="hdr-sub">Bipagem de produtos · v8.75.1</div>
+    <div class="hdr-sub">Bipagem de produtos · v8.76</div>
   </div>
   <div style="display:flex;gap:8px;align-items:center">
     <button class="hdr-btn" id="trocaUsuarioBtn" onclick="iniciarModoTablet(true)" title="Trocar usuário" style="display:none">
@@ -3436,14 +3438,14 @@ async function buscarTarefas(mostrarFeedback) {
   var ticket=mostrarFeedback&&window.AuraLoader?window.AuraLoader.start({message:'Carregando as tarefas pendentes do colaborador…',complete:'Tarefas pendentes carregadas'}):0;
   if(!cfg.url||!cfg.email){var semCfg='Selecione o colaborador e configure a conexão com a AURA para consultar as tarefas.';if(ticket)window.AuraLoader.fail(semCfg);return {ok:false,error:semCfg};}
   try {
-    var resp=await fetch(cfg.url+'?action=buscarTarefas&email='+encodeURIComponent(cfg.email)+'&_='+Date.now(),{cache:'no-store'});
+    var resp=await fetch(cfg.url+'?action=buscarTarefas&prioridades=1&email='+encodeURIComponent(cfg.email)+(mostrarFeedback?'&force=1':'')+'&_='+Date.now(),{cache:'no-store'});
     if(!resp.ok)throw new Error('HTTP '+resp.status+' ao consultar as tarefas.');
     var data=await resp.json();
-    if(!data||!data.ok||!Array.isArray(data.tarefas))throw new Error((data&&data.erro)||'A AURA não retornou a lista de tarefas.');
+    if(!data||!data.ok||data.prioridadesVersao!==876||!Array.isArray(data.tarefas))throw new Error((data&&data.erro)||'A AURA não retornou a lista de tarefas.');
     _tarefasPendentes=data.tarefas.map(function(t){
       if((t.fase||tarefasHistFaseLocal_(t))==='respondida'){t._localConfirmada=true;t._qtdeLocal=Number(t.quantidadeConfirmada)||0;t._carrinhoStatus=t.carrinhoStatus||'';}
       return t;
-    }).filter(function(t){var f=t.fase||tarefasHistFaseLocal_(t);return f==='pendente'||f==='respondida';});
+    }).filter(function(t){var f=t.fase||tarefasHistFaseLocal_(t);return f==='pendente'||f==='respondida';}).sort(auraPrioMobileOrdem_);
     renderTarefas();
     if(ticket)window.AuraLoader.done('Tarefas do colaborador carregadas');
     return {ok:true,source:'server',total:_tarefasPendentes.length};
@@ -3452,7 +3454,7 @@ async function buscarTarefas(mostrarFeedback) {
     try{
       var locais=JSON.parse(localStorage.getItem('coleta_tarefas')||'[]');
       if(!Array.isArray(locais))throw new Error('Cache de tarefas inválido.');
-      _tarefasPendentes=locais.filter(function(t){var f=tarefasHistFaseLocal_(t);return String(t.email||'').toLowerCase()===String(cfg.email||'').toLowerCase()&&(f==='pendente'||f==='respondida');}).map(function(t){t=Object.assign({},t);if(tarefasHistFaseLocal_(t)==='respondida'){t._localConfirmada=true;t._qtdeLocal=Number(t.quantidadeConfirmada)||0;t._carrinhoStatus=t.carrinhoStatus||'';}return t;});
+      _tarefasPendentes=locais.filter(function(t){var f=tarefasHistFaseLocal_(t);return !t.automatica&&t.tipoTarefa!=='prioridade_acao'&&String(t.email||'').toLowerCase()===String(cfg.email||'').toLowerCase()&&(f==='pendente'||f==='respondida');}).map(function(t){t=Object.assign({},t);if(tarefasHistFaseLocal_(t)==='respondida'){t._localConfirmada=true;t._qtdeLocal=Number(t.quantidadeConfirmada)||0;t._carrinhoStatus=t.carrinhoStatus||'';}return t;});
       fallback=true;
     }catch(e2){_tarefasPendentes=[];}
     renderTarefas();
@@ -3493,8 +3495,67 @@ function _fmtValidadeTarefa(v) {
 }
 
 function _tarefaAutoRefrigerada_(t){return String(t&&t.materialAcao||'').toUpperCase().indexOf('REFRIGERADO')>=0;}
+// v8.76 — prioridade compartilhada. Não chama confirmarTarefa (que ajustava estoque).
+var _auraPrioMobileEmGravacao_=new Set();
+function auraPrioMobileRotulo_(n){return n==='total'?'PRIORIDADE TOTAL':n==='alta'?'PRIORIDADE ALTA':'CONFERIR SALDO';}
+function auraPrioMobileOrdem_(a,b){
+  var pa=a.tipoTarefa==='prioridade_acao',pb=b.tipoTarefa==='prioridade_acao';if(pa!==pb)return pa?-1:1;
+  if(pa)return Number(b.score)-Number(a.score)||Number(a.diasParaVencer)-Number(b.diasParaVencer)||Number(b.impacto)-Number(a.impacto)||String(a.cod).localeCompare(String(b.cod))||String(a.prioridadeChave).localeCompare(String(b.prioridadeChave));
+  return tarefasHistTs_(b)-tarefasHistTs_(a);
+}
+function auraPrioMobileCard_(t,id,central){
+  var feito=t.fase==='concluida',esc=tarefasHistEsc_,dias=Number(t.diasParaVencer),vence=dias===0?'Vence hoje':dias===1?'Vence amanhã':'Vence em '+dias+' dias', cor=t.prioridade==='total'?'#d12c31':t.prioridade==='alta'?'#bb7400':'var(--tx2)';
+  return '<div class="'+(central?'tarefas-hist-card':'tarefa-card')+'" id="'+(central?'prioHist_':'tarefa_')+esc(id)+'"><div class="tarefa-card-top"><div class="tarefa-foto" id="tarefaFoto_'+esc(id)+'"><span class="spin"></span></div><div class="tarefa-card-info">'+
+    '<div style="font-size:11px;font-weight:900;color:'+cor+'">'+esc(auraPrioMobileRotulo_(t.prioridade))+' · '+esc(t.score)+'/100</div>'+
+    '<div class="tarefa-produto">'+esc(t.produto||'Produto')+'</div><div class="tarefa-cod" style="font-size:14px;font-weight:800">'+esc(t.cod||'Sem código')+'</div>'+
+    '<div style="font-size:12px;font-weight:800;color:'+cor+'">'+esc(vence)+' · '+esc(_fmtValidadeTarefaTexto_(t.validade))+'</div>'+
+    '<div style="font-size:11px;font-weight:600">'+esc(t.setor||'Outros')+'</div><div class="tarefa-desc">'+esc(t.descricao||'')+'</div></div></div>'+
+    (feito?'<div class="tarefa-done"><i class="ti ti-circle-check"></i> Resolvido'+(t.prioridadeFeitoPor?' por '+esc(t.prioridadeFeitoPor):'')+'</div>':
+    '<button type="button" class="tarefa-confirm-btn" data-prio-id="'+esc(t.id)+'" onclick="auraPrioMobileConcluir_(this.dataset.prioId,this)" '+(!t.prioridadePodeExecutar||_auraPrioMobileEmGravacao_.has(t.id)?'disabled':'')+'><i class="ti ti-check"></i> Marcar resolvido</button>')+'</div>';
+}
+async function auraPrioMobileConcluir_(id,btn){
+  if(_auraPrioMobileEmGravacao_.has(id))return;
+  var origemLista=_tarefasHistAberta?_tarefasHistorico:_tarefasPendentes,t=(origemLista||[]).find(function(x){return x.id===id&&x.tipoTarefa==='prioridade_acao';}),cfg=loadCfg();
+  if(!t||t.fase==='concluida'||!t.prioridadePodeExecutar||!cfg.email||!cfg.url)return;
+  if(!confirm('Confirma que verificou o produto, a validade e concluiu a providência necessária?'))return;
+  _auraPrioMobileEmGravacao_.add(id);if(btn){btn.disabled=true;btn.textContent='Confirmando…';}
+  try{
+    var resp=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action:'auraPrioFilaSalvar',origem:'coleta',email:cfg.email,chave:t.prioridadeChave,q:t.prioridadeSaldo,ultima:t.prioridadeUltima,rev:t.prioridadeRev,feito:true,sessao:window._auraTaskCurrentSession||'',app:window._auraTaskAppLabel||'Coleta'})});
+    var r=await resp.json();if(!resp.ok||!r.ok||!r.registro)throw new Error(r.erro||'Não foi possível confirmar a resolução.');
+    _tarefasPendentes=(_tarefasPendentes||[]).filter(function(x){return x.id!==id;});
+    (_tarefasHistorico||[]).forEach(function(x){if(x.id===id){x.fase=x.status='concluida';x.prioridadeFeitoPor=r.registro.por;x.confirmadoEm=new Date(r.registro.ts).toISOString();x.prioridadeRev=r.registro.rev;}});
+    mostrarToast('Prioridade resolvida no AURA e no Coleta!','ok');renderTarefas();
+    if(_tarefasHistAberta)renderTarefasHistorico();else fecharTarefasModal();
+  }catch(e){mostrarToast(String(e.message||e)+' Atualize a lista antes de tentar novamente.','warn');}
+  finally{
+    _auraPrioMobileEmGravacao_.delete(id);if(btn&&btn.isConnected){btn.disabled=false;btn.innerHTML='<i class="ti ti-check"></i> Marcar resolvido';}
+    if(_tarefasHistAberta)await carregarTarefasHistorico(false);else await buscarTarefas(false);
+  }
+}
+// Fotos sob demanda: evita centenas de buscas simultâneas quando a fila tem muitos lotes.
+var _auraPrioFotoObserver_=null,_auraPrioFotoJobs_=[],_auraPrioFotoAtivas_=0;
+function auraPrioMobileFotoFila_(){
+  while(_auraPrioFotoAtivas_<2&&_auraPrioFotoJobs_.length){
+    var run=_auraPrioFotoJobs_.shift();_auraPrioFotoAtivas_++;
+    Promise.resolve().then(run).catch(function(){}).finally(function(){_auraPrioFotoAtivas_--;auraPrioMobileFotoFila_();});
+  }
+}
+function auraPrioMobileFoto_(id,ean,nome){
+  var box=document.getElementById('tarefaFoto_'+id);if(!box||box.dataset.prioFoto)return;box.dataset.prioFoto='1';
+  function job(){
+    _auraPrioFotoJobs_.push(async function(){if(!box.isConnected)return;var r=null;try{r=ean?await resolverFotoDriveCosmos(ean,nome):null;}catch(e){}
+      if(box.isConnected&&document.getElementById('tarefaFoto_'+id)===box)_setTarefaFoto(id,r&&r.img?r.img:null);
+    });auraPrioMobileFotoFila_();
+  }
+  if('IntersectionObserver' in window){
+    if(!_auraPrioFotoObserver_)_auraPrioFotoObserver_=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){_auraPrioFotoObserver_.unobserve(e.target);if(e.target._auraFotoJob)e.target._auraFotoJob();}});},{rootMargin:'200px'});
+    box._auraFotoJob=job;_auraPrioFotoObserver_.observe(box);
+  }else job();
+}
+
 function _buildTarefaCards(prefixo) {
   return _tarefasPendentes.map(function(t, i) {
+    if(t.tipoTarefa==='prioridade_acao')return auraPrioMobileCard_(t,prefixo+i,false);
     var ehRefrig=_tarefaAutoRefrigerada_(t);
     var jaConfirmada = t._localConfirmada || false;
     var id = prefixo + i;
@@ -3569,10 +3630,7 @@ function _setTarefaFoto(id, img) {
   }
 }
 
-async function _carregarFotoTarefa(id, ean, nomeProduto) {
-  var resolvido = await resolverFotoDriveCosmos(ean);
-  _setTarefaFoto(id, resolvido && resolvido.img ? resolvido.img : null);
-}
+async function _carregarFotoTarefa(id,ean,nomeProduto){auraPrioMobileFoto_(id,ean,nomeProduto);}
 
 function carregarFotosTarefas(prefixo) {
   _tarefasPendentes.forEach(function(t, i) {
@@ -3713,15 +3771,15 @@ async function carregarTarefasHistorico(manual){
   var token=++_tarefasHistToken;if(st){st.className='tarefas-hist-status show';st.innerHTML='<i class="ti ti-loader-2"></i> Consultando o histórico de tarefas…';}if(lista)lista.innerHTML='';
   try{
     var ctrl=typeof AbortController!=='undefined'?new AbortController():null,timer=ctrl?setTimeout(function(){ctrl.abort();},45000):null;
-    var resp=await fetch(cfg.url+'?action=buscarTarefasHistorico&email='+encodeURIComponent(cfg.email)+'&_='+Date.now(),ctrl?{cache:'no-store',signal:ctrl.signal}:{cache:'no-store'});if(timer)clearTimeout(timer);
+    var resp=await fetch(cfg.url+'?action=buscarTarefasHistorico&prioridades=1&email='+encodeURIComponent(cfg.email)+(manual?'&force=1':'')+'&_='+Date.now(),ctrl?{cache:'no-store',signal:ctrl.signal}:{cache:'no-store'});if(timer)clearTimeout(timer);
     if(!resp.ok)throw new Error('HTTP '+resp.status);
-    var data=await resp.json();if(token!==_tarefasHistToken)return {ok:true,cancelled:true};if(!data||!data.ok)throw new Error((data&&data.erro)||'Não foi possível consultar as tarefas.');
-    _tarefasHistorico=(data.tarefas||[]).map(function(t){if(!t.fase)t.fase=tarefasHistFaseLocal_(t);return t;});_tarefasHistorico.sort(function(a,b){return tarefasHistTs_(b)-tarefasHistTs_(a);});
+    var data=await resp.json();if(token!==_tarefasHistToken)return {ok:true,cancelled:true};if(!data||!data.ok||data.prioridadesVersao!==876)throw new Error((data&&data.erro)||'Atualize o backend para v8.76.');
+    _tarefasHistorico=(data.tarefas||[]).map(function(t){if(!t.fase)t.fase=tarefasHistFaseLocal_(t);return t;});_tarefasHistorico.sort(auraPrioMobileOrdem_);
     if(st){st.className='tarefas-hist-status';st.textContent='';}renderTarefasHistorico();return {ok:true,total:_tarefasHistorico.length};
   }catch(e){
     if(token!==_tarefasHistToken)return {ok:true,cancelled:true};
     var erro=String(e&&e.message||e||'Falha ao carregar tarefas.');
-    try{var locais=JSON.parse(localStorage.getItem('coleta_tarefas')||'[]');_tarefasHistorico=locais.filter(function(t){return String(t.email||'').toLowerCase()===String(cfg.email||'').toLowerCase();}).map(function(t){t=Object.assign({},t);t.fase=tarefasHistFaseLocal_(t);return t;});renderTarefasHistorico();if(st){st.className='tarefas-hist-status show';st.textContent='Sem conexão com a AURA — exibindo o histórico disponível neste aparelho.';}}catch(e2){if(st){st.className='tarefas-hist-status show err';st.textContent='Falha ao carregar tarefas: '+erro;}}
+    try{var locais=JSON.parse(localStorage.getItem('coleta_tarefas')||'[]');_tarefasHistorico=locais.filter(function(t){return t.tipoTarefa!=='prioridade_acao'&&(!t.automatica||tarefasHistFaseLocal_(t)==='concluida')&&String(t.email||'').toLowerCase()===String(cfg.email||'').toLowerCase();}).map(function(t){t=Object.assign({},t);t.fase=tarefasHistFaseLocal_(t);return t;});renderTarefasHistorico();if(st){st.className='tarefas-hist-status show';st.textContent='Sem conexão com a AURA — exibindo o histórico disponível neste aparelho.';}}catch(e2){if(st){st.className='tarefas-hist-status show err';st.textContent='Falha ao carregar tarefas: '+erro;}}
     return {ok:false,error:'Não foi possível atualizar o histórico de tarefas: '+erro};
   }
 }
@@ -7083,8 +7141,8 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
     fecharCentralTarefas();buscarTarefas(true).then(function(){setTimeout(function(){auraRenderTarefasModal_();},30);});
   };
   function htmlAviso_(nome,cached){
-    var temCache=cached!==null&&cached>0,numero=temCache?String(cached):'…',rot=temCache?(' tarefa'+(cached===1?'':'s')+' pendente'+(cached===1?'':'s')+' para hoje'):' tarefas de hoje';
-    return '<div class="aura-task-notice"><div class="aura-task-notice-kicker">AURA · Tarefas do dia</div><h3><span id="auraTaskNome">'+nome+'</span>, há <span id="auraTaskCount" class="count'+(temCache?'':' loading')+'">'+numero+'</span><span id="auraTaskRotulo">'+rot+'</span></h3><p>Verifique os produtos pendentes. Se for de <b>prateleira</b>, leve para o carrinho de ofertas. Se for <b>refrigerado</b>, etiquete e mantenha na frente do expositor.</p><div class="aura-task-notice-price">Quando houver ação por validade, use o <b>preço sugerido</b> mostrado pela AURA.</div><div class="aura-task-notice-actions"><button id="auraTaskContinueBtn">Continuar no app</button><button id="auraTaskOpenBtn" class="primary">Ver tarefas</button></div></div>';
+    var temCache=cached!==null&&cached>0,numero=temCache?String(cached):'…',rot=temCache?(' tarefa'+(cached===1?'':'s')+' pendente'+(cached===1?'':'s')+' na fila de prioridades'):' tarefas pendentes';
+    return '<div class="aura-task-notice"><div class="aura-task-notice-kicker">AURA · Tarefas do dia</div><h3><span id="auraTaskNome">'+nome+'</span>, há <span id="auraTaskCount" class="count'+(temCache?'':' loading')+'">'+numero+'</span><span id="auraTaskRotulo">'+rot+'</span></h3><p>Confira os produtos por ordem de prioridade e validade. Marque resolvido após tomar a providência necessária.</p><div class="aura-task-notice-price">A conclusão é compartilhada com o AURA System. Tarefas delegadas mantêm suas instruções.</div><div class="aura-task-notice-actions"><button id="auraTaskContinueBtn">Continuar no app</button><button id="auraTaskOpenBtn" class="primary">Ver tarefas</button></div></div>';
   }
   function prepararAvisoImediato_(){
     var cfg=loadCfg();if(!cfg||!cfg.email)return null;var nome=nomeAtual_(cfg),sess=getSessao_(cfg.email),ctx={cfg:cfg,nome:nome,sess:sess,qtd:0,acao:'',fechado:false,regAcesso:false};
@@ -7101,7 +7159,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
   function aplicarQtdAviso_(ctx,qtd){
     qtd=Math.max(0,Number(qtd)||0);cacheCountSet_(ctx&&ctx.cfg&&ctx.cfg.email,qtd);if(!ctx)return;ctx.qtd=qtd;
     if(qtd<=0){if(!ctx.fechado){fecharAviso_();ctx.fechado=true;}registrarAvisoBg_(ctx,'sem_pendencias',false);return;}
-    if(ctx.fechado)return;var c=document.getElementById('auraTaskCount'),r=document.getElementById('auraTaskRotulo');if(c){c.textContent=String(qtd);c.classList.remove('loading');}if(r)r.textContent=' tarefa'+(qtd===1?'':'s')+' pendente'+(qtd===1?'':'s')+' para hoje';registrarAvisoBg_(ctx,'exibido',true);
+    if(ctx.fechado)return;var c=document.getElementById('auraTaskCount'),r=document.getElementById('auraTaskRotulo');if(c){c.textContent=String(qtd);c.classList.remove('loading');}if(r)r.textContent=' tarefa'+(qtd===1?'':'s')+' pendente'+(qtd===1?'':'s')+' na fila de prioridades';registrarAvisoBg_(ctx,'exibido',true);
   }
   var originalBuscar=window.buscarTarefas;
   if(typeof originalBuscar==='function')window.buscarTarefas=async function(){
@@ -7112,10 +7170,10 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
   [['registrar','Coleta','Registrou produto e validade'],['iniciarScanner','Scanner de produtos','Iniciou scanner de códigos de barras'],['confirmarTarefa','Tarefas','Confirmou estoque da tarefa'],['responderCarrinhoTarefa','Tarefas','Atualizou situação da tarefa'],['tarefasHistFinalizar_','Tarefas','Finalizou ação da tarefa'],['nfeColetaIniciarScan','Conferência NF-e','Iniciou scanner da chave de acesso'],['nfeEscanearEan_','Conferência NF-e','Iniciou scanner de código do produto'],['nfeColetaBuscarChave','Conferência NF-e','Consultou NF-e pela chave'],['nfeColetaSalvar','Conferência NF-e','Gravou validades da NF-e'],['abrirRetiradas','Retiradas','Abriu lista de retiradas de vencidos'],['carregarRetiradas','Retiradas','Consultou retiradas'],['abrirHistoricoNFe','Conferência NF-e','Abriu histórico de NF-e'],['nfeHistRetomarPendente_','Conferência NF-e','Retomou NF-e pendente'],['nfeHistSalvarEdicao_','Conferência NF-e','Salvou correção no histórico de NF-e']].forEach(function(x){wrapAudit_(x[0],x[1],x[2]);});
   async function syncCentralSilencioso_(){
     if(_taskSilentBusy||!window._tarefasHistAberta||document.visibilityState==='hidden')return;var cfg=loadCfg();if(!cfg.url||!cfg.email)return;_taskSilentBusy=true;
-    try{var resp=await fetch(cfg.url+'?action=buscarTarefasHistorico&email='+encodeURIComponent(cfg.email)+'&_='+Date.now(),{cache:'no-store'}),data=await resp.json();if(!data||!data.ok)return;var nova=(data.tarefas||[]).map(function(t){if(!t.fase)t.fase=tarefasHistFaseLocal_(t);return t;});var sigAnt=JSON.stringify((_tarefasHistorico||[]).map(function(t){return [t.id,t.fase||tarefasHistFaseLocal_(t),t.carrinhoStatus,t.quantidadeConfirmada];})),sigNova=JSON.stringify(nova.map(function(t){return [t.id,t.fase||tarefasHistFaseLocal_(t),t.carrinhoStatus,t.quantidadeConfirmada];}));if(sigAnt!==sigNova){_tarefasHistorico=nova;_tarefasHistorico.sort(function(a,b){return tarefasHistTs_(b)-tarefasHistTs_(a);});renderTarefasHistorico();_tarefasPendentes=nova.filter(function(t){var f=t.fase||tarefasHistFaseLocal_(t);return f==='pendente'||f==='respondida';});atualizarBadge_();}}
+    try{var resp=await fetch(cfg.url+'?action=buscarTarefasHistorico&prioridades=1&email='+encodeURIComponent(cfg.email)+'&_='+Date.now(),{cache:'no-store'}),data=await resp.json();if(!data||!data.ok||data.prioridadesVersao!==876)return;var nova=(data.tarefas||[]).map(function(t){if(!t.fase)t.fase=tarefasHistFaseLocal_(t);return t;}).sort(auraPrioMobileOrdem_);var sigAnt=JSON.stringify((_tarefasHistorico||[]).map(function(t){return [t.id,t.fase||tarefasHistFaseLocal_(t),t.carrinhoStatus,t.quantidadeConfirmada,t.score,t.prioridadeRev,t.prioridadeUltima,t.prioridadeSaldo];})),sigNova=JSON.stringify(nova.map(function(t){return [t.id,t.fase||tarefasHistFaseLocal_(t),t.carrinhoStatus,t.quantidadeConfirmada,t.score,t.prioridadeRev,t.prioridadeUltima,t.prioridadeSaldo];}));if(sigAnt!==sigNova){_tarefasHistorico=nova;_tarefasHistorico.sort(auraPrioMobileOrdem_);renderTarefasHistorico();_tarefasPendentes=nova.filter(function(t){var f=t.fase||tarefasHistFaseLocal_(t);return f==='pendente'||f==='respondida';});atualizarBadge_();}}
     catch(e){}finally{_taskSilentBusy=false;}
   }
-  _taskPollTimer=setInterval(syncCentralSilencioso_,5000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(syncCentralSilencioso_,80);});
+  _taskPollTimer=setInterval(syncCentralSilencioso_,15000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(syncCentralSilencioso_,80);});
   console.info('[AURA] tarefas automáticas v3.1 — identidade tablet obrigatória antes do popup');
 })();
 </script>
@@ -7137,7 +7195,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
   'use strict';
   var SETORES=['Açougue','Bazar','Bebidas','Congelados','Frios','Horti','Laticínios','Limpeza','Outros','Padaria','Perfumaria','Pet','Pilhas/Baterias','Seca','Seca doce'];
   var SETOR_ORDEM={};SETORES.forEach(function(s,i){SETOR_ORDEM[s]=i;});
-  window._auraTaskDiasFilter='';window._auraTaskSetorFilter='';window._auraTaskOpenGroups={};
+  window._auraTaskDiasFilter='';window._auraTaskSetorFilter='';window._auraTaskPrioridadeFilter='';window._auraTaskOpenGroups={};
   function norm(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
   function setorValido(v){var n=norm(v);if(n==='fiambreria')return 'Frios';for(var i=0;i<SETORES.length;i++)if(norm(SETORES[i])===n)return SETORES[i];return '';}
   function inferSetorNome(t){var n=' '+norm((t&&t.produto||'')+' '+(t&&t.descricao||''))+' ';
@@ -7166,15 +7224,17 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
   function ensureControls(){
     var body=document.querySelector('#tarefasHistView .tarefas-hist-body'),tabs=body&&body.querySelector('.tarefas-hist-tabs');if(!body||!tabs||document.getElementById('auraTaskFilters'))return;
     var box=document.createElement('div');box.id='auraTaskFilters';box.className='aura-task-filters';
-    box.innerHTML='<div class="aura-task-filter-title"><i class="ti ti-adjustments-horizontal"></i> Filtrar tarefas</div><div class="aura-task-filter-grid"><select id="auraTaskDiasSel" onchange="auraTaskDiasFilter_(this.value)"><option value="">Todos os vencimentos</option></select><select id="auraTaskSectorSel" onchange="auraTaskSetorFilter_(this.value)"><option value="">Todos os setores</option>'+SETORES.map(function(s){return '<option value="'+tarefasHistEsc_(s)+'">'+tarefasHistEsc_(s)+'</option>';}).join('')+'</select><button class="aura-task-clear-filter" type="button" onclick="auraTaskClearFilters_()"><i class="ti ti-filter-off"></i> Limpar</button></div><div class="aura-task-filter-note">Escolha o setor e quantos dias faltam para o vencimento.</div>';
+    box.innerHTML='<div class="aura-task-filter-title"><i class="ti ti-adjustments-horizontal"></i> Filtrar tarefas</div><div class="aura-task-filter-grid"><select id="auraTaskDiasSel" onchange="auraTaskDiasFilter_(this.value)"><option value="">Todos os vencimentos</option></select><select id="auraTaskSectorSel" onchange="auraTaskSetorFilter_(this.value)"><option value="">Todos os setores</option>'+SETORES.map(function(s){return '<option value="'+tarefasHistEsc_(s)+'">'+tarefasHistEsc_(s)+'</option>';}).join('')+'</select><select id="auraTaskPrioridadeSel" onchange="auraTaskPrioridadeFilter_(this.value)"><option value="">Todas as prioridades</option><option value="total">Prioridade total</option><option value="alta">Prioridade alta</option><option value="conferir">Conferir saldo</option><option value="manual">Delegadas / histórico anterior</option></select><button class="aura-task-clear-filter" type="button" onclick="auraTaskClearFilters_()"><i class="ti ti-filter-off"></i> Limpar</button></div><div class="aura-task-filter-note">Fila compartilhada do AURA · maior prioridade primeiro.</div>';
     tabs.insertAdjacentElement('afterend',box);
   }
   window.auraTaskDiasFilter_=function(v){window._auraTaskDiasFilter=String(v||'');renderTarefasHistorico();};
   window.auraTaskSetorFilter_=function(v){window._auraTaskSetorFilter=String(v||'');renderTarefasHistorico();};
-  window.auraTaskClearFilters_=function(){window._auraTaskDiasFilter='';window._auraTaskSetorFilter='';var d=document.getElementById('auraTaskDiasSel'),s=document.getElementById('auraTaskSectorSel');if(d)d.value='';if(s)s.value='';renderTarefasHistorico();};
+  window.auraTaskPrioridadeFilter_=function(v){window._auraTaskPrioridadeFilter=String(v||'');renderTarefasHistorico();};
+  window.auraTaskClearFilters_=function(){window._auraTaskPrioridadeFilter='';var p=document.getElementById('auraTaskPrioridadeSel');if(p)p.value='';window._auraTaskDiasFilter='';window._auraTaskSetorFilter='';var d=document.getElementById('auraTaskDiasSel'),s=document.getElementById('auraTaskSectorSel');if(d)d.value='';if(s)s.value='';renderTarefasHistorico();};
   window.auraTaskToggleGroup_=function(key){window._auraTaskOpenGroups[key]=!window._auraTaskOpenGroups[key];renderTarefasHistorico();};
   function popularDias(base){var sel=document.getElementById('auraTaskDiasSel');if(!sel)return;var atual=window._auraTaskDiasFilter||'',keys={};base.forEach(function(x){keys[diasKey(x.t)]=true;});var arr=Object.keys(keys).sort(function(a,b){return diasOrdemKey(a)-diasOrdemKey(b);});var opts=['<option value="">Todos os vencimentos</option>'];arr.forEach(function(k){var label;if(k==='passado')label='Já vencidas (histórico)';else if(k==='semdata')label='Sem data';else {var n=Number(k);label=n===0?'Vence hoje':n===1?'Vence amanhã':'Vence em '+n+' dias';}opts.push('<option value="'+tarefasHistEsc_(k)+'">'+tarefasHistEsc_(label)+'</option>');});sel.innerHTML=opts.join('');sel.value=atual;}
   function renderCard(t,idx){
+    if(t.tipoTarefa==='prioridade_acao')return auraPrioMobileCard_(t,'g'+idx,true);
     var fase=t.fase||tarefasHistFaseLocal_(t),setor=setorTarefa(t),icone=fase==='pendente'?'ti-clock':(fase==='respondida'?'ti-message-check':'ti-circle-check'),rotulo=fase==='pendente'?'Pendente':(fase==='respondida'?'Respondida':'Concluída'),idJs=tarefasHistJs_(t.id),q=t.quantidadeConfirmada!==null&&t.quantidadeConfirmada!==undefined?Number(t.quantidadeConfirmada):null,answer='';
     if(fase==='respondida')answer='<div class="tarefas-hist-answer"><b>Quantidade respondida:</b> '+(q||0)+' un.<br>Falta concluir a ação comercial indicada.</div><div class="tarefas-hist-actions"><button class="tarefas-hist-action ok" onclick="tarefasHistFinalizar_(\''+idJs+'\',\'sim\')"><i class="ti ti-circle-check"></i> Concluído</button><button class="tarefas-hist-action warn" onclick="tarefasHistFinalizar_(\''+idJs+'\',\'nao\')"><i class="ti ti-clock"></i> Ainda não</button></div>';
     else if(fase==='pendente')answer='<div class="tarefas-hist-actions"><button class="tarefas-hist-action primary" onclick="tarefasHistResponderPendente_(\''+idJs+'\')"><i class="ti ti-player-play"></i> Executar tarefa</button></div>';
@@ -7192,13 +7252,14 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
     if(_tarefasHistBusca){var termos=tarefasHistNormBusca_(_tarefasHistBusca).split(/\s+/).filter(Boolean);base=base.filter(function(x){var h=tarefasHistTextoBusca_(x.t)+' '+tarefasHistNormBusca_(setorTarefa(x.t)+' '+diasLabel(x.t));return termos.every(function(z){return h.indexOf(z)>=0;});});}
     popularDias(base);
     var ds=document.getElementById('auraTaskDiasSel'),ss=document.getElementById('auraTaskSectorSel');if(ds&&ds.value!==window._auraTaskDiasFilter)ds.value=window._auraTaskDiasFilter;if(ss&&ss.value!==window._auraTaskSetorFilter)ss.value=window._auraTaskSetorFilter;
-    var dados=base.filter(function(x){var dk=diasKey(x.t),s=setorTarefa(x.t);return (!window._auraTaskDiasFilter||dk===window._auraTaskDiasFilter)&&(!window._auraTaskSetorFilter||s===window._auraTaskSetorFilter);});
+    var dados=base.filter(function(x){var dk=diasKey(x.t),s=setorTarefa(x.t);var pr=x.t.tipoTarefa==='prioridade_acao'?x.t.prioridade:'manual';return (!window._auraTaskDiasFilter||dk===window._auraTaskDiasFilter)&&(!window._auraTaskSetorFilter||s===window._auraTaskSetorFilter)&&(!window._auraTaskPrioridadeFilter||pr===window._auraTaskPrioridadeFilter);});
     if(!dados.length){lista.innerHTML='<div class="aura-task-empty-filter"><i class="ti ti-filter-search"></i>Nenhuma tarefa encontrada com estes filtros.</div>';return;}
-    var grupos={};dados.forEach(function(x){var dk=diasKey(x.t),s=setorTarefa(x.t),key=dk+'|'+s;if(!grupos[key])grupos[key]={key:key,dk:dk,setor:s,itens:[]};grupos[key].itens.push(x);});
-    var arr=Object.keys(grupos).map(function(k){return grupos[k];});arr.sort(function(a,b){return diasOrdemKey(a.dk)-diasOrdemKey(b.dk)||((SETOR_ORDEM[a.setor]??99)-(SETOR_ORDEM[b.setor]??99))||a.setor.localeCompare(b.setor,'pt-BR');});
+    var grupos={};dados.forEach(function(x){var pr=x.t.tipoTarefa==='prioridade_acao'?x.t.prioridade:'',dk=diasKey(x.t),s=setorTarefa(x.t),key=pr?'PRIO-'+pr:dk+'|'+s;if(!grupos[key])grupos[key]={key:key,dk:dk,setor:s,pr:pr,itens:[]};grupos[key].itens.push(x);});
+    var pesos={total:0,alta:1,conferir:2},arr=Object.keys(grupos).map(function(k){return grupos[k];});arr.sort(function(a,b){return (a.pr?pesos[a.pr]:3)-(b.pr?pesos[b.pr]:3)||diasOrdemKey(a.dk)-diasOrdemKey(b.dk)||((SETOR_ORDEM[a.setor]??99)-(SETOR_ORDEM[b.setor]??99))||a.setor.localeCompare(b.setor,'pt-BR');});
+    arr.forEach(function(g){if(g.pr)g.itens.sort(function(a,b){return auraPrioMobileOrdem_(a.t,b.t);});});
     if(arr.length===1&&window._auraTaskOpenGroups[arr[0].key]===undefined)window._auraTaskOpenGroups[arr[0].key]=true;else if(arr.length&&Object.keys(window._auraTaskOpenGroups).length===0)window._auraTaskOpenGroups[arr[0].key]=true;
     var fotos=[];
-    lista.innerHTML='<div class="aura-task-groups">'+arr.map(function(g){var open=!!window._auraTaskOpenGroups[g.key],ref=g.itens[0]&&g.itens[0].t||{},titulo=(g.dk==='passado'?'HISTÓRICO · ':g.dk==='semdata'?'SEM DATA · ':diasLabel(ref).toUpperCase()+' · ')+tarefasHistEsc_(g.setor).toUpperCase(),sub=g.itens.length+' produto'+(g.itens.length===1?'':'s')+' deste setor',body='';if(open){body=g.itens.map(function(x){fotos.push(x);return renderCard(x.t,x.idx);}).join('');}return '<section class="aura-task-group'+(open?' open':'')+'"><button type="button" class="aura-task-group-hd" onclick="auraTaskToggleGroup_(\''+tarefasHistJs_(g.key)+'\')"><span class="aura-task-group-chevron"><i class="ti ti-chevron-right"></i></span><span class="aura-task-group-main"><span class="aura-task-group-title">'+titulo+'</span><span class="aura-task-group-sub">'+tarefasHistEsc_(sub)+'</span></span><span class="aura-task-group-count">'+g.itens.length+'</span></button><div class="aura-task-group-body">'+body+'</div></section>';}).join('')+'</div>';
+    lista.innerHTML='<div class="aura-task-groups">'+arr.map(function(g){var open=!!window._auraTaskOpenGroups[g.key],ref=g.itens[0]&&g.itens[0].t||{},titulo=g.pr?auraPrioMobileRotulo_(g.pr):(g.dk==='passado'?'HISTÓRICO · ':g.dk==='semdata'?'SEM DATA · ':diasLabel(ref).toUpperCase()+' · ')+tarefasHistEsc_(g.setor).toUpperCase(),sub=g.itens.length+' produto'+(g.itens.length===1?'':'s')+(g.pr?' · maior pontuação primeiro':' deste setor'),body='';if(open){body=g.itens.map(function(x){fotos.push(x);return renderCard(x.t,x.idx);}).join('');}return '<section class="aura-task-group'+(open?' open':'')+'"><button type="button" class="aura-task-group-hd" onclick="auraTaskToggleGroup_(\''+tarefasHistJs_(g.key)+'\')"><span class="aura-task-group-chevron"><i class="ti ti-chevron-right"></i></span><span class="aura-task-group-main"><span class="aura-task-group-title">'+titulo+'</span><span class="aura-task-group-sub">'+tarefasHistEsc_(sub)+'</span></span><span class="aura-task-group-count">'+g.itens.length+'</span></button><div class="aura-task-group-body">'+body+'</div></section>';}).join('')+'</div>';
     fotos.forEach(function(x){_carregarFotoTarefa('g'+x.idx,x.t.cod,x.t.produto);});
   };
   window.tarefasHistResponderPendente_=function(id){
