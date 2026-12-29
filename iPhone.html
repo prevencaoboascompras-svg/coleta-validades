@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AURA Coleta v8.76.3 — data automática na primeira abertura da NF-e -->
+<!-- AURA Coleta v8.76.5 — descrição NF-e em destaque e revisão EAN -->
 <!-- AURA Coleta v8.76.2 — navegação pendente e localização inteligente pelo XML -->
 <!-- AURA Coleta v8.76.1 — conciliação automática segura e orientação de recebimento -->
 <!-- AURA Coleta v8.76 — fila central de prioridades por setor; base v8.75.1 -->
@@ -1384,6 +1384,10 @@ body.tarefas-hist-aberta{overflow:hidden}
 #nfeLocalFiltro{width:100%;box-sizing:border-box;height:42px;background:var(--surf);border:1px solid var(--bds);border-radius:8px;padding:0 10px;color:var(--tx);font-size:16px}
 .nfe-local-filterline{display:flex;align-items:center;gap:7px;font-size:12px;margin:10px 0;color:var(--tx2)}
 #nfeLocalSugHint{font-size:11px;color:var(--tx2);margin:7px 0}
+
+.nfe-ponte{border:1px solid #1d9e75;border-radius:9px;padding:9px;margin:0 0 10px;background:rgba(29,158,117,.07);display:grid;gap:6px}.nfe-ponte-title{font-weight:800;font-size:12px}.nfe-ponte-hint{font-size:11px;color:var(--tx2);line-height:1.35}.nfe-ponte-option{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:8px 10px;background:var(--surf);color:var(--tx);border:1px solid var(--bd);border-radius:7px;gap:3px;cursor:pointer;overflow-wrap:anywhere}.nfe-ponte-option b{font-size:12px}.nfe-ponte-option span{font-size:11px;color:var(--tx2)}
+
+.nfe-descricao-banco{font-size:12px;line-height:1.3;color:var(--tx2);overflow-wrap:anywhere}.nfe-descricao-banco .lbl{display:block;font-size:10px;font-weight:700}.nfe-rev-resumo{width:100%;border:1px solid var(--bd);background:var(--bg);border-radius:9px;padding:8px;display:grid;gap:6px;font-size:11px}.nfe-rev-resumo.warn{border-color:#b7791f;background:rgba(183,121,31,.08)}.nfe-rev-resumo.ok{border-color:rgba(29,158,117,.5)}.nfe-rev-codes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.nfe-rev-codes>div{min-width:0}.nfe-rev-codes span,.nfe-rev-detail small,.nfe-rev-resultado small{display:block;font-size:10px;color:var(--tx2)}.nfe-rev-codes b{display:block;font-size:12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.nfe-rev-hint{color:var(--tx2);font-size:11px;line-height:1.3}.nfe-rev-resumo.warn .nfe-rev-hint{color:#b7791f;font-weight:700}.nfe-rev-resumo button{justify-self:start}.nfe-rev-detail{display:grid;gap:5px}.nfe-rev-detail strong,.nfe-rev-resultado strong{font-size:15px;overflow-wrap:anywhere}.nfe-rev-detail b{font-size:13px}.nfe-rev-panel{width:min(560px,100%);max-height:88dvh;overflow:auto;background:var(--bg);color:var(--tx);padding:14px;border-radius:14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 40px rgba(0,0,0,.3)}.nfe-rev-panel header{display:flex;justify-content:space-between;gap:8px;align-items:center}.nfe-rev-panel p{font-size:12px;margin:0}.nfe-rev-inputrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.nfe-rev-inputrow input{min-width:120px;flex:1;background:var(--surf);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:10px;font-size:16px}.nfe-rev-choices{display:flex;gap:5px;flex-wrap:wrap}.nfe-rev-resultado{border:1px solid var(--bd);border-radius:8px;padding:10px;display:grid;gap:5px;font-size:12px}.nfe-rev-check{display:flex;gap:8px;align-items:flex-start;font-size:12px;margin-bottom:10px}.nfe-rev-apply{width:100%;background:#1d9e75;color:#fff;border:0;border-radius:9px;padding:13px;font-weight:800}#nfeRevisaoEANModal{display:flex;align-items:center;justify-content:center;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:100850;padding:12px}#nfeRevisaoEANModal[hidden]{display:none!important}@media(max-width:420px){.nfe-rev-codes{grid-template-columns:repeat(2,minmax(0,1fr))}.nfe-rev-codes>div:last-child{grid-column:1/-1}.nfe-rev-panel{padding:12px}}
 #nfeLocalResultados{display:flex;flex-direction:column;gap:6px;max-height:min(42vh,420px);overflow:auto;overscroll-behavior:contain}
 .nfe-local-result{display:flex;flex-direction:column;gap:4px;align-items:flex-start;width:100%;text-align:left;padding:10px;background:var(--surf);color:var(--tx);border:1px solid var(--bd);border-radius:8px;cursor:pointer;overflow-wrap:anywhere}
 .nfe-local-result b{font-size:13px;line-height:1.3}.nfe-local-result span{font-size:11px;color:var(--tx2);line-height:1.25}
@@ -1449,7 +1453,7 @@ body.tarefas-hist-aberta{overflow:hidden}
 <header class="hdr">
   <div>
     <div class="hdr-title">Coleta de <span>Validades</span></div>
-    <div class="hdr-sub">Bipagem de produtos · v8.76.3</div>
+    <div class="hdr-sub">Bipagem de produtos · v8.76.5</div>
   </div>
   <div style="display:flex;gap:8px;align-items:center">
     <button class="hdr-btn" id="trocaUsuarioBtn" onclick="iniciarModoTablet()" title="Trocar usuário" style="display:none">
@@ -4914,6 +4918,7 @@ function nfeCancelarScannerEan_(){
   try{pararScanner();}catch(e){}
   nfeVinculoScanBar_(false);
   nfeReabrirConferencia_();
+  if(typeof nfeRevCameraVoltar_==='function'&&_nfeRevCamera_)nfeRevCameraVoltar_();
 }
 function nfeReceberEanCamera_(code){
   var idx=_nfeVinculoScanIndex;
@@ -4929,6 +4934,7 @@ function nfeReceberEanCamera_(code){
   nfeVinculoScanBar_(false);
   try{if(navigator.vibrate)navigator.vibrate([50,30,50]);}catch(e){}
   try{tocarBip();}catch(e){}
+  if(typeof nfeRevCameraVoltar_==='function'&&_nfeRevCamera_){nfeReabrirConferencia_();nfeRevCameraVoltar_(ean);return true;}
   nfeSetEan_(idx,ean);
   nfeReabrirConferencia_();
   setTimeout(function(){nfeValidarEan_(idx);},80);
@@ -5026,7 +5032,7 @@ function nfeLiveMudou_(a,b){if(!a||!b)return true;return !nfeLiveIgual_(a.itens,
 function nfeLiveVisivel_(){var el=document.getElementById('nfeOverlay');return !!(el&&el.classList.contains('open')&&_nfeColetaNota&&!_nfeColetaNota.jaProcessada);}
 function nfeLiveFoco_(){var el=document.activeElement,c=el&&el.closest&&el.closest('[id^="nfeItem"]');if(!c)return '';var m=c.id.match(/^nfeItem(\d+)$/);return m&&_nfeColetaNota?nfeLiveId_(_nfeColetaNota.itens[Number(m[1])]):'';}
 function nfeLiveCor_(s){var n=0;String(s||'').split('').forEach(function(c){n=(n*31+c.charCodeAt(0))>>>0;});return ['#176a50','#2854a0','#8a4c12','#7744a0','#a32c59','#236a83'][n%6];}
-function nfeLiveModal_(){return !!document.querySelector('#nfeDatePicker.open,#nfeVinculoManualModal,#nfeLocalModal:not([hidden])');}
+function nfeLiveModal_(){return !!document.querySelector('#nfeDatePicker.open,#nfeVinculoManualModal,#nfeLocalModal:not([hidden]),#nfeRevisaoEANModal:not([hidden])');}
 function nfeLiveBar_(){
   var body=document.getElementById('nfeBody');if(!body||!_nfeColetaNota||!document.getElementById('nfeItem0'))return;
   var bar=document.getElementById('nfeLiveBar');if(!bar){bar=document.createElement('div');bar.id='nfeLiveBar';bar.className='nfe-live-bar';body.insertBefore(bar,body.firstChild);}
@@ -5067,7 +5073,7 @@ function nfeLiveDadosRecebimento_(it,nota){
   function n(v){return Number(v)||0;}
   return [s(it.nItem),s(it.cProd),s(it.nome),s(it.ncm),s(it.cfop),s(it.xmlIndiceStatus),it.controlar!==false,!!it.validadeIndeterminada,!!it.conferenciaSemValidade,
     s(it.recebimentoStatus||'RECEBIDO').toUpperCase(),n(it.qCom),n(it.qtdRecebida===undefined?it.qCom:it.qtdRecebida),s(it.motivoDivergencia),
-    s(it.setor||it.setorSugerido||'Outros'),s(it.setorOrigem),nfeDigitos_(it.eanAura),s(it.status),s(it.origemVinculo),
+    s(it.setor||it.setorSugerido||'Outros'),s(it.setorOrigem),nfeDigitos_(it.eanAura),s(it.status),s(it.origemVinculo),it.revisaoEAN?JSON.stringify([it.revisaoEAN.ean,it.revisaoEAN.anterior,it.revisaoEAN.memorizar,it.revisaoEAN.por,it.revisaoEAN.em,it.revisaoEAN.metodo]):'',
     s(it.conversaoDecisao),!!it.conversaoExigirDecisao,n(it.fatorConversao||1),n(it.fatorConversaoSugerido||it.fatorConversao||1),n(it.qtdEstoque||it.qCom),
     s(it.uCom),s(it.unidadeAura||it.unidadeDestinoSugerida||it.uCom),
     s(it.escudoCodigo),s(it.escudoNome),s(it.escudoUnidade||'kg'),n(it.escudoFatorKg),!!it.escudoRemoverVinculo,
@@ -5351,7 +5357,7 @@ function nfeConcluirRecebimento_(info,confirmado){
   return true;
 }
 function nfeAbrir_(){ document.getElementById('nfeOverlay').classList.add('open'); document.body.style.overflow='hidden'; }
-function nfeColetaFechar(){ nfeLocalReset_(); nfeAutosaveAgora_(); document.getElementById('nfeOverlay').classList.remove('open'); document.body.style.overflow=''; _nfeModoScan=false; }
+function nfeColetaFechar(){ if(typeof nfeRevFechar_==='function')nfeRevFechar_(); nfeLocalReset_(); nfeAutosaveAgora_(); document.getElementById('nfeOverlay').classList.remove('open'); document.body.style.overflow=''; _nfeModoScan=false; }
 function nfeColetaNova(){ nfeLocalReset_(); _nfeColetaNota=null; nfeRenderEntradaChave_(); }
 function nfeRenderEntradaChave_(){ nfeLocalReset_();
   var dg=document.getElementById('nfeIndDiag');if(dg){dg.className='nfe-ind-diag';dg.innerHTML='';}
@@ -5901,8 +5907,8 @@ function nfeItemHtml_(it,i){
   var aguardando=it.status==='aguardando_cadastro'&&it.eanAura;
   var qtd=Number(it.qtdEstoque||it.qCom||0)||0;
   var nomeAURA=String(it.nomeAura||'').trim();
-  var nomeNF=String(it.nome||'Item da NF-e').trim();
-  var nomeExibir=nomeAURA||nomeNF||'Item da NF-e';
+  var nomeNF=String(it.nome||'').trim();
+  var nomeExibir=nomeNF||nomeAURA||'Item da NF-e';
   var qtdNF=nfeFmtQtd_(it.qCom)+' '+nfeEsc_(it.uCom||'');
   var recebimentoStatus=String(it.recebimentoStatus||'RECEBIDO').toUpperCase();
 
@@ -5946,7 +5952,7 @@ function nfeItemHtml_(it,i){
     return '<div class="nfe-lote-wrap"><div class="nfe-lote">'+data+fab+qtd+remover+'</div>'+nfeShelfLifeBadgeHtml_(i,li)+'</div>';
   }).join('');
   if(it.validadeIndeterminada===true)lotes='<div class="nfe-lote-indeterminada-summary"><i class="ti ti-infinity"></i> Validade indeterminada · item conferido sem lote de validade</div>';
-  var infoNF=(nomeAURA&&nomeNF&&nomeAURA!==nomeNF)?('<div class="nfe-info-line"><span class="lbl">Descrição na NF-e</span>'+nfeEsc_(nomeNF)+'</div>'):'';
+  var infoNF=nomeAURA&&nomeNF?('<div class="nfe-info-line nfe-descricao-banco"><span class="lbl">Descrição no Banco AURA</span>'+nfeEsc_(nomeAURA)+'</div>'):'';
   var gravacaoHtml=it._erroGravacao
     ?('<div style="margin:0 0 10px;padding:10px 12px;border:1px solid #e24b4a;border-radius:9px;background:rgba(226,75,74,.10);color:#e24b4a;font-size:11px;font-weight:800"><i class="ti ti-alert-triangle"></i> PENDENTE: '+nfeEsc_(it._erroGravacao)+'</div>')
     :(it._salvoParcial?'<div style="margin:0 0 10px;padding:10px 12px;border:1px solid #1D9E75;border-radius:9px;background:rgba(29,158,117,.10);color:#1D9E75;font-size:11px;font-weight:800"><i class="ti ti-circle-check"></i> ESTE ITEM JÁ FOI GRAVADO — não será enviado novamente.</div>':'');
@@ -5962,7 +5968,7 @@ function nfeItemHtml_(it,i){
         +nfeThumbHtml_(it,i)
         +'<div class="nfe-item-main">'
           +'<div class="nfe-item-name">'+nfeEsc_(nomeExibir)+'</div>'
-          +(nomeAURA?'<div class="nfe-bank-tag"><i class="ti ti-database"></i> Banco AURA / Telecon</div>':(aguardando?'<div class="nfe-bank-tag" style="color:#B76E00"><i class="ti ti-hourglass"></i> Produto novo · será gravado agora e vinculado quando entrar na Telecon</div>':''))
+          +(nomeAURA?(nomeNF?'<div class="nfe-bank-tag"><i class="ti ti-file-invoice"></i> Descrição da NF-e</div>':'<div class="nfe-bank-tag">Banco AURA / Telecon</div>'):(aguardando?'<div class="nfe-bank-tag" style="color:#B76E00"><i class="ti ti-hourglass"></i> Produto novo · será gravado agora e vinculado quando entrar na Telecon</div>':''))
           +'<div class="nfe-info-list">'
             +infoNF
             +'<div class="nfe-info-line"><span class="lbl">Código fornecedor</span>'+nfeEsc_(it.cProd||'—')+'</div>'
@@ -5971,9 +5977,9 @@ function nfeItemHtml_(it,i){
           +'</div>'
         +'</div>'
       +'</div>'
-      +conversionHtml
+      +(typeof nfeRevResumoHtml_==='function'?nfeRevResumoHtml_(it,i):'')+conversionHtml
     +'</div>'
-    +'<div class="nfe-item-body">'+gravacaoHtml+escudoHtml+recebimentoExtra+'<div class="nfe-grid2"><div class="nfe-field"><label>EAN / código de barras</label><div class="nfe-ean-row"><div class="nfe-ean-search-wrap"><input id="nfeEan_'+i+'" type="text" inputmode="numeric" autocomplete="off" value="'+nfeEsc_(it._campoBusca!==undefined?it._campoBusca:(it.eanAura||''))+'" placeholder="Código interno/EAN ou nome" oninput="nfeBuscaProdutoInput_('+i+',this)" onkeydown="nfeCampoCodigoKey_(event,'+i+',this)" onblur="nfeCampoCodigoBlur_('+i+',this)"><button type="button" class="nfe-kbd-toggle" onclick="nfeTrocarTeclado_('+i+',this)" title="Buscar também por nome">ABC</button><div class="nfe-autocomplete" id="nfeAuto_'+i+'"></div></div><button class="nfe-mini-btn camera" aria-label="Abrir câmera para ler o EAN" title="Ler EAN pela câmera" onclick="nfeEscanearEan_('+i+')"><i class="ti ti-camera"></i> CÂMERA</button></div></div><div class="nfe-lotes-title"><span>'+(it.validadeIndeterminada===true?'Conferência sem lote de validade':'Validade(s) · distribuir a quantidade gravada')+'</span>'+(it.validadeIndeterminada===true?'':'<button class="nfe-add-lote" onclick="nfeAdicionarLote_('+i+')"><i class="ti ti-plus"></i> dividir lote</button>')+'</div>'+lotes+'</div>'
+    +'<div class="nfe-item-body">'+gravacaoHtml+escudoHtml+recebimentoExtra+(typeof nfePonteHtml_==='function'?nfePonteHtml_(it,i):'')+'<div class="nfe-grid2"><div class="nfe-field"><label>EAN / código de barras</label><div class="nfe-ean-row"><div class="nfe-ean-search-wrap"><input id="nfeEan_'+i+'" type="text" inputmode="numeric" autocomplete="off" value="'+nfeEsc_(it._campoBusca!==undefined?it._campoBusca:(it.eanAura||''))+'" placeholder="Código interno/EAN ou nome" oninput="nfeBuscaProdutoInput_('+i+',this)" onkeydown="nfeCampoCodigoKey_(event,'+i+',this)" onblur="nfeCampoCodigoBlur_('+i+',this)"><button type="button" class="nfe-kbd-toggle" onclick="nfeTrocarTeclado_('+i+',this)" title="Buscar também por nome">ABC</button><div class="nfe-autocomplete" id="nfeAuto_'+i+'"></div></div><button class="nfe-mini-btn camera" aria-label="Abrir câmera para ler o EAN" title="Ler EAN pela câmera" onclick="nfeEscanearEan_('+i+')"><i class="ti ti-camera"></i> CÂMERA</button></div></div><div class="nfe-lotes-title"><span>'+(it.validadeIndeterminada===true?'Conferência sem lote de validade':'Validade(s) · distribuir a quantidade gravada')+'</span>'+(it.validadeIndeterminada===true?'':'<button class="nfe-add-lote" onclick="nfeAdicionarLote_('+i+')"><i class="ti ti-plus"></i> dividir lote</button>')+'</div>'+lotes+'</div>'
   +'<div class="nfe-review-row nfe-review-bottom '+(confConfirmado?'ok':(confEstado.pronto?'ready':''))+'" id="nfeConfBox'+i+'">'+(it.controlar===false?'<span class="nfe-review-static"><i class="ti ti-infinity"></i> '+(confConfirmado?'VALIDADE INDETERMINADA · CONFERIDA':'AGUARDANDO VALIDADE INDETERMINADA')+'</span>':'<label class="nfe-review-check"><input id="nfeConfCheck'+i+'" type="checkbox" '+(confConfirmado?'checked ':'')+'onchange="nfeMarcarConferido_('+i+',this.checked)"><span><i class="ti ti-circle-check"></i> CONFERIDO</span></label>')+'<span class="nfe-review-msg" id="nfeConfText'+i+'">'+nfeEsc_(confMsg)+'</span></div>'+'</div>'
   +'</div>';
 }
@@ -6034,7 +6040,7 @@ function nfeSetSetor_(i,v){
   nfeSalvarSetorConfirmadoAgora_(ean,v,it);
   nfeRenderNota_();
 }
-function nfeSetEan_(i,v){var it=_nfeColetaNota.itens[i];if(it){it._campoBusca=String(v||'');it.eanAura=nfeDigitos_(v);it.status='nao_encontrado';it.origemVinculo='manual_novo';it.nomeAura='';it.fornecedorBanco='';it.fotoDataUrl='';it.fotoCarregando=false;}nfeSalvarRascunho_();nfeAtualizarVisualConferenciaItem_(i);}
+function nfeSetEan_(i,v){var it=_nfeColetaNota.itens[i];if(it){if(it.revisaoEAN&&nfeDigitos_(v)!==nfeDigitos_(it.eanAura))delete it.revisaoEAN;it._campoBusca=String(v||'');it.eanAura=nfeDigitos_(v);it.status='nao_encontrado';it.origemVinculo='manual_novo';it.nomeAura='';it.fornecedorBanco='';it.fotoDataUrl='';it.fotoCarregando=false;}nfeSalvarRascunho_();nfeAtualizarVisualConferenciaItem_(i);}
 
 // v6.57 — busca no Banco AURA/Telecon por código ou nome durante o vínculo da NF-e
 var _nfeBuscaProdutoTimer_={};
@@ -6056,7 +6062,7 @@ function nfeBuscaProdutoInput_(i,el){
   if(it){
     it._campoBusca=q;
     var codigoDigitado=nfeDigitos_(q),codigoVinculado=nfeDigitos_(it.eanAura||'');
-    if(!codigoDigitado||codigoDigitado!==codigoVinculado){it.eanAura='';it.status='nao_encontrado';it.origemVinculo='';it.nomeAura='';it.fornecedorBanco='';}
+    if(!codigoDigitado||codigoDigitado!==codigoVinculado){delete it.revisaoEAN;it.eanAura='';it.status='nao_encontrado';it.origemVinculo='';it.nomeAura='';it.fornecedorBanco='';}
     nfeAgendarRascunho_();nfeAtualizarVisualConferenciaItem_(i);
   }
   if(_nfeBuscaProdutoTimer_[i])clearTimeout(_nfeBuscaProdutoTimer_[i]);_nfeBuscaProdutoResultados_[i]=[];
@@ -6082,7 +6088,7 @@ function nfeAplicarProdutoSelecionado_(i,p){
   if(!p)return false;
   var ean=String(p.ean||p.cod||p.codigo||'').trim();if(!ean)return false;
   var it=_nfeColetaNota&&_nfeColetaNota.itens&&_nfeColetaNota.itens[i];if(!it)return false;
-  it.eanAura=nfeDigitos_(ean)||ean;it._campoBusca=it.eanAura;it.nomeAura=String(p.descricao||p.nome||'');
+  if(it.revisaoEAN&&nfeDigitos_(ean)!==nfeDigitos_(it.eanAura))delete it.revisaoEAN;it.eanAura=nfeDigitos_(ean)||ean;it._campoBusca=it.eanAura;it.nomeAura=String(p.descricao||p.nome||'');
   it.fornecedorBanco=String(p.fornecedor||'');it.unidadeAura=String(p.unidade||it.unidadeAura||it.uCom||'');
   it.unidadeDestinoSugerida=String(p.unidade||it.unidadeDestinoSugerida||it.unidadeAura||'');
   it.status='encontrado';it.origemVinculo='manual_busca';if(p.setor&&p.setor!=='Outros'){it.setor=p.setor;it.setorSugerido=p.setor;it.setorOrigem='banco_dados';}it.fotoDataUrl='';it.fotoCarregando=false;
@@ -6368,28 +6374,28 @@ function nfeIndividualColetarPayload_(){
       return {validade:String(l.validade||''),fabricacao:String(l.fabricacao||''),quantidade:Number(l.quantidade)||0,lote:l.lote||''};
     });
 
-    if(recebimento==='PARCIAL'&&qComFinal>0&&qtdRecebida>=qComFinal)erros.push((it.nomeAura||it.nome||'Item')+': em recebimento parcial, a quantidade recebida precisa ser menor que a quantidade da NF-e.');
-    if(!controlar&&recebimento!=='NAO_RECEBIDO'&&qtdRecebida>0&&!nfeConferenciaConfirmada_(it))erros.push((it.nomeAura||it.nome||'Item')+': toque em VALIDADE INDETERMINADA ao lado do campo de data para conferir sem criar lote.');
-    if(controlar&&qtdRecebida>0&&String(it.escudoCodigo||'').trim()&&String(it.escudoUnidade||'kg').toLowerCase()==='kg'&&!/^(KG|KGM|QUILO|QUILOGRAMA)$/.test(String(it.uCom||'').trim().toUpperCase())&&!(Number(it.escudoFatorKg)>0))erros.push((it.nomeAura||it.nome||'Item')+': informe quantos kg há em cada pacote/unidade para lançar no Escudo Padaria.');
+    if(recebimento==='PARCIAL'&&qComFinal>0&&qtdRecebida>=qComFinal)erros.push((it.nome||it.nomeAura||'Item')+': em recebimento parcial, a quantidade recebida precisa ser menor que a quantidade da NF-e.');
+    if(!controlar&&recebimento!=='NAO_RECEBIDO'&&qtdRecebida>0&&!nfeConferenciaConfirmada_(it))erros.push((it.nome||it.nomeAura||'Item')+': toque em VALIDADE INDETERMINADA ao lado do campo de data para conferir sem criar lote.');
+    if(controlar&&qtdRecebida>0&&String(it.escudoCodigo||'').trim()&&String(it.escudoUnidade||'kg').toLowerCase()==='kg'&&!/^(KG|KGM|QUILO|QUILOGRAMA)$/.test(String(it.uCom||'').trim().toUpperCase())&&!(Number(it.escudoFatorKg)>0))erros.push((it.nome||it.nomeAura||'Item')+': informe quantos kg há em cada pacote/unidade para lançar no Escudo Padaria.');
     if(controlar&&recebimento!=='NAO_RECEBIDO'&&qtdRecebida>0){
       diag.controlados++;
       if(ean)diag.comCodigo++;
-      else erros.push((it.nomeAura||it.nome||'Item')+': informe o código de barras.');
+      else erros.push((it.nome||it.nomeAura||'Item')+': informe o código de barras.');
 
       var ehNovo=String(it.status||'').toLowerCase()==='aguardando_cadastro'||String(it.origemVinculo||'')==='manual_novo';
       if(ehNovo)diag.novos++; else if(ean)diag.reconhecidos++;
 
       if(recebimento!=='NAO_RECEBIDO'&&typeof nfeConferenciaConfirmada_==='function'&&!nfeConferenciaConfirmada_(it)){
-        erros.push((it.nomeAura||it.nome||ean||'Item')+': marque CONFERIDO depois de revisar este item.');
+        erros.push((it.nome||it.nomeAura||ean||'Item')+': marque CONFERIDO depois de revisar este item.');
       }
 
       if(it.conversaoExigirDecisao===true&&['converter','nao_converter'].indexOf(decFinal)<0){
         diag.conversoesPendentes++;
-        erros.push((it.nomeAura||it.nome||ean||'Item')+': escolha CONVERTER ou NÃO CONVERTER a embalagem.');
+        erros.push((it.nome||it.nomeAura||ean||'Item')+': escolha CONVERTER ou NÃO CONVERTER a embalagem.');
       }
 
       if(!lotes.length){
-        erros.push((it.nomeAura||it.nome||ean||'Item')+': informe ao menos uma validade.');
+        erros.push((it.nome||it.nomeAura||ean||'Item')+': informe ao menos uma validade.');
       }else{
         var soma=0,todasValidades=true,todasQtd=true;
         lotes.forEach(function(l){
@@ -6401,11 +6407,11 @@ function nfeIndividualColetarPayload_(){
         if(todasValidades)diag.comValidade++;
         if(!todasValidades||!todasQtd){
           var faltaLote=[];if(!todasValidades)faltaLote.push('validade');if(!todasQtd)faltaLote.push('quantidade maior que zero');
-          erros.push((it.nomeAura||it.nome||ean||'Item')+': preencha '+faltaLote.join(', ')+' em todos os lotes.');
+          erros.push((it.nome||it.nomeAura||ean||'Item')+': preencha '+faltaLote.join(', ')+' em todos os lotes.');
         }
         if(todasQtd&&Math.abs(soma-qtdFinal)<=0.001)diag.quantidadesOk++;
         if(Math.abs(soma-qtdFinal)>0.001){
-          erros.push((it.nomeAura||it.nome||ean||'Item')+': lotes somam '+nfeFmtQtd_(soma)+' e a quantidade definida para a AURA é '+nfeFmtQtd_(qtdFinal)+'.');
+          erros.push((it.nome||it.nomeAura||ean||'Item')+': lotes somam '+nfeFmtQtd_(soma)+' e a quantidade definida para a AURA é '+nfeFmtQtd_(qtdFinal)+'.');
         }
       }
     }
@@ -7275,7 +7281,7 @@ async function nfeHistSalvarEdicao_(idx){
   window.nfeBuscaProdutoInput_=function(i,el){
     // Usa o índice local quando disponível, sem gravar texto/código parcial como vínculo confirmado.
     var q=String(el&&el.value||'').trim(),box=document.getElementById('nfeAuto_'+i),it=_nfeColetaNota&&_nfeColetaNota.itens&&_nfeColetaNota.itens[i];
-    if(it){it._campoBusca=q;var cd=nfeDigitos_(q),vinc=nfeDigitos_(it.eanAura||'');if(!cd||cd!==vinc){it.eanAura='';it.status='nao_encontrado';it.origemVinculo='';it.nomeAura='';it.fornecedorBanco='';}nfeAgendarRascunho_();nfeAtualizarVisualConferenciaItem_(i);}
+    if(it){it._campoBusca=q;var cd=nfeDigitos_(q),vinc=nfeDigitos_(it.eanAura||'');if(!cd||cd!==vinc){delete it.revisaoEAN;it.eanAura='';it.status='nao_encontrado';it.origemVinculo='';it.nomeAura='';it.fornecedorBanco='';}nfeAgendarRascunho_();nfeAtualizarVisualConferenciaItem_(i);}
     if(_nfeBuscaProdutoTimer_[i])clearTimeout(_nfeBuscaProdutoTimer_[i]);_nfeBuscaProdutoResultados_[i]=[];if(!box)return;
     if(!q||(!/^\d+$/.test(q)&&q.length<2)){nfeFecharSugestoes_(i);return;}
     var seq=(_nfeBuscaProdutoSeq_[i]||0)+1;_nfeBuscaProdutoSeq_[i]=seq;box.innerHTML='<div class="nfe-auto-empty"><i class="ti ti-loader-2 nfe-spin"></i> Buscando no banco…</div>';box.classList.add('open');
@@ -7677,7 +7683,114 @@ function nfeNavManual_(dir){
   nfeLocalLimparSelecao_();nfeRolarItemConferencia_(i);nfeNavAtualizar_();
 }
 
-// Localizador independente do catálogo. Só a ação explícita de vínculo altera o item.
+// v8.76.4 — ponte textual XML ↔ Banco. Apenas sugestões; nunca cria EAN nem associa por aproximação.
+function nfePontePerfil_(v){
+  var s=String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase(),med=[];
+  s=s.replace(/(\d+(?:[.,]\d+)?)\s*(QUILOGRAMAS?|KG|GRAMAS?|GR|G|MILILITROS?|ML|LITROS?|LT|L)\b/g,function(_,q,u){var n=Number(q.replace(',','.')),massa=/^(KG|QUILO|G)/.test(u),f=/^(KG|QUILO|LITRO|LT$|L$)/.test(u)?1000:1;var m=(massa?'M':'V')+String(Math.round(n*f*1000)/1000);med.push(m);return ' ';});
+  s=s.replace(/\bANA\s+M\b/g,'ANA MARIA').replace(/\bPULLMAMN\b|\bPULLMAM\b|\bPUL\b/g,'PULLMAN').replace(/\bHAMBURGUE\b/g,'HAMBURGUER').replace(/\bCHOC\b/g,'CHOCOLATE').replace(/\bCOB\b/g,'COBERTURA').replace(/\bSAB\b/g,'SABOR').replace(/\bCROCATTISSIMO\b/g,'CROCANTISSIMO');
+  var stop={DE:1,DA:1,DO:1,DAS:1,DOS:1,E:1,COM:1,PARA:1,UN:1,UND:1,UNIDADE:1},t=s.replace(/[^A-Z0-9]+/g,' ').trim().split(/\s+/).filter(function(x){return x&&!stop[x];});
+  t=Array.from(new Set(t)).sort();med=Array.from(new Set(med)).sort();
+  return {t:t,med:med,key:t.join(' ')+'|'+med.join(',')};
+}
+function nfePonteScore_(a,b){
+  if(!a||!b||a.t.length<2||b.t.length<2)return 0;
+  // Não aproximar gramagens/capacidades explícitas diferentes.
+  if(a.med.length&&b.med.length&&a.med.join(',')!==b.med.join(','))return 0;
+  var av=a.t.indexOf('SEM')>=0,bv=b.t.indexOf('SEM')>=0;if(av!==bv)return 0;
+  var variantes=['CHOCOLATE','LARANJA','MORANGO','BAUNILHA','COCO','FRUTAS','BANANA','GOIABA','SALAME','PERU','INTEGRAL','TRADICIONAL','GERGELIM','QUEIJO','NACHO','LIMAO'];var va=a.t.filter(function(t){return variantes.indexOf(t)>=0;}),vb=b.t.filter(function(t){return variantes.indexOf(t)>=0;});if(va.length&&vb.length&&!va.some(function(t){return vb.indexOf(t)>=0;}))return 0;
+  if(a.key===b.key)return 100;
+  var usados=Object.create(null),exact=0,part=0;
+  a.t.forEach(function(t){var j=b.t.indexOf(t);if(j>=0&&!usados[j]){usados[j]=true;exact++;}});
+  a.t.forEach(function(t){if(b.t.indexOf(t)>=0||t.length<4||/^\d/.test(t))return;var j=b.t.findIndex(function(x,i){return !usados[i]&&x.length>=4&&!/^\d/.test(x)&&(x.indexOf(t)===0||t.indexOf(x)===0)&&Math.abs(x.length-t.length)<=5;});if(j>=0){usados[j]=true;part++;}});
+  if(exact<2&&!(exact===1&&part>=1&&a.med.length&&b.med.length))return 0;
+  var hit=exact+part*.65,coverage=Math.min(hit/a.t.length,hit/b.t.length),avg=2*hit/(a.t.length+b.t.length);
+  if(coverage<.46||avg<.62)return 0;
+  return Math.min(96,Math.round(avg*87+(a.med.length&&b.med.length?8:0)));
+}
+function nfePonteIndex_(produtos){
+  var index={rows:[],tokens:Object.create(null)};
+  (produtos||[]).forEach(function(p){var e=String(p.ean||p.cod||'').trim(),nome=String(p.descricao||p.nome||'').trim();if(!/^\d+$/.test(e)||!nome)return;var perfil=nfePontePerfil_(nome);if(perfil.t.length<2)return;var i=index.rows.length;index.rows.push({p:p,perfil:perfil});perfil.t.forEach(function(t){(index.tokens[t]||(index.tokens[t]=[])).push(i);});});
+  return index;
+}
+function nfePonteRank_(index,nome,limite){
+  var p=nfePontePerfil_(nome),ids=new Set(),out=[];p.t.forEach(function(t){(index.tokens[t]||[]).forEach(function(i){ids.add(i);});});
+  ids.forEach(function(i){var r=index.rows[i],s=nfePonteScore_(p,r.perfil);if(s>=57)out.push({p:r.p,s:s});});
+  out.sort(function(a,b){return b.s-a.s||String(a.p.descricao||a.p.nome||'').localeCompare(String(b.p.descricao||b.p.nome||''))||String(a.p.ean||a.p.cod||'').localeCompare(String(b.p.ean||b.p.cod||''));});
+  return out.slice(0,limite||4).map(function(x){var q=x.p;return {ean:String(q.ean||q.cod||''),descricao:String(q.descricao||q.nome||''),unidade:String(q.unidade||''),fornecedor:String(q.fornecedor||''),setor:String(q.setor||''),score:x.s};});
+}
+
+// Recomendações não são estado de conferência: só clicar em Vincular altera a NF-e.
+var _nfePonteLocalIndex_=null,_nfePonteLocalSig_='',_nfePonteMemo_=Object.create(null),_nfePonteScanSeq_=0;
+function nfePonteLocalIndex_(){var c=typeof window!=='undefined'&&window.AURASearchCore;if(!c||!c.ready)return null;if(!_nfePonteLocalIndex_||_nfePonteLocalSig_!==c.signature){_nfePonteLocalIndex_=nfePonteIndex_(c.entries);_nfePonteLocalSig_=c.signature;_nfePonteMemo_=Object.create(null);}return _nfePonteLocalIndex_;}
+function nfePontePode_(it,nota){return !!(it&&nfeLocalPendente_(it,nota)&&nfeLocalSemVinculo_(it)&&!_nfeLiveFinal_&&!_nfeLiveClosed_);}
+function nfePonteOpcoes_(it){var arr=Array.isArray(it.sugestoesBanco)?it.sugestoesBanco:[];if(!arr.length){var idx=nfePonteLocalIndex_();if(idx){var key=String(it.nome||'');if(!_nfePonteMemo_[key])_nfePonteMemo_[key]=nfePonteRank_(idx,key,4);arr=_nfePonteMemo_[key];}}return arr;}
+function nfePonteHtml_(it,i){
+  if(!nfePontePode_(it,_nfeColetaNota))return '';
+  var arr=nfePonteOpcoes_(it);if(!arr.length)return '<div class="nfe-ponte"><button type="button" class="nfe-mini-btn" onclick="nfePonteBuscar_('+i+')">Buscar no Banco pela descrição</button></div>';
+  return '<div class="nfe-ponte"><div class="nfe-ponte-title">Possíveis produtos do Banco AURA</div><div class="nfe-ponte-hint">Confira marca, versão e tamanho. Toque em Vincular somente se for o mesmo produto.</div>'+arr.map(function(p){return '<button type="button" class="nfe-ponte-option" data-ean="'+nfeEsc_(p.ean)+'" onclick="nfePonteVincular_('+i+',this.dataset.ean)"><b>'+nfeEsc_(p.descricao)+'</b><span>EAN '+nfeEsc_(p.ean)+' · '+(p.score===100?'Descrição compatível':'Descrição semelhante')+' · Vincular</span></button>';}).join('')+'</div>';
+}
+function nfePonteVincular_(i,ean){var n=_nfeColetaNota,it=n&&n.itens[i];if(!nfePontePode_(it,n))return;var p=nfePonteOpcoes_(it).find(function(x){return String(x.ean)===String(ean);});if(!p)return;if(!confirm('Vincular este produto do Banco AURA?\n\nNF-e: '+it.nome+'\nCadastro: '+p.descricao+'\nEAN: '+p.ean+'\n\nConfirme marca, versão e tamanho.'))return;nfeAplicarProdutoSelecionado_(i,p);}
+function nfePonteBuscar_(i){var n=_nfeColetaNota,it=n&&n.itens[i];if(!nfePontePode_(it,n))return;var idx=nfePonteLocalIndex_();if(idx){var a=nfePonteRank_(idx,it.nome,4);if(a.length){it.sugestoesBanco=a;nfeRenderNota_();return;}}var inp=document.getElementById('nfeEan_'+i);if(inp){var p=nfePontePerfil_(it.nome);inp.value=p.t.filter(function(t){return !/^\d/.test(t);}).slice(0,3).join(' ')||it.nome;inp.focus();nfeBuscaProdutoInput_(i,inp);}}
+function nfePonteMesmoCodigo_(a,b){a=String(a||'').trim();b=String(b||'').trim();return !!a&&!!b&&(a===b||(nfeLocalGtin_(a)&&nfeLocalGtin_(a)===nfeLocalGtin_(b)));}
+function nfePonteItensBipados_(n,code,p){
+  var out=[],perfil=p&&nfePontePerfil_(p.descricao||p.nome);
+  (n.itens||[]).forEach(function(it,i){if(!nfePontePode_(it,n))return;var xml=it.cEANTrib||it.gtinXmlTrib||it.cEAN||it.gtinXmlCom;if(xml&&!nfePonteMesmoCodigo_(xml,code))return;var cand=(Array.isArray(it.sugestoesBanco)?it.sugestoesBanco:[]).find(function(x){return nfePonteMesmoCodigo_(x.ean,code);});var s=cand?Number(cand.score)||70:0;if(perfil)s=Math.max(s,nfePonteScore_(perfil,nfePontePerfil_(it.nome)));if(s>=57)out.push({i:i,score:s,fonte:'Banco AURA: '+String(p&&p.descricao||cand&&cand.descricao||'produto cadastrado')+' · confira a descrição',tipo:'banco'});});
+  out.sort(function(a,b){return b.score-a.score||a.i-b.i;});return out;
+}
+function nfePonteBipagem_(n,s){
+  if(!/^\d+$/.test(s))return false;
+  var p=typeof window!=='undefined'&&window.auraSearchMobileLookup_?window.auraSearchMobileLookup_(s):null;if(p&&!nfePonteMesmoCodigo_(p.ean,s))p=null;
+  var arr=nfePonteItensBipados_(n,s,p);
+  if(arr.length){nfeLocalStatus_('Produto cadastrado no Banco AURA. Confira a linha sugerida antes de vincular.',false);nfeLocalSugestoes_('banco',s,'',arr);return true;}
+  // Se o catálogo ainda não carregou, tenta a rota leve. O modal fica pesquisável e não há gravação automática.
+  if(!p&&typeof window!=='undefined'&&typeof fetch==='function'&&nfeLocalDigitoValido_(s)&&typeof nfeCfgUrl_==='function'){
+    var url=nfeCfgUrl_(),seq=++_nfePonteScanSeq_;if(!url)return false;
+    nfeLocalStatus_('Buscando o código no Banco AURA…',false);nfeLocalSugestoes_('manual',s,'',[]);
+    fetch(url+(url.indexOf('?')>=0?'&':'?')+'action=buscarEAN&ean='+encodeURIComponent(s)+'&_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){var m=nfeLocalEl_('nfeLocalModal');if(seq!==_nfePonteScanSeq_||n!==_nfeColetaNota||!m||m.hidden||_nfeLocalBuscaCodigo_!==s||_nfeLocalBuscaModo_!=='manual')return;if(j&&j.ok&&nfePonteMesmoCodigo_(j.ean,s)){var a=nfePonteItensBipados_(n,s,j);if(a.length){nfeLocalStatus_('Banco AURA: '+j.descricao+' · selecione o item da NF-e.',false);_nfeLocalBuscaModo_='banco';_nfeLocalOpcoes_=a;nfeLocalRenderSugestoes_();return;}nfeLocalStatus_('Banco AURA: '+j.descricao+' · sem descrição correspondente. Escolha na lista.',true);return;}nfeLocalStatus_('Código não identificado. Escolha ou pesquise o item na NF-e.',true);}).catch(function(){var m=nfeLocalEl_('nfeLocalModal');if(seq===_nfePonteScanSeq_&&n===_nfeColetaNota&&m&&!m.hidden&&_nfeLocalBuscaCodigo_===s)nfeLocalStatus_('Banco indisponível agora. Escolha ou pesquise o item na NF-e.',true);});return true;
+  }
+  return false;
+}
+
+// v8.76.5 — revisão explícita do vínculo, sem editar a NF-e fiscal ou o Banco AURA.
+function nfeRevCodigo_(v){var s=String(v||'').trim();return /^\d+$/.test(s)&&/[1-9]/.test(s)?s:'';}
+function nfeRevMesmo_(a,b){a=nfeRevCodigo_(a);b=nfeRevCodigo_(b);if(!a||!b)return false;if(a===b)return true;return [8,12,13,14].indexOf(a.length)>=0&&[8,12,13,14].indexOf(b.length)>=0&&a.padStart(14,'0')===b.padStart(14,'0');}
+function nfeRevXml_(it){return {com:nfeRevCodigo_(it.cEAN||it.gtinXmlCom),trib:nfeRevCodigo_(it.cEANTrib||it.gtinXmlTrib)};}
+function nfeRevChave_(cnpj,it){var x=nfeRevXml_(it),c=nfeRevCodigo_(cnpj),cp=String(it.cProd||'').trim(),nome=String(it.nome||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s+/g,' ').trim();if(c.length!==14||!cp||!nome||(!x.com&&!x.trib))return '';return JSON.stringify([c,cp,x.com,x.trib,nome,String(it.uCom||'').trim().toUpperCase(),String(it.uTrib||'').trim().toUpperCase()]);}
+function nfeRevEstado_(it){var x=nfeRevXml_(it),ean=nfeRevCodigo_(it.eanAura),v=nfeRevCodigo_(it.eanVinculoFornecedor),msgs=[],nivel='neutro';
+ if(!ean){msgs.push('Sem EAN vinculado ao Banco AURA');nivel='warn';}
+ else if(!x.com&&!x.trib){msgs.push('XML sem GTIN · vínculo depende do cadastro');}
+ else if(!nfeRevMesmo_(ean,x.com)&&!nfeRevMesmo_(ean,x.trib)){msgs.push('EAN vinculado diferente dos EANs do XML');nivel='warn';}
+ else if(x.com&&x.trib&&!nfeRevMesmo_(x.com,x.trib)){msgs.push(nfeRevMesmo_(ean,x.trib)?'XML distingue embalagem/unidade · vinculado ao tributável':'XML distingue embalagem/unidade · vinculado ao comercial');nivel=nfeRevMesmo_(ean,x.trib)?'neutro':'warn';}
+ else{msgs.push(it.status==='encontrado'?'EAN do XML corresponde ao Banco AURA':'EAN informado corresponde ao XML, mas cadastro ainda não validado');nivel=it.status==='encontrado'?'ok':'warn';}
+ if(ean&&v&&!nfeRevMesmo_(ean,v)){msgs.push('Vínculo anterior do fornecedor tem outro EAN');nivel='warn';}
+ if(ean&&it.nomeAura&&it.nome){var p=nfePontePerfil_(it.nome),q=nfePontePerfil_(it.nomeAura);if(p.t.length>=2&&q.t.length>=2&&nfePonteScore_(p,q)<57){msgs.push('Descrição do XML e cadastro pouco semelhantes · confira o produto');nivel='warn';}}
+ if(it.revisaoEANAnterior&&it.revisaoEANAnterior.ean&&!ean){msgs.push('Correção anterior não localizada no Banco · revise');nivel='warn';}
+ var r=it.revisaoEAN;if(r&&ean&&nfeRevMesmo_(ean,r.ean))msgs.push('Vínculo revisado nesta conferência');else if(it.revisaoEANAnterior&&ean&&nfeRevMesmo_(ean,it.revisaoEANAnterior.ean))msgs.push('Correção confirmada em recebimento anterior');
+ return {xml:x,ean:ean,v:v,msgs:msgs,nivel:nivel};}
+
+var _nfeRevSessao_=null,_nfeRevCamera_=null,_nfeRevSeq_=0;
+function nfeRevValido_(it,n){return !!(it&&n&&!n.jaProcessada&&!_nfeLiveFinal_&&!_nfeLiveClosed_&&!it._salvoParcial&&String(it.recebimentoStatus||'').toUpperCase()!=='NAO_RECEBIDO');}
+function nfeRevResumoHtml_(it,i){var r=nfeRevEstado_(it);return '<div class="nfe-rev-resumo '+r.nivel+'"><div class="nfe-rev-codes"><div><span>EAN comercial XML</span><b>'+nfeEsc_(r.xml.com||'SEM GTIN')+'</b></div><div><span>EAN tributável XML</span><b>'+nfeEsc_(r.xml.trib||'SEM GTIN')+'</b></div><div><span>EAN Banco AURA</span><b>'+nfeEsc_(r.ean||'Não vinculado')+'</b></div></div><div class="nfe-rev-hint">'+r.msgs.map(nfeEsc_).join(' · ')+'</div>'+(nfeRevValido_(it,_nfeColetaNota)?'<button type="button" class="nfe-mini-btn" onclick="nfeRevAbrir_('+i+')"><i class="ti ti-barcode"></i> Revisar vínculo</button>':'')+'</div>';}
+function nfeRevItemAtual_(s){var n=_nfeColetaNota;if(!s||!n||String(n.chave)!==s.chave||nfeOperadorAtual_()!==s.actor)return null;var i=n.itens.findIndex(function(it){return String(it.nItem)===s.id&&String(it.cProd||'')===s.cp;});var it=n.itens[i];if(!nfeRevValido_(it,n)||String(it.eanAura||'')!==s.ean||nfeRevChave_(n.cnpjFornecedor,it)!==s.xmlKey)return null;return {n:n,it:it,i:i};}
+function nfeRevFechar_(){_nfeRevSeq_++;var el=document.getElementById('nfeRevisaoEANModal');if(el)el.remove();_nfeRevSessao_=null;}
+function nfeRevAbrir_(i){var n=_nfeColetaNota,it=n&&n.itens[i];if(!nfeRevValido_(it,n))return;nfeRevFechar_();_nfeRevSessao_={chave:String(n.chave),id:String(it.nItem),cp:String(it.cProd||''),ean:String(it.eanAura||''),xmlKey:nfeRevChave_(n.cnpjFornecedor,it),actor:nfeOperadorAtual_(),produto:null,metodo:'digitado'};nfeRevRender_();}
+function nfeRevRender_(){var s=_nfeRevSessao_,a=nfeRevItemAtual_(s);if(!a){nfeRevFechar_();mostrarToast('A nota ou o vínculo mudou. Abra a revisão novamente.','warn');return;}var el=document.getElementById('nfeRevisaoEANModal');if(!el){el=document.createElement('div');el.id='nfeRevisaoEANModal';document.body.appendChild(el);}var it=a.it,r=nfeRevEstado_(it),xs=[];[r.ean,r.xml.trib,r.xml.com,r.v,it.revisaoEANAnterior&&it.revisaoEANAnterior.ean].forEach(function(c){if(c&&!xs.some(function(v){return nfeRevMesmo_(v,c);}))xs.push(c);});
+ el.hidden=false;el.innerHTML='<section role="dialog" aria-modal="true" aria-label="Revisar vínculo EAN" class="nfe-rev-panel"><header><b>Revisar vínculo EAN · item '+nfeEsc_(it.nItem)+'</b><button type="button" class="nfe-mini-btn" onclick="nfeRevFechar_()">Fechar</button></header><div class="nfe-rev-detail"><small>Descrição da NF-e</small><strong>'+nfeEsc_(it.nome||'—')+'</strong><small>Cadastro atualmente vinculado</small><b>'+nfeEsc_(it.nomeAura||'Não identificado')+'</b>'+nfeRevResumoHtml_(it,a.i).replace(/<button type="button" class="nfe-mini-btn" onclick="nfeRevAbrir_\(\d+\)">.*?<\/button>/,'')+'</div><p>Leia o código de barras da unidade de venda ou digite o EAN correto. A consulta não altera o item.</p><div class="nfe-rev-inputrow"><input id="nfeRevCodigo" type="text" inputmode="numeric" placeholder="EAN da embalagem" value="'+nfeEsc_(s.codigo||'')+'" oninput="nfeRevEntrada_()" onkeydown="if(event.key===\'Enter\'){event.preventDefault();nfeRevConsultar_();}"><button type="button" class="nfe-mini-btn camera" onclick="nfeRevCameraAbrir_()"><i class="ti ti-camera"></i> Bipar</button><button type="button" class="nfe-mini-btn" onclick="nfeRevConsultar_()">Consultar</button></div><div class="nfe-rev-choices">'+xs.map(function(c){return '<button type="button" class="nfe-mini-btn" data-ean="'+nfeEsc_(c)+'" onclick="nfeRevConsultar_(this.dataset.ean,\'referencia\')">'+nfeEsc_(c)+'</button>';}).join('')+'</div><div id="nfeRevResultado" role="status" class="nfe-rev-resultado">Compare com a embalagem física antes de confirmar.</div><div id="nfeRevConfirmar"></div></section>';if(s.produto)nfeRevMostrarProduto_();}
+function nfeRevEntrada_(){_nfeRevSeq_++;if(!_nfeRevSessao_)return;_nfeRevSessao_.produto=null;_nfeRevSessao_.metodo='digitado';var box=document.getElementById('nfeRevConfirmar');if(box)box.innerHTML='';var r=document.getElementById('nfeRevResultado');if(r)r.textContent='Toque em Consultar para verificar o código.';}
+function nfeRevCameraAbrir_(){var a=nfeRevItemAtual_(_nfeRevSessao_);if(!a)return;_nfeRevCamera_=_nfeRevSessao_;var el=document.getElementById('nfeRevisaoEANModal');if(el)el.hidden=true;nfeEscanearEan_(a.i);if(_nfeVinculoScanIndex!==a.i){_nfeRevCamera_=null;if(el)el.hidden=false;}}
+function nfeRevCameraVoltar_(ean){var s=_nfeRevCamera_;_nfeRevCamera_=null;if(!s||s!==_nfeRevSessao_)return;nfeRevRender_();if(ean)nfeRevConsultar_(ean,'camera');}
+async function nfeRevConsultar_(codigo,metodo){var s=_nfeRevSessao_,a=nfeRevItemAtual_(s),inp=document.getElementById('nfeRevCodigo'),r=document.getElementById('nfeRevResultado'),b=document.getElementById('nfeRevConfirmar');if(!a||!inp||!r||!b)return;var ean=nfeRevCodigo_(codigo!==undefined?codigo:inp.value);if(!ean||ean.length>14){r.textContent='Informe um EAN/código numérico de produto.';return;}inp.value=ean;s.codigo=ean;s.metodo=metodo||'digitado';s.produto=null;b.innerHTML='';r.textContent='Consultando Banco AURA…';var seq=++_nfeRevSeq_,p=null;
+ try{var url=nfeCfgUrl_();if(!url)throw Error('Conexão não configurada');var res=await fetch(url+(url.indexOf('?')>=0?'&':'?')+'action=buscarEANCompleto&ean='+encodeURIComponent(ean)+'&_='+Date.now(),{cache:'no-store'}),j=await res.json();if(j&&j.ok&&nfeRevMesmo_(j.ean,ean))p=j;else if(!res.ok)throw Error('Falha na consulta');}catch(e){if(seq===_nfeRevSeq_&&s===_nfeRevSessao_)r.textContent='Não foi possível confirmar no Banco AURA. Tente novamente.';return;}
+ if(seq!==_nfeRevSeq_||s!==_nfeRevSessao_||!nfeRevItemAtual_(s))return;if(!p){r.textContent='Código não cadastrado no Banco AURA. Nenhum vínculo foi alterado. Use o fluxo de produto novo, se for o caso.';return;}s.produto=p;nfeRevMostrarProduto_();}
+function nfeRevMostrarProduto_(){var s=_nfeRevSessao_,a=nfeRevItemAtual_(s),p=s&&s.produto,r=document.getElementById('nfeRevResultado'),b=document.getElementById('nfeRevConfirmar');if(!a||!p||!r||!b)return;var same=nfeRevMesmo_(p.ean,a.it.eanAura),und=String(p.unidade||'').trim(),old=String(a.it.unidadeAura||a.it.uCom||'').trim(),dif=und&&old&&nfeNormUnidadeFront_(und)!==nfeNormUnidadeFront_(old);r.innerHTML='<small>Produto localizado no Banco AURA</small><strong>'+nfeEsc_(p.descricao||'—')+'</strong><div>EAN '+nfeEsc_(p.ean)+' · Unidade '+nfeEsc_(und||'—')+'</div><div class="nfe-rev-hint">'+(same?'O EAN consultado corresponde ao vínculo atual.':'O EAN consultado é diferente do vínculo atual.')+(dif?' Unidade diferente: revise a conversão após corrigir.':'')+'</div>';
+ b.innerHTML=('<label class="nfe-rev-check"><input type="checkbox" id="nfeRevMemorizar" checked> '+(s.xmlKey?'Lembrar para este fornecedor, produto e mesmos EANs/descrição da NF-e.':'Lembrar o vínculo deste fornecedor e código do produto.')+'</label>')+'<button type="button" class="nfe-rev-apply" onclick="nfeRevAplicar_()">'+(same?'Confirmar vínculo':'Corrigir vínculo')+'</button>';}
+function nfeRevAplicar_(){var s=_nfeRevSessao_,a=nfeRevItemAtual_(s),p=s&&s.produto;if(!a||!p||_nfeLiveConflict_){mostrarToast('A conferência mudou ou está em conflito. Sincronize e reabra a revisão.','warn');return;}var it=a.it,n=a.n,novo=String(p.ean),mudou=!nfeRevMesmo_(novo,it.eanAura)||it.status!=='encontrado',old=String(it.eanAura||''),und=String(p.unidade||it.unidadeAura||it.uCom||''),oldUnd=String(it.unidadeAura||it.uCom||''),dif=und&&oldUnd&&nfeNormUnidadeFront_(und)!==nfeNormUnidadeFront_(oldUnd),mem=document.getElementById('nfeRevMemorizar'),lembrar=!!(mem&&mem.checked);if(dif&&it.controlar===false){mostrarToast('A unidade mudou. Reative o controle para revisar a conversão e depois confirme o vínculo.','warn');return;}
+ if(!confirm('Confirme que o produto físico é exatamente este cadastro (marca, versão, tamanho e unidade).\n\nNF-e: '+it.nome+'\nBanco: '+p.descricao+'\nEAN '+novo+(mudou?'\nO vínculo anterior será substituído apenas nesta conferência.':'')+(lembrar?'\nA associação será aprendida depois de gravar a NF-e.':'')))return;
+ var agora=new Date().toISOString(),eraSem=it.controlar===false&&nfeConferenciaConfirmada_(it,n);
+ if(mudou){if(typeof _nfeBuscaProdutoSeq_!=='undefined')_nfeBuscaProdutoSeq_[a.i]=(_nfeBuscaProdutoSeq_[a.i]||0)+1;if(typeof _nfeBuscaProdutoTimer_!=='undefined'&&_nfeBuscaProdutoTimer_[a.i])clearTimeout(_nfeBuscaProdutoTimer_[a.i]);var d=nfeLerRascunho_();if(d&&d.liveRecovery&&d.nota&&String(d.nota.chave)===String(n.chave)){delete d.liveRecovery[nfeLiveId_(it)];nfeEscreverRascunhoLocal_(d);}it.eanAura=novo;it._campoBusca=novo;it.nomeAura=String(p.descricao||'');it.fornecedorBanco=String(p.fornecedor||'');it.unidadeAura=und;it.unidadeDestinoSugerida=und;it.status='encontrado';it.origemVinculo='revisao_ean_manual';it.fotoDataUrl='';it.fotoCarregando=false;it.conferenciaManual=false;it.conferenciaAssinatura='';it.conferenciaEm='';it.conferenciaReabertaEm=agora;if(dif){it.conversaoExigirDecisao=true;it.conversaoDecisao='';it.conversaoOrigem='';it.fatorConversaoSugerido=1;it.fatorConversao=1;}if(eraSem&&!dif){it.conferenciaManual=true;it.conferenciaEm=agora;it.conferenciaAssinatura=nfeConferenciaAssinatura_(it,n);delete it.conferenciaReabertaEm;}}
+ it.revisaoEAN={ean:novo,anterior:old,memorizar:lembrar,por:s.actor,em:agora,metodo:s.metodo};nfeRevFechar_();nfeSalvarRascunho_();nfeRenderNota_();nfeRolarItemConferencia_(a.i);mostrarToast(mudou?'Vínculo corrigido. Quantidades e validades preservadas. Confira novamente o item.':'Vínculo confirmado.','ok');}
+
+// Localizador por identificadores e Banco AURA. Só a ação explícita de vínculo altera o item.
 var _nfeLocalModo_='',_nfeLocalFonte_='',_nfeLocalOpcoes_=[],_nfeLocalRaw_='',_nfeLocalBuscaModo_='',_nfeLocalBuscaCodigo_='';
 function nfeLocalTexto_(v){return String(v==null?'':v).trim();}
 function nfeLocalNorm_(v){var s=nfeLocalTexto_(v);try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(e){}return s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
@@ -7718,7 +7831,7 @@ function nfeLocalExatos_(nota,code){
     // Códigos internos oficialmente vinculados também podem ser curtos.
     if(k&&nfeLocalGtin_(x.v)===k)return true;
     return (x.fonte==='EAN vinculado'||x.fonte==='EAN registrado'||x.fonte==='Vínculo anterior do fornecedor')&&!!nfeLocalTexto_(x.v)&&nfeLocalTexto_(x.v).toUpperCase()===s;
-  });if(achou)out.push({i:i,fonte:achou.fonte,tipo:achou.tipo});});
+  });if(achou){var revisado=it.revisaoEAN||it.revisaoEANAnterior;if(revisado&&it.eanAura&&achou.fonte.indexOf('XML')>=0&&!nfeRevMesmo_(it.eanAura,code)){out.push({i:i,fonte:'EAN do XML diferente do vínculo revisado · comparar produto físico',tipo:'xml_revisado'});}else out.push({i:i,fonte:achou.fonte,tipo:achou.tipo});}});
   return out;
 }
 function nfeLocalMatches_(nota,code){return nfeLocalExatos_(nota,code).map(function(x){return x.i;});}
@@ -7740,6 +7853,7 @@ function nfeLocalLista_(nota,q,soPendentes){
   return out.sort(function(a,b){return Number(b.pendente)-Number(a.pendente)||Number(b.semVinculo)-Number(a.semVinculo)||a.i-b.i;});
 }
 function nfeLocalLimparSugestoes_(){
+  _nfePonteScanSeq_++;
   var p=nfeLocalEl_('nfeLocalSugestoes'),c=nfeLocalEl_('nfeLocalCameraWrap'),f=nfeLocalEl_('nfeLocalFiltro');if(p)p.hidden=true;if(c)c.hidden=false;if(f)f.value='';_nfeLocalBuscaModo_='';_nfeLocalBuscaCodigo_='';_nfeLocalOpcoes_=[];
 }
 function nfeLocalLimparSelecao_(){_nfeLocalCodigo='';_nfeLocalIdx=-1;_nfeLocalModo_='';_nfeLocalFonte_='';_nfeLocalRaw_='';nfeLocalAtualizar_();}
@@ -7753,9 +7867,9 @@ function nfeLocalRenderSugestoes_(){
   var n=_nfeColetaNota,list=nfeLocalEl_('nfeLocalResultados'),f=nfeLocalEl_('nfeLocalFiltro'),todos=nfeLocalEl_('nfeLocalTodos');if(!list||!n)return;
   var q=f?f.value:'',modo=_nfeLocalBuscaModo_,arr=nfeLocalLista_(n,q,!(todos&&todos.checked)),map=Object.create(null);
   _nfeLocalOpcoes_.forEach(function(x){map[x.i]=x;});
-  if(modo==='familia'||modo==='ambiguo'){
+  if(modo==='familia'||modo==='ambiguo'||modo==='banco'){
     // Mantém hipóteses/ocorrências identificadas no topo; demais linhas também pesquisáveis.
-    arr.sort(function(a,b){return Number(!!map[b.i])-Number(!!map[a.i]);});
+    arr.sort(function(a,b){return Number(!!map[b.i])-Number(!!map[a.i])||(Number(map[b.i]&&map[b.i].score||0)-Number(map[a.i]&&map[a.i].score||0));});
   }
   var msg=nfeLocalEl_('nfeLocalSugHint');if(msg)msg.textContent=arr.length+' produto(s) · toque na linha correta para ir até ela';
   list.innerHTML=arr.length?arr.map(function(x){
@@ -7789,6 +7903,7 @@ function nfeLocalReceber_(code,scan,formato){
   if(/^\d{44}$/.test(s)){nfeLocalStatus_('Este é um código de acesso da NF-e, não de um produto.',true);return false;}
   var ex=nfeLocalExatos_(n,s),arr=ex.map(function(x){return x.i;});
   if(arr.length){
+    if(ex.some(function(x){return x.tipo==='xml_revisado';})){nfeLocalStatus_('O código lido aparece no XML, mas difere de um vínculo revisado. Confira as descrições antes de escolher.',true);nfeLocalSugestoes_('ambiguo',s,'',ex);return false;}
     // Se um código de fornecedor colidir com o EAN de outra linha, peça escolha.
     if(ex.some(function(x){return x.tipo==='fornecedor';})&&ex.some(function(x){return x.tipo!=='fornecedor';})&&arr.length>1){
       nfeLocalStatus_('O código corresponde a mais de um tipo de identificação. Confira o produto na lista.',true);
@@ -7799,6 +7914,7 @@ function nfeLocalReceber_(code,scan,formato){
   }
   var fam=nfeLocalFamilia_(n,s);
   if(fam.length){nfeLocalStatus_('Código '+s+' · possível relação entre caixa e unidade. Confira a descrição antes de escolher.',true);nfeLocalSugestoes_('familia',s,'',fam);return false;}
+  if((scan||/^\d+$/.test(s))&&nfePonteBipagem_(n,s))return false;
   var codigo=scan||/^\d+$/.test(s),q=codigo?'':s;
   nfeLocalStatus_(codigo?'Código '+s+' não está identificado nos dados desta NF-e. Selecione ou pesquise o produto abaixo.':'Busque pela descrição, marca, tamanho ou código do fornecedor.',!!codigo);
   nfeLocalSugestoes_('manual',codigo?s:'',q,[]);return false;
