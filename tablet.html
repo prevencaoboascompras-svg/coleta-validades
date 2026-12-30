@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AURA Coleta v8.76.7 — layout NF-e / Telecon; gravação v8.76.6 preservada -->
+<!-- AURA Coleta v8.76.8 — EAN unificado; gravação v8.76.6 preservada -->
 <!-- AURA Coleta v8.76.2 — navegação pendente e localização inteligente pelo XML -->
 <!-- AURA Coleta v8.76.1 — conciliação automática segura e orientação de recebimento -->
 <!-- AURA Coleta v8.76 — fila central de prioridades por setor; base v8.75.1 -->
@@ -1432,11 +1432,6 @@ html,body{overscroll-behavior-y:none!important;}
 .nfe-layout-8767 .nfe-fornecedor-code{grid-column:1/-1;display:flex;align-items:baseline;gap:9px;background:transparent;padding:1px 0}
 .nfe-layout-8767 .nfe-fornecedor-code .lbl{display:inline-block;background:var(--card);border-radius:5px;padding:4px 6px;flex-shrink:0;margin:0}
 .nfe-layout-8767 .nfe-fornecedor-code b{font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
-.nfe-layout-8767 .nfe-ean-display{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--bds);background:var(--card);padding:9px 10px}
-.nfe-layout-8767 .nfe-ean-display>div{min-width:0}
-.nfe-layout-8767 .nfe-ean-display .nfe-ean-number{display:block;color:var(--tx);font-size:clamp(19px,3vw,30px);font-weight:900;line-height:1.15;letter-spacing:.01em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.nfe-layout-8767 .nfe-ean-display .nfe-ean-number.pending{font-size:13px;color:var(--tx2)}
-.nfe-layout-8767 .nfe-ean-display>.ti{font-size:25px;flex:none;color:var(--tx)}
 .nfe-layout-8767 .nfe-nf-qtd b{font-size:clamp(14px,2vw,18px);font-weight:750}
 .nfe-layout-8767 .nfe-info-line.nfe-qtd-gravada{grid-column:auto;border:1px solid #329c78;background:rgba(29,158,117,.12);padding:8px 9px}
 .nfe-layout-8767 .nfe-qtd-gravada .lbl{color:#147650;font-weight:800}
@@ -1517,6 +1512,41 @@ html,body{overscroll-behavior-y:none!important;}
  .nfe-layout-8767 .nfe-fornecedor-code{flex-wrap:wrap;gap:3px 6px}
 }
 </style>
+<style id="aura-nfe-ean-8768">
+
+/* v8.76.8 — uma área para EAN, edição, câmera e revisão, sem duplicar o código vinculado. */
+.nfe-layout-8767 .nfe-ean-unified{grid-column:1/-1;min-width:0;border:1px solid var(--bds);border-radius:9px;background:var(--card);padding:9px 10px;display:grid;gap:7px}
+.nfe-layout-8767 .nfe-ean-unified .nfe-ean-field{min-width:0;margin:0}
+.nfe-layout-8767 .nfe-ean-unified .nfe-ean-field>label{display:block;text-transform:uppercase;font-size:10px!important;font-weight:800;color:var(--tx2);margin:0 0 5px}
+.nfe-layout-8767 .nfe-ean-unified .nfe-ean-row{grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:stretch}
+.nfe-layout-8767 .nfe-ean-unified .nfe-ean-search-wrap{min-width:0;position:relative}
+.nfe-layout-8767 .nfe-ean-unified .nfe-ean-search-wrap>input{width:100%;height:47px!important;font-size:clamp(18px,2.7vw,26px)!important;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:0;min-width:0;padding:0 49px 0 8px!important;border-radius:8px;color:var(--tx);background:var(--bg)}
+.nfe-layout-8767 .nfe-ean-unified .nfe-ean-search-wrap>input::placeholder{font-size:12px;font-weight:550;color:var(--tx2)}
+.nfe-layout-8767 .nfe-ean-unified .nfe-kbd-toggle{right:5px;top:5px;height:37px!important;min-width:36px}
+.nfe-layout-8767 .nfe-ean-unified .nfe-mini-btn.camera{background:#11835f;color:#fff;min-width:74px;height:47px!important;padding:0 9px;font-size:11px!important;border-radius:8px}
+.nfe-layout-8767 .nfe-ean-unified .nfe-mini-btn.camera i{font-size:18px}
+.nfe-layout-8767 .nfe-ean-unified .nfe-rev-resumo{border:0;border-top:1px solid var(--bd);border-radius:0;background:transparent;padding:7px 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:start}
+.nfe-layout-8767 .nfe-ean-unified .nfe-rev-detalhes{min-width:0;display:grid;gap:4px}
+.nfe-layout-8767 .nfe-ean-unified .nfe-rev-codes{display:flex;flex-wrap:wrap;gap:5px 12px}
+.nfe-layout-8767 .nfe-ean-unified .nfe-rev-codes>div{min-width:0;flex:1 1 125px}
+.nfe-layout-8767 .nfe-ean-unified .nfe-rev-codes span{font-size:10px;color:var(--tx2)}
+.nfe-layout-8767 .nfe-ean-unified .nfe-rev-codes b{font-size:12px;line-height:1.25;overflow-wrap:anywhere;margin-top:1px}
+.nfe-layout-8767 .nfe-ean-unified .nfe-rev-codes .same{font-size:11px;font-weight:650;color:#147650}
+.nfe-layout-8767 .nfe-ean-unified .nfe-rev-hint{font-size:10.5px;line-height:1.35;margin:0}
+.nfe-layout-8767 .nfe-ean-unified .nfe-rev-resumo .nfe-mini-btn{justify-self:end;min-height:39px;height:auto;white-space:normal;padding:6px 9px;background:#237dc1;color:white;border-color:#237dc1;font-size:11px}
+.nfe-layout-8767 .nfe-ean-unified .nfe-ponte{margin:0;padding:7px;border-radius:7px}
+.nfe-layout-8767 .nfe-ean-unified .nfe-ponte .nfe-mini-btn{white-space:normal;height:auto;min-height:39px}
+.nfe-layout-8767 .nfe-ean-unified .nfe-ean-field.nfe-missing-field input{border-color:#ff3b50!important}
+@media(prefers-color-scheme:dark){.nfe-layout-8767 .nfe-ean-unified .nfe-rev-codes .same{color:#80dcb9}}
+@media(max-width:620px){
+ .nfe-layout-8767 .nfe-ean-unified .nfe-ean-search-wrap>input{font-size:20px!important}
+ .nfe-layout-8767 .nfe-ean-unified .nfe-mini-btn.camera{font-size:0!important;min-width:47px;width:47px;padding:0}
+ .nfe-layout-8767 .nfe-ean-unified .nfe-mini-btn.camera i{font-size:20px}
+ .nfe-layout-8767 .nfe-ean-unified .nfe-rev-resumo{grid-template-columns:minmax(0,1fr)}
+ .nfe-layout-8767 .nfe-ean-unified .nfe-rev-resumo .nfe-mini-btn{justify-self:stretch;min-height:42px}
+}
+@media(max-width:370px){.nfe-layout-8767 .nfe-ean-unified{padding:7px}.nfe-layout-8767 .nfe-ean-unified .nfe-ean-search-wrap>input{font-size:17px!important}}
+</style>
 </head>
 <body>
 
@@ -1572,7 +1602,7 @@ html,body{overscroll-behavior-y:none!important;}
 <header class="hdr">
   <div>
     <div class="hdr-title">Coleta de <span>Validades</span></div>
-    <div class="hdr-sub">Bipagem de produtos · v8.76.7</div>
+    <div class="hdr-sub">Bipagem de produtos · v8.76.8</div>
   </div>
   <div style="display:flex;gap:8px;align-items:center">
     <button class="hdr-btn" id="trocaUsuarioBtn" onclick="iniciarModoTablet(true)" title="Trocar usuário" style="display:none">
@@ -5830,9 +5860,9 @@ function nfeAtualizarVisualConferenciaItem_(i){
   var it=_nfeColetaNota&&_nfeColetaNota.itens&&_nfeColetaNota.itens[i];if(!it)return;
 
   // Atualiza apenas o texto visual durante a digitação, sem tocar no rascunho.
-  var eanVisual=document.getElementById('nfeEanDisplay_'+i),bancoVisual=document.getElementById('nfeBancoNome_'+i),ean=String(it.eanAura||''),nomeBanco=String(it.nomeAura||'').trim();
-  if(eanVisual){eanVisual.textContent=ean||'Não vinculado';eanVisual.classList.toggle('pending',!ean);}
+  var bancoVisual=document.getElementById('nfeBancoNome_'+i),ean=String(it.eanAura||''),nomeBanco=String(it.nomeAura||'').trim();
   if(bancoVisual){bancoVisual.textContent=nomeBanco||(it.status==='aguardando_cadastro'&&ean?'Aguardando cadastro no Telecon':'Produto ainda não vinculado');bancoVisual.classList.toggle('pending',!nomeBanco);}
+  if(typeof nfeRevResumoAtualizar_==='function')nfeRevResumoAtualizar_(it,i);
   var estado=nfeConferenciaEstado_(it),confirmado=nfeConferenciaConfirmada_(it);
   var card=document.getElementById('nfeItem'+i),box=document.getElementById('nfeConfBox'+i),cb=document.getElementById('nfeConfCheck'+i),msg=document.getElementById('nfeConfText'+i);
   if(card){card.classList.toggle('conferido',confirmado);card.classList.toggle('pronto-conferencia',estado.pronto&&!confirmado);}
@@ -6035,7 +6065,7 @@ function nfeItemHtml_(it,i){
   // A descrição do XML não se confunde com o cadastro do Banco.
   var nomeBancoExibir=nomeAURA||(aguardando?'Aguardando cadastro no Telecon':'Produto ainda não vinculado');
   var infoNF='<div class="nfe-descricao-banco"><span class="nfe-source-badge telecon"><span class="nfe-source-logo logo-telecon" aria-hidden="true"></span> BANCO TELECON</span><span id="nfeBancoNome_'+i+'" class="nfe-bank-name '+(nomeAURA?'':'pending')+'">'+nfeEsc_(nomeBancoExibir)+'</span></div>';
-  var eanExibir=String(it.eanAura||'');
+  var eanHtml='<div class="nfe-field nfe-ean-field"><label for="nfeEan_'+i+'"><i class="ti ti-tag"></i> EAN / código de barras</label><div class="nfe-ean-row"><div class="nfe-ean-search-wrap"><input id="nfeEan_'+i+'" type="text" inputmode="numeric" autocomplete="off" value="'+nfeEsc_(it._campoBusca!==undefined?it._campoBusca:(it.eanAura||''))+'" placeholder="Bipe ou busque o produto" oninput="nfeBuscaProdutoInput_('+i+',this)" onkeydown="nfeCampoCodigoKey_(event,'+i+',this)" onblur="nfeCampoCodigoBlur_('+i+',this)"><button type="button" class="nfe-kbd-toggle" onclick="nfeTrocarTeclado_('+i+',this)" title="Buscar também por nome">ABC</button><div class="nfe-autocomplete" id="nfeAuto_'+i+'"></div></div><button type="button" class="nfe-mini-btn camera" aria-label="Abrir câmera para ler o EAN" title="Ler EAN pela câmera" onclick="nfeEscanearEan_('+i+')"><i class="ti ti-camera"></i> CÂMERA</button></div></div>';
   var qtdAguardando=recebimentoStatus!=='NAO_RECEBIDO'&&embalagem&&!decisaoFeita;
   var gravacaoHtml=it._erroGravacao
     ?('<div style="margin:0 0 10px;padding:10px 12px;border:1px solid #e24b4a;border-radius:9px;background:rgba(226,75,74,.10);color:#e24b4a;font-size:11px;font-weight:800"><i class="ti ti-alert-triangle"></i> PENDENTE: '+nfeEsc_(it._erroGravacao)+'</div>')
@@ -6055,15 +6085,15 @@ function nfeItemHtml_(it,i){
           +infoNF
           +'<div class="nfe-info-list">'
             +'<div class="nfe-info-line nfe-fornecedor-code"><span class="lbl">Código fornecedor</span><b>'+nfeEsc_(it.cProd||'—')+'</b></div>'
-            +'<div class="nfe-info-line nfe-ean-display"><div><span class="lbl"><i class="ti ti-tag"></i> EAN / código de barras</span><b id="nfeEanDisplay_'+i+'" class="nfe-ean-number '+(eanExibir?'':'pending')+'">'+nfeEsc_(eanExibir||'Não vinculado')+'</b></div><i class="ti ti-barcode" aria-hidden="true"></i></div>'
+            +'<div class="nfe-ean-unified">'+eanHtml+(typeof nfeRevResumoHtml_==='function'?nfeRevResumoHtml_(it,i):'')+(typeof nfePonteHtml_==='function'?nfePonteHtml_(it,i):'')+'</div>' 
             +'<div class="nfe-info-line nfe-nf-qtd"><span class="lbl">'+(recebimentoStatus==='RECEBIDO'?'Recebido na NF':'Quantidade na NF')+'</span><b>'+qtdNF+'</b></div>'
             +'<div class="nfe-info-line nfe-qtd-gravada"><span class="lbl">Quantidade a gravar</span><b class="nfe-qtd-gravada-value '+(qtdAguardando?'pending':'')+'">'+(recebimentoStatus==='NAO_RECEBIDO'?'0':(qtdAguardando?'Aguardando escolha':nfeFmtQtd_(qtd)+(it.unidadeAura||unDestino||it.uCom?' '+nfeEsc_(it.unidadeAura||unDestino||it.uCom):'')))+'</b></div>'
           +'</div>'
         +'</div>'
       +'</div>'
-       +conversionHtml+(typeof nfeRevResumoHtml_==='function'?nfeRevResumoHtml_(it,i):'')
+       +conversionHtml
     +'</div>'
-    +'<div class="nfe-item-body">'+gravacaoHtml+escudoHtml+recebimentoExtra+(typeof nfePonteHtml_==='function'?nfePonteHtml_(it,i):'')+'<div class="nfe-grid2"><div class="nfe-field"><label>EAN / código de barras</label><div class="nfe-ean-row"><div class="nfe-ean-search-wrap"><input id="nfeEan_'+i+'" type="text" inputmode="numeric" autocomplete="off" value="'+nfeEsc_(it._campoBusca!==undefined?it._campoBusca:(it.eanAura||''))+'" placeholder="Código interno/EAN ou nome" oninput="nfeBuscaProdutoInput_('+i+',this)" onkeydown="nfeCampoCodigoKey_(event,'+i+',this)" onblur="nfeCampoCodigoBlur_('+i+',this)"><button type="button" class="nfe-kbd-toggle" onclick="nfeTrocarTeclado_('+i+',this)" title="Buscar também por nome">ABC</button><div class="nfe-autocomplete" id="nfeAuto_'+i+'"></div></div><button class="nfe-mini-btn camera" onclick="nfeEscanearEan_('+i+')"><i class="ti ti-camera"></i> CÂMERA</button></div></div><div class="nfe-lotes-title"><span>'+(it.validadeIndeterminada===true?'Conferência sem lote de validade':'Validade(s) · distribuir a quantidade gravada')+'</span>'+(it.validadeIndeterminada===true?'':'<button class="nfe-add-lote" onclick="nfeAdicionarLote_('+i+')"><i class="ti ti-plus"></i> dividir lote</button>')+'</div>'+lotes+'</div>'
+    +'<div class="nfe-item-body">'+gravacaoHtml+escudoHtml+recebimentoExtra+'<div class="nfe-grid2"><div class="nfe-lotes-title"><span>'+(it.validadeIndeterminada===true?'Conferência sem lote de validade':'Validade(s) · distribuir a quantidade gravada')+'</span>'+(it.validadeIndeterminada===true?'':'<button class="nfe-add-lote" onclick="nfeAdicionarLote_('+i+')"><i class="ti ti-plus"></i> dividir lote</button>')+'</div>'+lotes+'</div>'
   +'<div class="nfe-review-row nfe-review-bottom '+(confConfirmado?'ok':(confEstado.pronto?'ready':''))+'" id="nfeConfBox'+i+'">'+(it.controlar===false?'<span class="nfe-review-static"><i class="ti ti-infinity"></i> '+(confConfirmado?'VALIDADE INDETERMINADA · CONFERIDA':'AGUARDANDO VALIDADE INDETERMINADA')+'</span>':'<label class="nfe-review-check"><input id="nfeConfCheck'+i+'" type="checkbox" '+(confConfirmado?'checked ':'')+'onchange="nfeMarcarConferido_('+i+',this.checked)"><span><i class="ti ti-circle-check"></i> CONFERIDO</span></label>')+'<span class="nfe-review-msg" id="nfeConfText'+i+'">'+nfeEsc_(confMsg)+'</span></div>'+'</div>'
   +'</div>';
 }
@@ -7916,7 +7946,32 @@ function nfeRevEstado_(it){var x=nfeRevXml_(it),ean=nfeRevCodigo_(it.eanAura),v=
 
 var _nfeRevSessao_=null,_nfeRevCamera_=null,_nfeRevSeq_=0;
 function nfeRevValido_(it,n){return !!(it&&n&&!n.jaProcessada&&!_nfeLiveFinal_&&!_nfeLiveClosed_&&!it._salvoParcial&&String(it.recebimentoStatus||'').toUpperCase()!=='NAO_RECEBIDO');}
-function nfeRevResumoHtml_(it,i){var r=nfeRevEstado_(it);return '<div class="nfe-rev-resumo '+r.nivel+'"><div class="nfe-rev-codes"><div><span>EAN comercial XML</span><b>'+nfeEsc_(r.xml.com||'SEM GTIN')+'</b></div><div><span>EAN tributável XML</span><b>'+nfeEsc_(r.xml.trib||'SEM GTIN')+'</b></div><div><span>EAN Banco TELECON</span><b>'+nfeEsc_(r.ean||'Não vinculado')+'</b></div></div><div class="nfe-rev-hint">'+r.msgs.map(nfeEsc_).join(' · ')+'</div>'+(nfeRevValido_(it,_nfeColetaNota)?'<button type="button" class="nfe-mini-btn" onclick="nfeRevAbrir_('+i+')"><i class="ti ti-barcode"></i> Revisar vínculo</button>':'')+'</div>';}
+// Apresenta o GTIN do XML sem repetir o EAN já visível no campo de vínculo.
+function nfeRevDetalhesHtml_(r){
+  var x=r.xml||{},com=String(x.com||''),trib=String(x.trib||''),ean=String(r.ean||'');
+  function linha(lbl,code){
+    var igual=!!code&&code===ean;
+    return '<div><span>'+nfeEsc_(lbl)+'</span><b'+(igual?' class="same"':'')+'>'+nfeEsc_(igual?'Igual ao EAN vinculado':(code||'SEM GTIN'))+'</b></div>';
+  }
+  var codigos=(!com&&!trib)?linha('EAN comercial e tributável XML',''):(com&&com===trib?linha('EAN comercial e tributável XML',com):linha('EAN comercial XML',com)+linha('EAN tributável XML',trib));
+  var avisos=(r.msgs||[]).filter(function(m){return !(m==='EAN do XML corresponde ao Banco AURA'&&ean&&(com===ean||trib===ean));}).map(function(m){return !com&&!trib&&m==='XML sem GTIN · vínculo depende do cadastro'?'Vínculo depende do cadastro':m;});
+  return '<div class="nfe-rev-codes">'+codigos+'</div>'+(avisos.length?'<div class="nfe-rev-hint">'+avisos.map(nfeEsc_).join(' · ')+'</div>':'');
+}
+function nfeRevChaveVisual_(it){
+  return JSON.stringify([it.eanAura,it.status,it.nomeAura,it.nome,it.cEAN,it.gtinXmlCom,it.cEANTrib,it.gtinXmlTrib,it.eanVinculoFornecedor,it.revisaoEAN,it.revisaoEANAnterior]);
+}
+function nfeRevResumoHtml_(it,i){
+  var r=nfeRevEstado_(it);
+  return '<div id="nfeRevResumo_'+i+'" class="nfe-rev-resumo '+r.nivel+'" data-estado="'+nfeEsc_(nfeRevChaveVisual_(it))+'"><div id="nfeRevDetalhes_'+i+'" class="nfe-rev-detalhes">'+nfeRevDetalhesHtml_(r)+'</div>'+(nfeRevValido_(it,_nfeColetaNota)?'<button type="button" class="nfe-mini-btn" onclick="nfeRevAbrir_('+i+')"><i class="ti ti-barcode"></i> Revisar vínculo</button>':'')+'</div>';
+}
+function nfeRevResumoAtualizar_(it,i){
+  var box=document.getElementById('nfeRevResumo_'+i),det=document.getElementById('nfeRevDetalhes_'+i);
+  if(!box||!det)return;
+  var key=nfeRevChaveVisual_(it);if(box.dataset.estado===key)return;
+  var r=nfeRevEstado_(it);box.dataset.estado=key;
+  box.classList.remove('warn','ok','neutro');box.classList.add(r.nivel);
+  det.innerHTML=nfeRevDetalhesHtml_(r);
+}
 function nfeRevItemAtual_(s){var n=_nfeColetaNota;if(!s||!n||String(n.chave)!==s.chave||nfeOperadorAtual_()!==s.actor)return null;var i=n.itens.findIndex(function(it){return String(it.nItem)===s.id&&String(it.cProd||'')===s.cp;});var it=n.itens[i];if(!nfeRevValido_(it,n)||String(it.eanAura||'')!==s.ean||nfeRevChave_(n.cnpjFornecedor,it)!==s.xmlKey)return null;return {n:n,it:it,i:i};}
 function nfeRevFechar_(){_nfeRevSeq_++;var el=document.getElementById('nfeRevisaoEANModal');if(el)el.remove();_nfeRevSessao_=null;}
 function nfeRevAbrir_(i){var n=_nfeColetaNota,it=n&&n.itens[i];if(!nfeRevValido_(it,n))return;nfeRevFechar_();_nfeRevSessao_={chave:String(n.chave),id:String(it.nItem),cp:String(it.cProd||''),ean:String(it.eanAura||''),xmlKey:nfeRevChave_(n.cnpjFornecedor,it),actor:nfeOperadorAtual_(),produto:null,metodo:'digitado'};nfeRevRender_();}
