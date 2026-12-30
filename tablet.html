@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AURA Coleta v8.76.5 — descrição NF-e em destaque e revisão EAN -->
+<!-- AURA Coleta v8.76.7 — layout NF-e / Telecon; gravação v8.76.6 preservada -->
 <!-- AURA Coleta v8.76.2 — navegação pendente e localização inteligente pelo XML -->
 <!-- AURA Coleta v8.76.1 — conciliação automática segura e orientação de recebimento -->
 <!-- AURA Coleta v8.76 — fila central de prioridades por setor; base v8.75.1 -->
@@ -1398,6 +1398,125 @@ html,body{overscroll-behavior-y:none!important;}
 .nfe-local-use{min-height:30px;padding:5px 10px;border:1px solid #1D9E75;border-radius:7px;background:#1D9E75;color:#fff;font-size:11px;font-weight:800;cursor:pointer}
 @media(max-width:400px){#nfePendNav button{font-size:10px;min-height:37px}}
 </style>
+<style id="aura-nfe-layout-8767">
+/* v8.76.7 — organização visual do recebimento, sem alterar o fluxo de dados. */
+.nfe-layout-8767{padding:11px!important;border-radius:12px!important;background:var(--surf)}
+.nfe-layout-8767 .nfe-item-hd{padding:0 0 10px!important;background:transparent;display:block!important;border-bottom:1px solid var(--bd)}
+.nfe-layout-8767 .nfe-item-statusrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;margin:0 0 12px;padding:0 0 11px;border-bottom:1px solid var(--bd)}
+.nfe-layout-8767 .nfe-item-statusleft{grid-column:1/-1;grid-row:1;flex-wrap:wrap;gap:8px}
+.nfe-layout-8767 .nfe-item-status-label{font-size:11px;letter-spacing:0}
+.nfe-layout-8767 .nfe-item-statusleft .nfe-check{width:23px;height:23px}
+.nfe-layout-8767 .nfe-item-statusleft .nfe-mini-btn{margin-left:4px!important;background:#2080ca;color:white;border:1px solid #2080ca;min-height:42px;font-size:11px;padding:0 10px}
+.nfe-layout-8767 .nfe-status-controls{grid-column:1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.nfe-layout-8767 .nfe-item-receipt,.nfe-layout-8767 .nfe-item-sector{grid-template-columns:auto minmax(0,1fr);min-width:0;gap:7px}
+.nfe-layout-8767 .nfe-item-receipt label,.nfe-layout-8767 .nfe-item-sector>label{font-size:9px!important}
+.nfe-layout-8767 .nfe-item-receipt select,.nfe-layout-8767 .nfe-item-sector select{height:42px!important;font-size:12px!important;padding:0 8px!important}
+.nfe-layout-8767 .nfe-item-statusrow>.nfe-badge{grid-column:2;grid-row:2;font-size:10px;align-self:center;margin:0;padding:5px 9px}
+.nfe-layout-8767 .nfe-product-wrap{display:grid;grid-template-columns:minmax(108px,23%) minmax(0,1fr);width:100%;gap:12px;align-items:center;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--bd)}
+.nfe-layout-8767 .nfe-thumb{width:100%!important;height:auto!important;min-width:0!important;aspect-ratio:1/1;max-width:100%;margin:0!important;flex:none;border:1px solid var(--bds);background:#fff;border-radius:10px;padding:5px}
+.nfe-layout-8767 .nfe-thumb img{width:100%;height:100%;object-fit:contain}
+.nfe-layout-8767 .nfe-item-main{display:flex;flex-direction:column;align-items:stretch;min-width:0;gap:6px;padding:0}
+.nfe-layout-8767 .nfe-item-name{font-size:clamp(13px,1.9vw,18px);font-weight:850;line-height:1.3;overflow-wrap:anywhere;margin:0;align-self:stretch}
+.nfe-layout-8767 .nfe-source-badge{display:inline-flex;vertical-align:middle;align-items:center;gap:5px;white-space:nowrap;font-size:10px;font-weight:850;line-height:1.2;padding:3px 7px 3px 3px;border-radius:7px;color:#fff;flex-shrink:0}
+.nfe-layout-8767 .nfe-source-badge.xml{background:#37834c;margin:0 7px 2px 0}
+.nfe-layout-8767 .nfe-source-badge.telecon{align-self:stretch;background:#bd5707;border-radius:7px 0 0 7px;padding:5px 7px 5px 4px}
+.nfe-layout-8767 .nfe-source-logo{display:inline-block;flex:0 0 24px;width:24px;height:24px;border-radius:5px;background-color:#fff;background-repeat:no-repeat;background-position:center}
+.nfe-layout-8767 .nfe-source-logo.logo-nfe{background-image:url("data:image/webp;base64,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");background-size:96%}
+.nfe-layout-8767 .nfe-source-logo.logo-telecon{background-image:url("data:image/webp;base64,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");background-size:162%}
+.nfe-layout-8767 .nfe-descricao-banco{display:flex;align-items:stretch;gap:8px;border:1px solid #d98a3f;border-radius:8px;background:rgba(239,159,39,.16);color:var(--tx);padding:0;min-width:0}
+.nfe-layout-8767 .nfe-bank-name{display:flex;align-items:center;padding:6px 7px 6px 0;min-width:0;font-weight:900;font-size:clamp(14px,2.1vw,20px);line-height:1.18;overflow-wrap:anywhere;word-break:break-word}
+.nfe-layout-8767 .nfe-bank-name.pending{font-weight:650;font-size:12px;color:var(--tx2)}
+.nfe-layout-8767 .nfe-info-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;align-items:stretch;margin:0;width:100%}
+.nfe-layout-8767 .nfe-info-line{min-width:0;padding:7px 9px;border-radius:8px;background:var(--card);font-size:12px;line-height:1.25;color:var(--tx);overflow-wrap:anywhere}
+.nfe-layout-8767 .nfe-info-line .lbl{display:block;font-size:9px;font-weight:750;letter-spacing:0;color:var(--tx2);margin-bottom:4px}
+.nfe-layout-8767 .nfe-fornecedor-code{grid-column:1/-1;display:flex;align-items:baseline;gap:9px;background:transparent;padding:1px 0}
+.nfe-layout-8767 .nfe-fornecedor-code .lbl{display:inline-block;background:var(--card);border-radius:5px;padding:4px 6px;flex-shrink:0;margin:0}
+.nfe-layout-8767 .nfe-fornecedor-code b{font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+.nfe-layout-8767 .nfe-ean-display{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--bds);background:var(--card);padding:9px 10px}
+.nfe-layout-8767 .nfe-ean-display>div{min-width:0}
+.nfe-layout-8767 .nfe-ean-display .nfe-ean-number{display:block;color:var(--tx);font-size:clamp(19px,3vw,30px);font-weight:900;line-height:1.15;letter-spacing:.01em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.nfe-layout-8767 .nfe-ean-display .nfe-ean-number.pending{font-size:13px;color:var(--tx2)}
+.nfe-layout-8767 .nfe-ean-display>.ti{font-size:25px;flex:none;color:var(--tx)}
+.nfe-layout-8767 .nfe-nf-qtd b{font-size:clamp(14px,2vw,18px);font-weight:750}
+.nfe-layout-8767 .nfe-info-line.nfe-qtd-gravada{grid-column:auto;border:1px solid #329c78;background:rgba(29,158,117,.12);padding:8px 9px}
+.nfe-layout-8767 .nfe-qtd-gravada .lbl{color:#147650;font-weight:800}
+.nfe-layout-8767 .nfe-qtd-gravada-value{font-size:clamp(16px,2.6vw,25px);line-height:1.2;color:#147650;font-weight:900;overflow-wrap:anywhere}
+.nfe-layout-8767 .nfe-qtd-gravada-value.pending{font-size:12px;font-weight:750}
+.nfe-layout-8767 .nfe-conv-box{margin:0 0 12px;border:1px solid #d8ad66;background:rgba(239,159,39,.10);border-radius:10px;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;align-items:center}
+.nfe-layout-8767 .nfe-conv-title{font-size:11px;line-height:1.25;color:#a76113;margin:0}
+.nfe-layout-8767 .nfe-conv-source{justify-self:end;margin:0;text-align:right;font-size:11px;color:#9c5c10;background:rgba(239,159,39,.13);border-radius:7px;padding:5px 7px;line-height:1.3;overflow-wrap:anywhere}
+.nfe-layout-8767 .nfe-conv-decision{grid-column:1/-1;margin:0;font-size:16px;font-weight:850;color:var(--tx)}
+.nfe-layout-8767 .nfe-conv-choices{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0}
+.nfe-layout-8767 .nfe-conv-choice{min-height:44px;height:auto;font-size:11px;line-height:1.25;padding:6px}
+.nfe-layout-8767 .nfe-conv-choice.yes.selected{background:#12835f;color:#fff;border-color:#12835f}
+.nfe-layout-8767 .nfe-conv-choice.no.selected{background:#a76519;color:#fff;border-color:#a76519}
+.nfe-layout-8767 .nfe-conv-manual{grid-column:1/-1;margin:0}
+.nfe-layout-8767 .nfe-conv-manual:empty{display:none}
+.nfe-layout-8767 .nfe-rev-resumo{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;padding:11px;border-radius:10px}
+.nfe-layout-8767 .nfe-rev-codes{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nfe-layout-8767 .nfe-rev-codes span{font-size:11px}
+.nfe-layout-8767 .nfe-rev-codes b{font-size:13px;margin-top:3px}
+.nfe-layout-8767 .nfe-rev-hint{font-size:11px;min-width:0;overflow-wrap:anywhere}
+.nfe-layout-8767 .nfe-rev-resumo button{justify-self:end;min-height:38px;background:#237dc1;border-color:#237dc1;color:white;font-size:11px;border-radius:8px}
+.nfe-layout-8767 .nfe-item-body{padding:10px 0 0!important}
+.nfe-layout-8767 .nfe-escudo-summary{font-size:13px;min-height:42px}
+.nfe-layout-8767 .nfe-field label,.nfe-layout-8767 .nfe-lotes-title{font-size:10px}
+.nfe-layout-8767 .nfe-ean-row{grid-template-columns:minmax(0,1fr) minmax(100px,18%);gap:8px}
+.nfe-layout-8767 .nfe-ean-row input{width:100%;font-size:16px;height:46px}
+.nfe-layout-8767 .nfe-mini-btn.camera{background:#11835f;color:#fff;border-color:#11835f;height:46px;font-size:11px}
+.nfe-layout-8767 .nfe-lote:not(.nfe-lote-indeterminada){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(68px,16%) 40px!important;align-items:end!important;gap:7px!important;padding:8px;background:var(--bg);border:1px solid var(--bd);border-radius:9px}
+.nfe-layout-8767 .nfe-lote-field{min-width:0}
+.nfe-layout-8767 .nfe-lote-field label{font-size:10px;white-space:normal}
+.nfe-layout-8767 .nfe-lote-field input{width:100%;min-width:0;height:44px!important;min-height:44px!important;font-size:14px!important;padding:0 6px!important}
+.nfe-layout-8767 .nfe-lote-del{height:44px!important;min-height:44px!important}
+.nfe-layout-8767 .nfe-review-row.nfe-review-bottom{min-height:44px;margin:8px 0 0;padding:8px}
+.nfe-layout-8767 .nfe-review-msg{font-size:11px}
+#nfeOverlay .nfe-actions .nfe-save{width:100%;max-width:1000px;min-height:53px;font-size:14px;background:#11835f}
+#nfeOverlay #nfePendNav,#nfeOverlay .nfe-conf-progress{width:100%;max-width:1000px}
+#nfeOverlay #nfePendNav button{min-height:42px}
+@media(prefers-color-scheme:dark){
+ .nfe-layout-8767 .nfe-qtd-gravada .lbl,.nfe-layout-8767 .nfe-qtd-gravada-value{color:#80dcb9}
+ .nfe-layout-8767 .nfe-conv-title,.nfe-layout-8767 .nfe-conv-source,.nfe-layout-8767 .nfe-rev-resumo.warn .nfe-rev-hint{color:#f7c981}
+}
+@media(max-width:620px){
+ .nfe-layout-8767 .nfe-item-statusrow{gap:7px;grid-template-columns:minmax(0,1fr) auto}
+ .nfe-layout-8767 .nfe-item-statusleft{grid-column:1;grid-row:1}
+ .nfe-layout-8767 .nfe-item-statusrow>.nfe-badge{grid-column:2;grid-row:1;align-self:start}
+ .nfe-layout-8767 .nfe-status-controls{grid-column:1/-1;grid-row:2}
+ .nfe-layout-8767 .nfe-item-receipt,.nfe-layout-8767 .nfe-item-sector{grid-template-columns:1fr;gap:4px}
+ .nfe-layout-8767 .nfe-product-wrap{grid-template-columns:minmax(76px,25%) minmax(0,1fr);gap:8px}
+ .nfe-layout-8767 .nfe-item-main{display:contents}
+ .nfe-layout-8767 .nfe-thumb{grid-column:1;grid-row:1/span 2;align-self:center}
+ .nfe-layout-8767 .nfe-item-name{grid-column:2;grid-row:1;font-size:13px}
+ .nfe-layout-8767 .nfe-descricao-banco{grid-column:2;grid-row:2;flex-direction:column;gap:0}
+ .nfe-layout-8767 .nfe-source-badge.telecon{border-radius:7px 7px 0 0;align-self:stretch}
+ .nfe-layout-8767 .nfe-bank-name{font-size:14px;padding:6px}
+ .nfe-layout-8767 .nfe-info-list{grid-column:1/-1;grid-row:3}
+ .nfe-layout-8767 .nfe-conv-box{grid-template-columns:minmax(0,1fr)}
+ .nfe-layout-8767 .nfe-conv-source{text-align:left;justify-self:stretch}
+ .nfe-layout-8767 .nfe-conv-choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .nfe-layout-8767 .nfe-rev-resumo{grid-template-columns:minmax(0,1fr)}
+ .nfe-layout-8767 .nfe-rev-codes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nfe-layout-8767 .nfe-rev-codes>div:last-child{grid-column:1/-1}
+}
+@media(max-width:490px){
+ .nfe-layout-8767{padding:9px!important}
+ .nfe-layout-8767 .nfe-item-statusleft .nfe-mini-btn{margin-left:0!important}
+ .nfe-layout-8767 .nfe-info-line .lbl{font-size:9px}
+ .nfe-layout-8767 .nfe-lote:not(.nfe-lote-indeterminada){grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px!important;gap:7px!important}
+ .nfe-layout-8767 .nfe-lote:not(.nfe-lote-indeterminada)>.nfe-lote-field:nth-child(1){grid-column:1;grid-row:1}
+ .nfe-layout-8767 .nfe-lote:not(.nfe-lote-indeterminada)>.nfe-lote-field:nth-child(2){grid-column:2/4;grid-row:1}
+ .nfe-layout-8767 .nfe-lote:not(.nfe-lote-indeterminada)>.nfe-lote-field.qtd{grid-column:1/3;grid-row:2}
+ .nfe-layout-8767 .nfe-lote:not(.nfe-lote-indeterminada)>.nfe-lote-del{grid-column:3;grid-row:2}
+ .nfe-layout-8767 .nfe-review-row.nfe-review-bottom{flex-wrap:wrap}
+ .nfe-layout-8767 .nfe-review-msg{text-align:left}
+}
+@media(max-width:350px){
+ .nfe-layout-8767 .nfe-status-controls{grid-template-columns:1fr}
+ .nfe-layout-8767 .nfe-conv-choices{grid-template-columns:1fr}
+ .nfe-layout-8767 .nfe-fornecedor-code{flex-wrap:wrap;gap:3px 6px}
+}
+</style>
 </head>
 <body>
 
@@ -1453,7 +1572,7 @@ html,body{overscroll-behavior-y:none!important;}
 <header class="hdr">
   <div>
     <div class="hdr-title">Coleta de <span>Validades</span></div>
-    <div class="hdr-sub">Bipagem de produtos · v8.76.5</div>
+    <div class="hdr-sub">Bipagem de produtos · v8.76.7</div>
   </div>
   <div style="display:flex;gap:8px;align-items:center">
     <button class="hdr-btn" id="trocaUsuarioBtn" onclick="iniciarModoTablet(true)" title="Trocar usuário" style="display:none">
@@ -4943,7 +5062,7 @@ var _nfeServerSyncTimer_=null,_nfeServerSyncAtivo_=false,_nfeServerSyncPendente_
 var _nfeLiveSession_=Date.now().toString(36)+'_'+Math.random().toString(36).slice(2),_nfeLivePeople_=[],_nfeLiveStatus_='Conectando…',_nfeLiveConflict_=null,_nfeLiveFinal_=false,_nfeLiveClosed_=false,_nfeLiveKey_='';
 function nfeOperadorAtual_(){var c={};try{c=loadCfg()||{};}catch(e){}return String(c.email||'').trim().toLowerCase();}
 function nfeNotaLimpaSync_(nota){return JSON.parse(JSON.stringify(nota,function(k,v){return ['fotoDataUrl','fotoCarregando','_erroGravacao','_salvoParcial','conversaoManualAberta','conversaoFatorFracionadoIgnorado'].indexOf(k)>=0?undefined:v;}));}
-function nfeLiveCanon_(v){if(v===null||typeof v!=='object')return v;if(Array.isArray(v))return v.map(nfeLiveCanon_);var o={};Object.keys(v).sort().forEach(function(k){if(['fotoDataUrl','fotoCarregando','_campoBusca','_erroGravacao','_salvoParcial','conversaoManualAberta','conversaoFatorFracionadoIgnorado','_liveAutor','_liveEm','_liveNome','_shelfAlertKey'].indexOf(k)<0)o[k]=nfeLiveCanon_(v[k]);});return o;}
+function nfeLiveCanon_(v){if(v===null||typeof v!=='object')return v;if(Array.isArray(v))return v.map(nfeLiveCanon_);var o={};Object.keys(v).sort().forEach(function(k){if(['fotoDataUrl','fotoCarregando','_campoBusca','_erroGravacao','_salvoParcial','conversaoManualAberta','conversaoFatorFracionadoIgnorado','_liveAutor','_liveEm','_liveNome','_livePedido','_liveSessao','_liveCabecalho','_shelfAlertKey'].indexOf(k)<0)o[k]=nfeLiveCanon_(v[k]);});return o;}
 function nfeLiveIgual_(a,b){return JSON.stringify(nfeLiveCanon_(a))===JSON.stringify(nfeLiveCanon_(b));}
 function nfeLiveId_(it){return String(it&&it.nItem||'');}
 function nfeLiveMap_(nota){var m=Object.create(null);(nota&&nota.itens||[]).forEach(function(it){m[nfeLiveId_(it)]=it;});return m;}
@@ -4983,6 +5102,42 @@ function nfeLiveRefResposta_(sent,base,remote){
   var ref=nfeNotaLimpaSync_(sent),b=nfeLiveMap_(base),r=nfeLiveMap_(remote);
   ref.itens=ref.itens.map(function(it){var id=nfeLiveId_(it);return !nfeLiveIgual_(it,b[id])&&nfeLiveIgual_(r[id],b[id])?nfeNotaLimpaSync_(b[id]):it;});
   ['recebidoEm','canhotoRetido'].forEach(function(k){if(!nfeLiveIgual_(sent[k],base[k])&&nfeLiveIgual_(remote[k],base[k]))ref[k]=base[k];});return ref;
+}
+// v8.76.6 — cada envio tem uma identidade e uma cópia exata, persistida ANTES do POST.
+// Se o servidor salvou mas a resposta se perdeu, sabemos distinguir o próprio envio
+// intermediário de uma edição independente de outro aparelho, mesmo com o mesmo login.
+function nfeLiveRegistrarEnvio_(d,sent,base,pedido){
+  var h=d.liveEnvios||(d.liveEnvios={}),b=nfeLiveMap_(base),v=Number(d.serverVersion)||0;
+  function guardar(k,valor){
+    var canon=JSON.stringify(nfeLiveCanon_(valor));if(canon===undefined)canon='__undefined__';
+    var a=Array.isArray(h[k])?h[k]:[];
+    a.push({pedido:pedido,sessao:_nfeLiveSession_,versao:v,valor:canon});
+    // Envios reconhecidos são removidos ao receber uma base nova. Limite por item,
+    // para manter a cópia local leve mesmo com várias falhas de conexão.
+    h[k]=a.slice(-3);
+  }
+  (sent.itens||[]).forEach(function(it){var k=nfeLiveId_(it);if(!b[k]||!nfeLiveIgual_(it,b[k]))guardar(k,it);});
+  ['recebidoEm','canhotoRetido'].forEach(function(k){if(!base||!nfeLiveIgual_(sent[k],base[k]))guardar('@'+k,sent[k]);});
+  return nfeEscreverRascunhoLocal_(d);
+}
+function nfeLiveEnvioReconhecido_(d,k,valor,marca,version){
+  var a=d&&d.liveEnvios&&d.liveEnvios[k];if(!Array.isArray(a))return false;
+  var canon=JSON.stringify(nfeLiveCanon_(valor));if(canon===undefined)canon='__undefined__';
+  return a.some(function(e){
+    if(!(Number(version)>Number(e.versao||0))||e.valor!==canon)return false;
+    // Backend novo: identificador do POST exato, nunca apenas igualdade de e-mail.
+    if(marca&&marca.pedido)return marca.pedido===e.pedido&&marca.sessao===e.sessao;
+    // Compatibilidade com resposta de backend anterior: cópia integral e autor igual.
+    // Sem carimbo/autor não atribuímos a edição a este aparelho.
+    return k.charAt(0)!=='@'&&valor&&valor._liveAutor&&String(valor._liveAutor).toLowerCase()===String(d.operadorEmail||nfeOperadorAtual_()).toLowerCase();
+  });
+}
+function nfeLiveBaseComEnvios_(d,remote,base,version){
+  if(!base||!nfeLiveMesmosItens_(base,remote)||!d||!d.liveEnvios)return base;
+  var ref=nfeNotaLimpaSync_(base),r=nfeLiveMap_(remote);
+  ref.itens=ref.itens.map(function(it){var k=nfeLiveId_(it),x=r[k];return nfeLiveEnvioReconhecido_(d,k,x,{pedido:x._livePedido,sessao:x._liveSessao},version)?nfeNotaLimpaSync_(x):it;});
+  ['recebidoEm','canhotoRetido'].forEach(function(k){if(nfeLiveEnvioReconhecido_(d,'@'+k,remote[k],(remote._liveCabecalho||{})[k],version))ref[k]=remote[k];});
+  return ref;
 }
 // v8.76.1 — somente dados operacionais determinam se uma confirmação é equivalente.
 // Inclui todos os campos que alimentam nfeRegistrarValidades, inclusive vínculos e lotes.
@@ -5045,7 +5200,7 @@ function nfeLiveTentarResolverAutomatico_(){
   var local=_nfeColetaNota||d.nota;
   if(!nfeRascunhoPertenceUsuarioAtual_(d)||nfeDigitos_(local.chave)!==nfeDigitos_(c.nota.chave)||nfeDigitos_(d.nota.chave)!==nfeDigitos_(c.nota.chave))return false;
   if(!nfeLiveMesmosItens_(local,c.nota)||Number(c.versao)<Number(d.serverVersion||0))return false;
-  var base=c.conflitos.indexOf('@base')>=0?null:c.base;
+  var base=c.conflitos.indexOf('@base')>=0?null:nfeLiveBaseComEnvios_(d,c.nota,c.base,c.versao);
   var m=nfeLiveRebase_(c.nota,base,local,null);
   if(m.conflitos.length){c.conflitos=m.conflitos;c.base=base;return false;}
   _nfeLiveConflict_=null;
@@ -5058,14 +5213,15 @@ function nfeLiveRenderMudancas_(antes,depois){if(!nfeLiveVisivel_())return;var b
   var data=document.getElementById('nfeRecebidoEm');if(data&&data.value!==String(depois.recebidoEm||''))data.value=depois.recebidoEm||'';var can=document.getElementById('nfeCanhotoRetido');if(can)can.checked=!!depois.canhotoRetido;
   nfeShelfLifeAtualizarNota_(false);nfePendenciasAtualizarNota_();nfeAtualizarResumoConferencia_();nfeLocalAtualizar_();nfeLiveBar_();setTimeout(nfeCarregarFotosPendentes_,0);
 }
-function nfeLiveAplicar_(d,remote,base,choices,version){var antes=_nfeColetaNota&&nfeDigitos_(_nfeColetaNota.chave)===nfeDigitos_(d.nota.chave)?_nfeColetaNota:null,local=antes?nfeNotaLimpaSync_(antes):d.nota,m=nfeLiveRebase_(remote,base,local,choices);nfeLiveGuardarConferidos_(d,local);if(m.conflitos.length){nfeEscreverRascunhoLocal_(d);_nfeLiveConflict_={nota:remote,base:base,versao:version,conflitos:m.conflitos};_nfeLiveStatus_='Conflito: revise os itens';nfeLiveBar_();return false;}var foco=nfeLiveFoco_(),active=document.activeElement,oldFocus=nfeLiveMap_(local)[foco],newFocus=nfeLiveMap_(m.nota)[foco];if(!choices&&!_nfeLiveFinal_&&foco&&active&&active.matches&&active.matches('input:not([type=checkbox]):not([readonly]),textarea,select')&&oldFocus&&newFocus&&!nfeLiveIgual_(oldFocus,newFocus)){_nfeLiveStatus_='Atualização aguardando você terminar este campo';nfeLiveBar_();return false;}d.liveBase=nfeNotaLimpaSync_(remote);d.serverVersion=Number(version)||0;d.nota=m.nota;d.dirty=nfeLiveMudou_(d.liveBase,m.nota);d.serverConflict=false;d.salvoEm=new Date().toISOString();if(!nfeEscreverRascunhoLocal_(d))return false;if(antes){var old=nfeLiveMap_(antes);m.nota.itens.forEach(function(it){var x=old[nfeLiveId_(it)];if(x&&String(x.eanAura||'')===String(it.eanAura||'')){it.fotoDataUrl=x.fotoDataUrl||'';it.fotoCarregando=false;if(nfeLiveIgual_(x,it)&&x._campoBusca!==undefined)it._campoBusca=x._campoBusca;}});var anterior=Object.assign({},antes);Object.assign(antes,m.nota);_nfeColetaNota=antes;nfeLiveRenderMudancas_(anterior,antes);}return true;}
+function nfeLiveAplicar_(d,remote,base,choices,version){var antes=_nfeColetaNota&&nfeDigitos_(_nfeColetaNota.chave)===nfeDigitos_(d.nota.chave)?_nfeColetaNota:null,local=antes?nfeNotaLimpaSync_(antes):d.nota;
+  base=nfeLiveBaseComEnvios_(d,remote,base,version);var m=nfeLiveRebase_(remote,base,local,choices);nfeLiveGuardarConferidos_(d,local);if(m.conflitos.length){nfeEscreverRascunhoLocal_(d);_nfeLiveConflict_={nota:remote,base:base,versao:version,conflitos:m.conflitos};_nfeLiveStatus_='Conflito: revise os itens';nfeLiveBar_();return false;}var modalAberto=!choices&&!_nfeLiveFinal_&&nfeLiveModal_();if(modalAberto&&nfeLiveMudou_(local,m.nota)){_nfeLiveStatus_='Atualização recebida · aguardando fechar o seletor';nfeLiveBar_();return false;}var foco=nfeLiveFoco_(),active=document.activeElement,oldFocus=nfeLiveMap_(local)[foco],newFocus=nfeLiveMap_(m.nota)[foco];if(!choices&&!_nfeLiveFinal_&&foco&&active&&active.matches&&active.matches('input:not([type=checkbox]):not([readonly]),textarea,select')&&oldFocus&&newFocus&&!nfeLiveIgual_(oldFocus,newFocus)){_nfeLiveStatus_='Atualização aguardando você terminar este campo';nfeLiveBar_();return false;}d.liveBase=nfeNotaLimpaSync_(remote);d.serverVersion=Number(version)||0;d.nota=m.nota;d.dirty=nfeLiveMudou_(d.liveBase,m.nota);d.serverConflict=false;delete d.liveEnvios;d.salvoEm=new Date().toISOString();if(!nfeEscreverRascunhoLocal_(d))return false;if(antes){var old=nfeLiveMap_(antes);m.nota.itens.forEach(function(it){var x=old[nfeLiveId_(it)];if(x&&String(x.eanAura||'')===String(it.eanAura||'')){it.fotoDataUrl=x.fotoDataUrl||'';it.fotoCarregando=false;if(nfeLiveIgual_(x,it)&&x._campoBusca!==undefined)it._campoBusca=x._campoBusca;}});var anterior=Object.assign({},antes);Object.assign(antes,m.nota);_nfeColetaNota=antes;if(modalAberto)nfeLiveBar_();else nfeLiveRenderMudancas_(anterior,antes);}return true;}
 async function nfeSincronizarRascunhoServidor_(force){
   if(_nfeServerSyncAtivo_){_nfeServerSyncPendente_=true;return null;}if((_nfeLiveFinal_&&!force)||_nfeLiveClosed_||_nfeLiveConflict_||navigator.onLine===false)return null;
   var d=nfeLerRascunho_();if(!d||!d.nota||!nfeRascunhoPertenceUsuarioAtual_(d))return null;if(!d.dirty&&!nfeLiveVisivel_()&&!force)return null;if(nfeLiveModal_()&&!force)return null;
   var ch=nfeDigitos_(d.nota.chave),actor=nfeOperadorAtual_();if(_nfeColetaNota&&nfeDigitos_(_nfeColetaNota.chave)===ch){if(!nfeSalvarRascunho_(true))return null;d=nfeLerRascunho_();if(!d||!d.nota)return null;}nfeLiveReset_(ch);_nfeServerSyncAtivo_=true;var sent=nfeNotaLimpaSync_(d.nota),base=d.liveBase||null,send=!!d.dirty||!d.serverVersion||!sent._auraLive;
-  try{var req={action:'nfeLiveSync',actor:actor,chave:ch,sessao:_nfeLiveSession_,foco:nfeLiveFoco_(),versao:Number(d.serverVersion)||0};if(send){req.nota=sent;req.base=base;}
+  try{var req={action:'nfeLiveSync',actor:actor,chave:ch,sessao:_nfeLiveSession_,foco:nfeLiveFoco_(),versao:Number(d.serverVersion)||0};if(send){req.nota=sent;req.base=base;req.pedido=_nfeLiveSession_+"_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2);if(!nfeLiveRegistrarEnvio_(d,sent,base,req.pedido))return null;}
     var j=await nfePost_(req),atual=nfeLerRascunho_();if(!atual||!atual.nota||nfeDigitos_(atual.nota.chave)!==ch||nfeOperadorAtual_()!==actor)return null;
-    if(_nfeColetaNota&&nfeDigitos_(_nfeColetaNota.chave)===ch&&!_nfeLiveClosed_){if(!nfeSalvarRascunho_(true))return null;atual=nfeLerRascunho_();if(!atual||!atual.nota)return null;}if(j&&j.presentes)_nfeLivePeople_=j.presentes;if(nfeLiveModal_()&&!force){_nfeLiveStatus_='Atualização recebida · aguardando fechar o seletor';nfeLiveBar_();return j;}
+    if(_nfeColetaNota&&nfeDigitos_(_nfeColetaNota.chave)===ch&&!_nfeLiveClosed_){if(!nfeSalvarRascunho_(true))return null;atual=nfeLerRascunho_();if(!atual||!atual.nota)return null;}if(j&&j.presentes)_nfeLivePeople_=j.presentes;
     if(j&&j.finalizada){_nfeLiveClosed_=true;_nfeLiveStatus_='NF-e finalizada por outro conferente';var st=await nfeConsultarStatus_(ch);if(st&&nfeConcluirRecebimento_(st,true))return j;var btn=document.getElementById('nfeSaveBtn');if(btn)btn.disabled=true;mostrarToast('NF-e já finalizada. Consulte o histórico antes de descartar o rascunho local.','warn');}
     else if(j&&j.finalizando){_nfeLiveStatus_='Outro usuário está finalizando';}
     else if(j&&(j.ok||j.conflito)){
@@ -5084,7 +5240,7 @@ async function nfeSincronizarRascunhoServidor_(force){
     }
     else{_nfeLiveStatus_=(j&&j.erro)||'Sem sincronização';}
     nfeLiveBar_();return j;
-  }catch(e){_nfeLiveStatus_='Sem conexão com servidor · salvo neste aparelho';nfeLiveBar_();return null;}finally{_nfeServerSyncAtivo_=false;if(_nfeServerSyncPendente_){_nfeServerSyncPendente_=false;if(!_nfeLiveFinal_)nfeAgendarSyncServidor_(true);}}
+  }catch(e){console.warn('[NF-e live] Falha de sincronização:',e);_nfeLiveStatus_='Sem conexão com servidor · salvo neste aparelho';nfeLiveBar_();return null;}finally{_nfeServerSyncAtivo_=false;if(_nfeServerSyncPendente_){_nfeServerSyncPendente_=false;if(!_nfeLiveFinal_)nfeAgendarSyncServidor_(true);}}
 }
 function nfeLiveResumoItem_(it){if(!it)return '—';return 'EAN '+(it.eanAura||'—')+' · '+(it.setor||'—')+' · recebido '+(it.qtdRecebida===undefined?'—':it.qtdRecebida)+' · '+(it.recebimentoStatus||'')+' · '+(it.controlar===false?'sem validade':(it.lotes||[]).map(function(l){return (l.validade||'sem data')+' / '+l.quantidade;}).join('; '))+' · '+(it.conferenciaManual?'conferido':'não confirmado')+(it._liveAutor?' · '+it._liveAutor:'');}
 function nfeLiveResolver_(){if(nfeLiveTentarResolverAutomatico_()){nfeAgendarSyncServidor_(true);return;}var c=_nfeLiveConflict_,d=nfeLerRascunho_();if(!c||!d||!d.nota)return;var local=_nfeColetaNota||d.nota,base=c.base,rm=nfeLiveMap_(c.nota),lm=nfeLiveMap_(local),choices={};var ids=c.conflitos.slice();if(ids.indexOf('@base')>=0)ids=Object.keys(rm).concat(['@recebidoEm','@canhotoRetido']);if(!nfeLiveMesmosItens_(local,c.nota)){mostrarToast('Resposta incompleta. Dados locais preservados; tente sincronizar novamente.','warn');_nfeLiveConflict_=null;nfeAgendarSyncServidor_(true);return;}var extra=nfeLiveRebase_(c.nota,base,local,null).conflitos;ids=Array.from(new Set(ids.concat(extra)));
@@ -5119,7 +5275,7 @@ async function nfeLiveFinalizar_(original){
     if(_nfeLiveClosed_)return falha('A NF-e foi encerrada em outro aparelho. Consulte o histórico.');
     if(_nfeLiveConflict_&&!nfeLiveTentarResolverAutomatico_()){mostrarToast('Há dados diferentes no mesmo item. Revise o conflito destacado.','warn');var bar=document.getElementById('nfeLiveBar');if(bar)bar.scrollIntoView({behavior:'smooth',block:'center'});return {ok:false,needsInput:true,error:'Há dados diferentes no mesmo item. Confira a opção Revisar conflito.'};}
     // O coletor original normaliza EAN/quantidade. Faça isso antes de fechar a versão compartilhada.
-    for(var tentativa=0;tentativa<4;tentativa++){
+    for(var tentativa=0,tentativasRede=0;tentativa<6;tentativa++){
       var c=nfeTabletColetarPayload_();
       if(c.erros.length){if(body)body.inert=false;return await original(c);} // original exibe diagnóstico, sem POST
       nfeSalvarRascunho_();
@@ -5128,6 +5284,7 @@ async function nfeLiveFinalizar_(original){
       if(!mesma())return falha('A nota ou o usuário mudou. Reabra a conferência.');
       if(_nfeLiveConflict_){if(nfeLiveTentarResolverAutomatico_())continue;mostrarToast('Há dados diferentes no mesmo item. Revise o conflito destacado.','warn');var bar=document.getElementById('nfeLiveBar');if(bar)bar.scrollIntoView({behavior:'smooth',block:'center'});return {ok:false,needsInput:true,error:'Revise o conflito de edição.'};}
       if(_nfeLiveClosed_)return falha('A NF-e foi encerrada em outro aparelho. Consulte o histórico.');
+      if(!j&&navigator.onLine!==false&&tentativasRede++<2){mensagem('Confirmando o último envio…');await new Promise(function(r){setTimeout(r,300);});continue;}
       if(!j||!j.ok)return falha((j&&j.erro)||'Não foi possível sincronizar os últimos dados. Rascunho preservado.');
       var revisao=nfeTabletColetarPayload_();
       if(revisao.erros.length){if(body)body.inert=false;return await original(revisao);}
@@ -5672,6 +5829,10 @@ function nfeRolarProximaPendencia_(apos){
 function nfeAtualizarVisualConferenciaItem_(i){
   var it=_nfeColetaNota&&_nfeColetaNota.itens&&_nfeColetaNota.itens[i];if(!it)return;
 
+  // Atualiza apenas o texto visual durante a digitação, sem tocar no rascunho.
+  var eanVisual=document.getElementById('nfeEanDisplay_'+i),bancoVisual=document.getElementById('nfeBancoNome_'+i),ean=String(it.eanAura||''),nomeBanco=String(it.nomeAura||'').trim();
+  if(eanVisual){eanVisual.textContent=ean||'Não vinculado';eanVisual.classList.toggle('pending',!ean);}
+  if(bancoVisual){bancoVisual.textContent=nomeBanco||(it.status==='aguardando_cadastro'&&ean?'Aguardando cadastro no Telecon':'Produto ainda não vinculado');bancoVisual.classList.toggle('pending',!nomeBanco);}
   var estado=nfeConferenciaEstado_(it),confirmado=nfeConferenciaConfirmada_(it);
   var card=document.getElementById('nfeItem'+i),box=document.getElementById('nfeConfBox'+i),cb=document.getElementById('nfeConfCheck'+i),msg=document.getElementById('nfeConfText'+i);
   if(card){card.classList.toggle('conferido',confirmado);card.classList.toggle('pronto-conferencia',estado.pronto&&!confirmado);}
@@ -5827,7 +5988,7 @@ function nfeItemHtml_(it,i){
   var qtd=Number(it.qtdEstoque||it.qCom||0)||0;
   var nomeAURA=String(it.nomeAura||'').trim();
   var nomeNF=String(it.nome||'').trim();
-  var nomeExibir=nomeNF||nomeAURA||'Item da NF-e';
+  var nomeExibir=nomeNF||'Descrição não informada no XML';
   var qtdNF=nfeFmtQtd_(it.qCom)+' '+nfeEsc_(it.uCom||'');
   var recebimentoStatus=String(it.recebimentoStatus||'RECEBIDO').toUpperCase();
 
@@ -5847,10 +6008,10 @@ function nfeItemHtml_(it,i){
   var qtdBaseConversao=recebimentoStatus==='NAO_RECEBIDO'?0:(recebimentoStatus==='PARCIAL'?Number(it.qtdRecebida)||0:Number(it.qCom)||0);
   var totalSugConversao=qtdBaseConversao*fator;
   var decisaoFeita=['converter','nao_converter'].indexOf(decisao)>=0;
-  var conversionHtml=embalagem?('<div class="nfe-conv-box '+(decisaoFeita?'decidida':'pendente')+'"><div class="nfe-conv-title"><i class="ti ti-arrows-exchange"></i> Conversão de unidade</div>'
-    +'<div class="nfe-conv-source">'+(it.conversaoFatorFracionadoIgnorado?'O fator salvo anteriormente era fracionado para '+nfeEsc_(unDestino)+'. Revise a embalagem ou informe o total; a sugestão inválida foi descartada.':(fator>1?('Sugestão: '+nfeFmtQtd_(qtdBaseConversao)+' '+nfeEsc_(unNF)+' × '+nfeFmtQtd_(fator)+' = <b>'+nfeFmtQtd_(totalSugConversao)+' '+nfeEsc_(unDestino)+'</b>'):'A NF-e informa '+nfeFmtQtd_(qtdBaseConversao)+' '+nfeEsc_(unNF)+'. Confirme se essa quantidade deve ser convertida para '+nfeEsc_(unDestino)+'.'))+'</div>'
+  var conversionHtml=embalagem?('<div class="nfe-conv-box '+(decisaoFeita?'decidida':'pendente')+'"><div class="nfe-conv-title"><i class="ti ti-arrows-exchange"></i> Conversão de unidade (lote)</div>'
+    +'<div class="nfe-conv-source">'+(it.conversaoFatorFracionadoIgnorado?'O fator salvo anteriormente era fracionado para '+nfeEsc_(unDestino)+'. Revise a embalagem ou informe o total; a sugestão inválida foi descartada.':(fator>1?('Conversão sugerida: '+nfeFmtQtd_(qtdBaseConversao)+' '+nfeEsc_(unNF)+' × '+nfeFmtQtd_(fator)+' = <b>'+nfeFmtQtd_(totalSugConversao)+' '+nfeEsc_(unDestino)+'</b>'):'A NF-e informa '+nfeFmtQtd_(qtdBaseConversao)+' '+nfeEsc_(unNF)+'. Confirme se essa quantidade deve ser convertida para '+nfeEsc_(unDestino)+'.'))+'</div>'
     +(decisaoFeita?('<div class="nfe-conv-decision">'+(decisao==='converter'?'Conversão aplicada: ':'Sem conversão: ')+nfeFmtQtd_(Number(it.qtdEstoque)||qtdBaseConversao)+' '+nfeEsc_(it.unidadeAura||unDestino)+'</div>'):'')
-    +'<div class="nfe-conv-choices"><button type="button" class="nfe-conv-choice yes '+(decisao==='converter'?'selected':'')+'" onclick="nfeEscolherConversao_('+i+',true)">SIM · '+nfeFmtQtd_(totalSugConversao)+' '+nfeEsc_(unDestino)+'</button><button type="button" class="nfe-conv-choice no '+(decisao==='nao_converter'?'selected':'')+'" onclick="nfeEscolherConversao_('+i+',false)">NÃO · manter '+nfeFmtQtd_(qtdBaseConversao)+' '+nfeEsc_(unDestino)+'</button><button type="button" class="nfe-conv-choice manual" onclick="nfeAbrirQtdManual_('+i+')">DIGITAR TOTAL</button></div>'
+    +'<div class="nfe-conv-choices"><button type="button" class="nfe-conv-choice yes '+(decisao==='converter'?'selected':'')+'" onclick="nfeEscolherConversao_('+i+',true)">SIM · CONFIRMAR '+nfeFmtQtd_(totalSugConversao)+' '+nfeEsc_(unDestino)+'</button><button type="button" class="nfe-conv-choice no '+(decisao==='nao_converter'?'selected':'')+'" onclick="nfeEscolherConversao_('+i+',false)">NÃO · manter '+nfeFmtQtd_(qtdBaseConversao)+' '+nfeEsc_(unDestino)+'</button><button type="button" class="nfe-conv-choice manual" onclick="nfeAbrirQtdManual_('+i+')">DIGITAR TOTAL</button></div>'
     +'<div class="nfe-conv-manual">'
     +(it.conversaoManualAberta?('<div class="nfe-conv-row"><label for="nfeQtdManual_'+i+'">Total a gravar ('+nfeEsc_(unDestino)+')</label><input id="nfeQtdManual_'+i+'" type="number" min="0.001" step="any" inputmode="decimal" placeholder="Ex.: '+nfeEsc_(nfeFmtQtd_(totalSugConversao))+'" value="" onkeydown="if(event.key===&quot;Enter&quot;){event.preventDefault();nfeAplicarQtdManual_('+i+');}"><button type="button" class="nfe-conv-choice yes" onclick="nfeAplicarQtdManual_('+i+')">APLICAR</button></div>'):'')
     +'</div></div>'):'';
@@ -5871,12 +6032,16 @@ function nfeItemHtml_(it,i){
     return '<div class="nfe-lote-wrap"><div class="nfe-lote">'+data+fab+qtd+remover+'</div>'+nfeShelfLifeBadgeHtml_(i,li)+'</div>';
   }).join('');
   if(it.validadeIndeterminada===true)lotes='<div class="nfe-lote-indeterminada-summary"><i class="ti ti-infinity"></i> Validade indeterminada · item conferido sem lote de validade</div>';
-  var infoNF=nomeAURA&&nomeNF?('<div class="nfe-info-line nfe-descricao-banco"><span class="lbl">Descrição no Banco AURA</span>'+nfeEsc_(nomeAURA)+'</div>'):'';
+  // A descrição do XML não se confunde com o cadastro do Banco.
+  var nomeBancoExibir=nomeAURA||(aguardando?'Aguardando cadastro no Telecon':'Produto ainda não vinculado');
+  var infoNF='<div class="nfe-descricao-banco"><span class="nfe-source-badge telecon"><span class="nfe-source-logo logo-telecon" aria-hidden="true"></span> BANCO TELECON</span><span id="nfeBancoNome_'+i+'" class="nfe-bank-name '+(nomeAURA?'':'pending')+'">'+nfeEsc_(nomeBancoExibir)+'</span></div>';
+  var eanExibir=String(it.eanAura||'');
+  var qtdAguardando=recebimentoStatus!=='NAO_RECEBIDO'&&embalagem&&!decisaoFeita;
   var gravacaoHtml=it._erroGravacao
     ?('<div style="margin:0 0 10px;padding:10px 12px;border:1px solid #e24b4a;border-radius:9px;background:rgba(226,75,74,.10);color:#e24b4a;font-size:11px;font-weight:800"><i class="ti ti-alert-triangle"></i> PENDENTE: '+nfeEsc_(it._erroGravacao)+'</div>')
     :(it._salvoParcial?'<div style="margin:0 0 10px;padding:10px 12px;border:1px solid #1D9E75;border-radius:9px;background:rgba(29,158,117,.10);color:#1D9E75;font-size:11px;font-weight:800"><i class="ti ti-circle-check"></i> ESTE ITEM JÁ FOI GRAVADO — não será enviado novamente.</div>':'');
 
-  return '<div class="nfe-item '+(it.controlar===false?'off ':'')+(confConfirmado?'conferido ':(confEstado.pronto?'pronto-conferencia ':''))+'" id="nfeItem'+i+'">'
+  return '<div class="nfe-item nfe-layout-8767 '+(it.controlar===false?'off ':'')+(confConfirmado?'conferido ':(confEstado.pronto?'pronto-conferencia ':''))+'" id="nfeItem'+i+'">'
     +'<div class="nfe-item-hd">'
       +'<div class="nfe-item-statusrow">'
         +'<div class="nfe-item-statusleft"><input class="nfe-check" type="checkbox" id="nfeControlar_'+i+'" '+(it.controlar===false?'':'checked')+' onchange="nfeToggleItem_('+i+',this.checked)"><span class="nfe-item-status-label">Controlar validade</span>'+(it.controlar===false?'':'<button type="button" class="nfe-mini-btn" style="margin-left:8px" onclick="nfeDefinirValidadeIndeterminada_('+i+')" title="Registrar recebimento sem informar data de validade"><i class="ti ti-infinity"></i> Validade indeterminada</button>')+'</div>'
@@ -5886,17 +6051,17 @@ function nfeItemHtml_(it,i){
       +'<div class="nfe-product-wrap">'
         +nfeThumbHtml_(it,i)
         +'<div class="nfe-item-main">'
-          +'<div class="nfe-item-name">'+nfeEsc_(nomeExibir)+'</div>'
-          +(nomeAURA?(nomeNF?'<div class="nfe-bank-tag"><i class="ti ti-file-invoice"></i> Descrição da NF-e</div>':'<div class="nfe-bank-tag">Banco AURA / Telecon</div>'):(aguardando?'<div class="nfe-bank-tag" style="color:#B76E00"><i class="ti ti-hourglass"></i> Produto novo · será gravado agora e vinculado quando entrar na Telecon</div>':''))
+          +'<div class="nfe-item-name"><span class="nfe-source-badge xml"><span class="nfe-source-logo logo-nfe" aria-hidden="true"></span> NF-e</span>'+nfeEsc_(nomeExibir)+'</div>'
+          +infoNF
           +'<div class="nfe-info-list">'
-            +infoNF
-            +'<div class="nfe-info-line"><span class="lbl">Código fornecedor</span>'+nfeEsc_(it.cProd||'—')+'</div>'
-            +'<div class="nfe-info-line"><span class="lbl">Recebido na NF</span><b>'+qtdNF+'</b></div>'
-            +'<div class="nfe-info-line nfe-qtd-gravada"><span class="lbl">Quantidade que será gravada</span><b class="nfe-qtd-gravada-value">'+(recebimentoStatus==='NAO_RECEBIDO'?'0':(embalagem&&!decisaoFeita?'Aguardando escolha':nfeFmtQtd_(qtd)+(it.unidadeAura||unDestino||it.uCom?' '+(it.unidadeAura||unDestino||it.uCom):'')))+'</b></div>'
+            +'<div class="nfe-info-line nfe-fornecedor-code"><span class="lbl">Código fornecedor</span><b>'+nfeEsc_(it.cProd||'—')+'</b></div>'
+            +'<div class="nfe-info-line nfe-ean-display"><div><span class="lbl"><i class="ti ti-tag"></i> EAN / código de barras</span><b id="nfeEanDisplay_'+i+'" class="nfe-ean-number '+(eanExibir?'':'pending')+'">'+nfeEsc_(eanExibir||'Não vinculado')+'</b></div><i class="ti ti-barcode" aria-hidden="true"></i></div>'
+            +'<div class="nfe-info-line nfe-nf-qtd"><span class="lbl">'+(recebimentoStatus==='RECEBIDO'?'Recebido na NF':'Quantidade na NF')+'</span><b>'+qtdNF+'</b></div>'
+            +'<div class="nfe-info-line nfe-qtd-gravada"><span class="lbl">Quantidade a gravar</span><b class="nfe-qtd-gravada-value '+(qtdAguardando?'pending':'')+'">'+(recebimentoStatus==='NAO_RECEBIDO'?'0':(qtdAguardando?'Aguardando escolha':nfeFmtQtd_(qtd)+(it.unidadeAura||unDestino||it.uCom?' '+nfeEsc_(it.unidadeAura||unDestino||it.uCom):'')))+'</b></div>'
           +'</div>'
         +'</div>'
       +'</div>'
-      +(typeof nfeRevResumoHtml_==='function'?nfeRevResumoHtml_(it,i):'')+conversionHtml
+       +conversionHtml+(typeof nfeRevResumoHtml_==='function'?nfeRevResumoHtml_(it,i):'')
     +'</div>'
     +'<div class="nfe-item-body">'+gravacaoHtml+escudoHtml+recebimentoExtra+(typeof nfePonteHtml_==='function'?nfePonteHtml_(it,i):'')+'<div class="nfe-grid2"><div class="nfe-field"><label>EAN / código de barras</label><div class="nfe-ean-row"><div class="nfe-ean-search-wrap"><input id="nfeEan_'+i+'" type="text" inputmode="numeric" autocomplete="off" value="'+nfeEsc_(it._campoBusca!==undefined?it._campoBusca:(it.eanAura||''))+'" placeholder="Código interno/EAN ou nome" oninput="nfeBuscaProdutoInput_('+i+',this)" onkeydown="nfeCampoCodigoKey_(event,'+i+',this)" onblur="nfeCampoCodigoBlur_('+i+',this)"><button type="button" class="nfe-kbd-toggle" onclick="nfeTrocarTeclado_('+i+',this)" title="Buscar também por nome">ABC</button><div class="nfe-autocomplete" id="nfeAuto_'+i+'"></div></div><button class="nfe-mini-btn camera" onclick="nfeEscanearEan_('+i+')"><i class="ti ti-camera"></i> CÂMERA</button></div></div><div class="nfe-lotes-title"><span>'+(it.validadeIndeterminada===true?'Conferência sem lote de validade':'Validade(s) · distribuir a quantidade gravada')+'</span>'+(it.validadeIndeterminada===true?'':'<button class="nfe-add-lote" onclick="nfeAdicionarLote_('+i+')"><i class="ti ti-plus"></i> dividir lote</button>')+'</div>'+lotes+'</div>'
   +'<div class="nfe-review-row nfe-review-bottom '+(confConfirmado?'ok':(confEstado.pronto?'ready':''))+'" id="nfeConfBox'+i+'">'+(it.controlar===false?'<span class="nfe-review-static"><i class="ti ti-infinity"></i> '+(confConfirmado?'VALIDADE INDETERMINADA · CONFERIDA':'AGUARDANDO VALIDADE INDETERMINADA')+'</span>':'<label class="nfe-review-check"><input id="nfeConfCheck'+i+'" type="checkbox" '+(confConfirmado?'checked ':'')+'onchange="nfeMarcarConferido_('+i+',this.checked)"><span><i class="ti ti-circle-check"></i> CONFERIDO</span></label>')+'<span class="nfe-review-msg" id="nfeConfText'+i+'">'+nfeEsc_(confMsg)+'</span></div>'+'</div>'
@@ -7751,7 +7916,7 @@ function nfeRevEstado_(it){var x=nfeRevXml_(it),ean=nfeRevCodigo_(it.eanAura),v=
 
 var _nfeRevSessao_=null,_nfeRevCamera_=null,_nfeRevSeq_=0;
 function nfeRevValido_(it,n){return !!(it&&n&&!n.jaProcessada&&!_nfeLiveFinal_&&!_nfeLiveClosed_&&!it._salvoParcial&&String(it.recebimentoStatus||'').toUpperCase()!=='NAO_RECEBIDO');}
-function nfeRevResumoHtml_(it,i){var r=nfeRevEstado_(it);return '<div class="nfe-rev-resumo '+r.nivel+'"><div class="nfe-rev-codes"><div><span>EAN comercial XML</span><b>'+nfeEsc_(r.xml.com||'SEM GTIN')+'</b></div><div><span>EAN tributável XML</span><b>'+nfeEsc_(r.xml.trib||'SEM GTIN')+'</b></div><div><span>EAN Banco AURA</span><b>'+nfeEsc_(r.ean||'Não vinculado')+'</b></div></div><div class="nfe-rev-hint">'+r.msgs.map(nfeEsc_).join(' · ')+'</div>'+(nfeRevValido_(it,_nfeColetaNota)?'<button type="button" class="nfe-mini-btn" onclick="nfeRevAbrir_('+i+')"><i class="ti ti-barcode"></i> Revisar vínculo</button>':'')+'</div>';}
+function nfeRevResumoHtml_(it,i){var r=nfeRevEstado_(it);return '<div class="nfe-rev-resumo '+r.nivel+'"><div class="nfe-rev-codes"><div><span>EAN comercial XML</span><b>'+nfeEsc_(r.xml.com||'SEM GTIN')+'</b></div><div><span>EAN tributável XML</span><b>'+nfeEsc_(r.xml.trib||'SEM GTIN')+'</b></div><div><span>EAN Banco TELECON</span><b>'+nfeEsc_(r.ean||'Não vinculado')+'</b></div></div><div class="nfe-rev-hint">'+r.msgs.map(nfeEsc_).join(' · ')+'</div>'+(nfeRevValido_(it,_nfeColetaNota)?'<button type="button" class="nfe-mini-btn" onclick="nfeRevAbrir_('+i+')"><i class="ti ti-barcode"></i> Revisar vínculo</button>':'')+'</div>';}
 function nfeRevItemAtual_(s){var n=_nfeColetaNota;if(!s||!n||String(n.chave)!==s.chave||nfeOperadorAtual_()!==s.actor)return null;var i=n.itens.findIndex(function(it){return String(it.nItem)===s.id&&String(it.cProd||'')===s.cp;});var it=n.itens[i];if(!nfeRevValido_(it,n)||String(it.eanAura||'')!==s.ean||nfeRevChave_(n.cnpjFornecedor,it)!==s.xmlKey)return null;return {n:n,it:it,i:i};}
 function nfeRevFechar_(){_nfeRevSeq_++;var el=document.getElementById('nfeRevisaoEANModal');if(el)el.remove();_nfeRevSessao_=null;}
 function nfeRevAbrir_(i){var n=_nfeColetaNota,it=n&&n.itens[i];if(!nfeRevValido_(it,n))return;nfeRevFechar_();_nfeRevSessao_={chave:String(n.chave),id:String(it.nItem),cp:String(it.cProd||''),ean:String(it.eanAura||''),xmlKey:nfeRevChave_(n.cnpjFornecedor,it),actor:nfeOperadorAtual_(),produto:null,metodo:'digitado'};nfeRevRender_();}
