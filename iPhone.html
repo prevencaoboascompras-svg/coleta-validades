@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AURA Coleta v8.76.8 — EAN unificado; gravação v8.76.6 preservada -->
+<!-- AURA Coleta v8.76.9 — iPhone 6,1 pol.; EAN unificado; gravação v8.76.6 preservada -->
 <!-- AURA Coleta v8.76.2 — navegação pendente e localização inteligente pelo XML -->
 <!-- AURA Coleta v8.76.1 — conciliação automática segura e orientação de recebimento -->
 <!-- AURA Coleta v8.76 — fila central de prioridades por setor; base v8.75.1 -->
@@ -1547,6 +1547,116 @@ body.tarefas-hist-aberta{overflow:hidden}
 }
 @media(max-width:370px){.nfe-layout-8767 .nfe-ean-unified{padding:7px}.nfe-layout-8767 .nfe-ean-unified .nfe-ean-search-wrap>input{font-size:17px!important}}
 </style>
+<style id="aura-nfe-iphone-8769">
+/* iPhone v8.76.9 — layout nativo para 393 CSS px; apresentação apenas. */
+#nfeOverlay .nfe-iphone-layout{padding:9px!important;min-width:0}
+#nfeOverlay .nfe-iphone-layout .nfe-item-hd{padding-bottom:8px!important}
+#nfeOverlay .nfe-iphone-layout .nfe-item-statusrow{gap:6px;margin-bottom:8px;padding-bottom:8px;grid-template-columns:minmax(0,1fr) auto}
+#nfeOverlay .nfe-iphone-layout .nfe-item-statusleft{grid-column:1;grid-row:1;gap:6px;align-items:center}
+#nfeOverlay .nfe-iphone-layout .nfe-item-status-label{font-size:12px;white-space:nowrap;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+#nfeOverlay .nfe-iphone-layout .nfe-item-statusleft .nfe-check{margin:0;width:22px;height:22px;flex-shrink:0}
+#nfeOverlay .nfe-iphone-layout .nfe-item-statusleft .nfe-mini-btn{margin-left:0!important;min-height:44px;height:auto;font-size:11px;padding:0 8px;white-space:normal}
+#nfeOverlay .nfe-iphone-layout .nfe-item-statusrow>.nfe-badge{grid-column:2;grid-row:1;align-self:center;font-size:9px;padding:5px 6px;white-space:normal;text-align:center;max-width:94px}
+#nfeOverlay .nfe-iphone-layout .nfe-status-controls{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:start}
+#nfeOverlay .nfe-iphone-layout .nfe-item-receipt,#nfeOverlay .nfe-iphone-layout .nfe-item-sector{grid-template-columns:minmax(0,1fr);gap:4px;align-items:start}
+#nfeOverlay .nfe-iphone-layout .nfe-item-receipt label,#nfeOverlay .nfe-iphone-layout .nfe-item-sector>label{font-size:10px!important}
+#nfeOverlay .nfe-iphone-layout .nfe-item-receipt select,#nfeOverlay .nfe-iphone-layout .nfe-item-sector select{height:44px!important;font-size:16px!important;padding:0 5px!important}
+#nfeOverlay .nfe-iphone-layout .nfe-item-sector .nfe-setor-note.warn{font-size:10px!important;line-height:1.3}
+#nfeOverlay .nfe-iphone-layout .nfe-iphone-product{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:7px;align-items:stretch;padding:0;margin:0;border-bottom:0}
+#nfeOverlay .nfe-iphone-product>*{grid-column:1/-1!important;grid-row:auto!important;min-width:0;max-width:100%;box-sizing:border-box}
+#nfeOverlay .nfe-iphone-product .nfe-item-name{display:flex;align-items:center;gap:7px;border:1px solid #7eb698;background:rgba(36,151,91,.10);padding:4px;border-radius:8px;font-size:14px;font-weight:850;line-height:1.25;margin:0;overflow-wrap:anywhere}
+#nfeOverlay .nfe-iphone-product .nfe-iphone-xml-name{min-width:0;overflow-wrap:anywhere}
+#nfeOverlay .nfe-iphone-product .nfe-source-badge.xml{margin:0;align-self:center}
+#nfeOverlay .nfe-iphone-product .nfe-source-badge{font-size:10px;gap:4px;padding:4px 6px 4px 4px}
+#nfeOverlay .nfe-iphone-product .nfe-source-logo{width:23px;height:23px;flex-basis:23px}
+#nfeOverlay .nfe-iphone-product .nfe-descricao-banco{flex-direction:row;align-items:stretch;gap:6px}
+#nfeOverlay .nfe-iphone-product .nfe-source-badge.telecon{border-radius:7px 0 0 7px;align-self:stretch}
+#nfeOverlay .nfe-iphone-product .nfe-bank-name{padding:5px 6px 5px 0;font-size:14px;line-height:1.23}
+#nfeOverlay .nfe-iphone-product .nfe-bank-name.pending{font-size:12px}
+#nfeOverlay .nfe-iphone-product .nfe-fornecedor-code{gap:7px;flex-wrap:wrap;padding:0}
+#nfeOverlay .nfe-iphone-product .nfe-fornecedor-code .lbl{font-size:10px}
+#nfeOverlay .nfe-iphone-product .nfe-fornecedor-code b{font-size:13px}
+#nfeOverlay .nfe-iphone-media{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:6px;align-items:stretch}
+#nfeOverlay .nfe-iphone-photo{grid-column:1;grid-row:1;position:relative;min-width:0;min-height:116px;max-height:245px;align-self:stretch;border:1px solid var(--bds);border-radius:9px;background:#fff}
+#nfeOverlay .nfe-iphone-photo .nfe-thumb{position:absolute;inset:0;width:100%!important;height:100%!important;min-width:0!important;max-width:none;aspect-ratio:auto!important;border:0;padding:4px;background:#fff;border-radius:8px;text-align:center;overflow:hidden}
+#nfeOverlay .nfe-iphone-photo .nfe-thumb img{display:block;object-fit:contain;width:100%;height:100%}
+#nfeOverlay .nfe-iphone-media .nfe-conv-box{grid-column:2;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:5px;margin:0;padding:7px;min-width:0}
+#nfeOverlay .nfe-iphone-media .nfe-conv-title{font-size:10px;line-height:1.2;overflow-wrap:anywhere}
+#nfeOverlay .nfe-iphone-media .nfe-conv-source{text-align:left;justify-self:stretch;padding:0;background:transparent;font-size:11px;line-height:1.3;color:var(--tx)}
+#nfeOverlay .nfe-iphone-media .nfe-conv-decision{font-size:13px;line-height:1.25}
+#nfeOverlay .nfe-iphone-media .nfe-conv-choices{grid-template-columns:minmax(0,1fr);gap:5px}
+#nfeOverlay .nfe-iphone-media .nfe-conv-choice{min-width:0;min-height:44px;height:auto;padding:5px 6px;font-size:11px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+#nfeOverlay .nfe-iphone-media .nfe-conv-choice.yes{background:#11835f;color:#fff;border-color:#11835f}
+#nfeOverlay .nfe-iphone-media .nfe-conv-choice.yes:not(.selected):active{background:#086b4a}
+#nfeOverlay .nfe-iphone-media .nfe-conv-box.decidida .nfe-conv-choice.yes:not(.selected){background:var(--bg);border-color:var(--bds);color:var(--tx)}
+#nfeOverlay .nfe-iphone-media .nfe-conv-row{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+#nfeOverlay .nfe-iphone-media .nfe-conv-row label{flex:1 1 100%}
+#nfeOverlay .nfe-iphone-media .nfe-conv-row input{flex:1 1 70px!important;min-width:0!important;width:70px!important;min-height:44px;font-size:16px!important}
+#nfeOverlay .nfe-iphone-media .nfe-iphone-qty{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr);gap:5px!important;align-content:center}
+#nfeOverlay .nfe-iphone-media.has-conversion .nfe-iphone-qty{grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+#nfeOverlay .nfe-iphone-qty .nfe-info-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px;padding:7px 6px}
+#nfeOverlay .nfe-iphone-qty .nfe-info-line .lbl{margin:0;font-size:10px}
+#nfeOverlay .nfe-iphone-qty .nfe-nf-qtd b{font-size:14px}
+#nfeOverlay .nfe-iphone-qty .nfe-qtd-gravada-value{font-size:16px}
+#nfeOverlay .nfe-iphone-qty .nfe-qtd-gravada-value.pending{font-size:12px}
+#nfeOverlay .nfe-iphone-layout .nfe-ean-unified{padding:8px;gap:7px}
+#nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-ean-row{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+#nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-ean-search-wrap>input{height:48px!important;font-size:17px!important;padding:0 47px 0 7px!important}
+#nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-ean-search-wrap>input::placeholder{font-size:12px}
+#nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-kbd-toggle{top:2px;right:2px;min-width:40px;height:44px!important}
+#nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-mini-btn.camera{width:auto;min-width:76px;font-size:11px!important;height:48px!important;padding:0 7px}
+#nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-mini-btn.camera i{font-size:17px}
+#nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-rev-resumo{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px}
+#nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-rev-codes{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+#nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-rev-codes>div{min-width:0;grid-column:1/-1}
+#nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-rev-codes span,#nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-rev-codes b{display:inline;overflow-wrap:anywhere;line-height:1.3}
+#nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-rev-codes b{font-size:12px;margin-left:3px}
+#nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-rev-resumo .nfe-mini-btn{justify-self:end;min-height:44px;max-width:106px;background:var(--bg);color:var(--tx);border-color:var(--bds);font-size:11px;padding:6px 7px}
+#nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-ponte .nfe-mini-btn{min-height:44px}
+#nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-ponte>.nfe-mini-btn:only-child{background:#237dc1;color:#fff;border-color:#237dc1}
+#nfeOverlay .nfe-iphone-layout .nfe-escudo-summary{min-height:44px;font-size:12px;gap:5px}
+#nfeOverlay .nfe-iphone-layout .nfe-lotes-title{gap:6px;font-size:10px;line-height:1.3}
+#nfeOverlay .nfe-iphone-layout .nfe-add-lote{min-height:44px;flex-shrink:0;font-size:11px}
+#nfeOverlay .nfe-iphone-layout .nfe-lote-field{min-width:0}
+#nfeOverlay .nfe-iphone-layout .nfe-lote-field label{font-size:10px;line-height:1.2}
+#nfeOverlay .nfe-iphone-layout .nfe-lote-field input{min-width:0;width:100%;max-width:100%;height:44px!important;min-height:44px!important;font-size:16px!important;padding:0 6px!important}
+#nfeOverlay .nfe-iphone-layout .nfe-lote-field input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+#nfeOverlay .nfe-iphone-layout .nfe-lote-field input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
+#nfeOverlay .nfe-iphone-layout .nfe-lote-del{width:44px;min-width:44px;min-height:44px}
+#nfeOverlay .nfe-iphone-layout .nfe-review-check{min-height:44px}
+#nfeOverlay .nfe-iphone-layout .nfe-review-msg{font-size:12px;line-height:1.3}
+#nfeOverlay .nfe-iphone-layout .nfe-recebimento-extra input,#nfeOverlay .nfe-iphone-layout .nfe-escudo-content input,#nfeOverlay .nfe-iphone-layout .nfe-escudo-content select{font-size:16px!important;min-height:44px;max-width:100%;min-width:0}
+#nfeOverlay .nfe-shell{padding-bottom:0!important}
+#nfeOverlay:has(#nfeIndDiag:empty) .nfe-body{padding-bottom:calc(175px + env(safe-area-inset-bottom,0px))!important}
+#nfeOverlay .nfe-body{padding:8px 8px calc(265px + env(safe-area-inset-bottom,0px))!important}
+#nfeOverlay .nfe-head{gap:6px;padding:calc(7px + env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) 7px max(8px,env(safe-area-inset-left,0px))}
+#nfeOverlay .nfe-head-back{width:44px;height:44px;flex-shrink:0}
+#nfeOverlay .nfe-head-title{font-size:13px;line-height:1.2}
+#nfeOverlay .nfe-head-sub{font-size:10px}
+#nfeOverlay #nfeLocalBtn{width:auto;min-width:44px;padding:0 7px}
+#nfeOverlay #nfeLocalBtn span{display:inline}
+#nfeOverlay #nfeLocalNext{width:auto;min-width:44px;padding:0 6px}
+#nfeOverlay .nfe-head:has(#nfeLocalNext:not([hidden])) #nfeLocalBtn span{display:none}
+#nfeOverlay .nfe-actions{padding:7px max(8px,env(safe-area-inset-right,0px)) calc(7px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))!important}
+#nfeOverlay #nfePendNav button{min-height:44px;font-size:12px;line-height:1.3;padding:4px}
+#nfeOverlay .nfe-conf-progress-top{font-size:10px}
+#nfeOverlay .nfe-actions .nfe-save{min-height:52px;font-size:13px}
+@media(max-width:490px){
+ #nfeOverlay .nfe-iphone-layout .nfe-lote:not(.nfe-lote-indeterminada){grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;padding:7px;align-items:end!important}
+ #nfeOverlay .nfe-iphone-layout .nfe-lote:not(.nfe-lote-indeterminada)>.nfe-lote-field:nth-child(1){grid-column:1/3;grid-row:1}
+ #nfeOverlay .nfe-iphone-layout .nfe-lote:not(.nfe-lote-indeterminada)>.nfe-lote-field:nth-child(2){grid-column:3/5;grid-row:1}
+ #nfeOverlay .nfe-iphone-layout .nfe-lote:not(.nfe-lote-indeterminada)>.nfe-lote-field.qtd{grid-column:1/4;grid-row:2;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:5px}
+ #nfeOverlay .nfe-iphone-layout .nfe-lote:not(.nfe-lote-indeterminada)>.nfe-lote-del{grid-column:4;grid-row:2;justify-self:end}
+}
+@media(max-width:370px){
+ #nfeOverlay #nfeLocalBtn span{display:none}
+ #nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-mini-btn.camera{font-size:0!important;width:48px;min-width:48px;padding:0}
+ #nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-mini-btn.camera i{font-size:20px}
+ #nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-rev-resumo{grid-template-columns:minmax(0,1fr)}
+ #nfeOverlay .nfe-iphone-layout .nfe-ean-unified .nfe-rev-resumo .nfe-mini-btn{justify-self:stretch;max-width:none}
+ #nfeOverlay .nfe-iphone-media{grid-template-columns:minmax(0,30%) minmax(0,1fr)}
+}
+</style>
 </head>
 <body>
 
@@ -1602,7 +1712,7 @@ body.tarefas-hist-aberta{overflow:hidden}
 <header class="hdr">
   <div>
     <div class="hdr-title">Coleta de <span>Validades</span></div>
-    <div class="hdr-sub">Bipagem de produtos · v8.76.8</div>
+    <div class="hdr-sub">Bipagem de produtos · v8.76.9</div>
   </div>
   <div style="display:flex;gap:8px;align-items:center">
     <button class="hdr-btn" id="trocaUsuarioBtn" onclick="iniciarModoTablet()" title="Trocar usuário" style="display:none">
@@ -6152,27 +6262,26 @@ function nfeItemHtml_(it,i){
     ?('<div style="margin:0 0 10px;padding:10px 12px;border:1px solid #e24b4a;border-radius:9px;background:rgba(226,75,74,.10);color:#e24b4a;font-size:11px;font-weight:800"><i class="ti ti-alert-triangle"></i> PENDENTE: '+nfeEsc_(it._erroGravacao)+'</div>')
     :(it._salvoParcial?'<div style="margin:0 0 10px;padding:10px 12px;border:1px solid #1D9E75;border-radius:9px;background:rgba(29,158,117,.10);color:#1D9E75;font-size:11px;font-weight:800"><i class="ti ti-circle-check"></i> ESTE ITEM JÁ FOI GRAVADO — não será enviado novamente.</div>':'');
 
-  return '<div class="nfe-item nfe-layout-8767 '+(it.controlar===false?'off ':'')+(confConfirmado?'conferido ':(confEstado.pronto?'pronto-conferencia ':''))+'" id="nfeItem'+i+'">'
+  return '<div class="nfe-item nfe-layout-8767 nfe-iphone-layout '+(it.controlar===false?'off ':'')+(confConfirmado?'conferido ':(confEstado.pronto?'pronto-conferencia ':''))+'" id="nfeItem'+i+'">'
     +'<div class="nfe-item-hd">'
       +'<div class="nfe-item-statusrow">'
-        +'<div class="nfe-item-statusleft"><input class="nfe-check" type="checkbox" id="nfeControlar_'+i+'" '+(it.controlar===false?'':'checked')+' onchange="nfeToggleItem_('+i+',this.checked)"><span class="nfe-item-status-label">Controlar validade</span>'+(it.controlar===false?'':'<button type="button" class="nfe-mini-btn" style="margin-left:8px" onclick="nfeDefinirValidadeIndeterminada_('+i+')" title="Registrar recebimento sem informar data de validade"><i class="ti ti-infinity"></i> Validade indeterminada</button>')+'</div>'
+        +'<div class="nfe-item-statusleft"><input class="nfe-check" type="checkbox" id="nfeControlar_'+i+'" '+(it.controlar===false?'':'checked')+' onchange="nfeToggleItem_('+i+',this.checked)"><label class="nfe-item-status-label" for="nfeControlar_'+i+'">Validade</label>'+(it.controlar===false?'':'<button type="button" class="nfe-mini-btn" style="margin-left:8px" onclick="nfeDefinirValidadeIndeterminada_('+i+')" title="Registrar recebimento sem informar data de validade"><i class="ti ti-infinity"></i> Indeterminada</button>')+'</div>'
         +'<div class="nfe-status-controls">'+recebimentoHtml+setorHtml+'</div>'
         +'<span class="nfe-badge '+(ok?'ok':(aguardando?'wait':'err'))+'">'+(ok?'VINCULADO':(aguardando?'AGUARDA TELECON':'EAN / CADASTRO'))+'</span>'
       +'</div>'
-      +'<div class="nfe-product-wrap">'
-        +nfeThumbHtml_(it,i)
-        +'<div class="nfe-item-main">'
-          +'<div class="nfe-item-name"><span class="nfe-source-badge xml"><span class="nfe-source-logo logo-nfe" aria-hidden="true"></span> NF-e</span>'+nfeEsc_(nomeExibir)+'</div>'
-          +infoNF
-          +'<div class="nfe-info-list">'
-            +'<div class="nfe-info-line nfe-fornecedor-code"><span class="lbl">Código fornecedor</span><b>'+nfeEsc_(it.cProd||'—')+'</b></div>'
-            +'<div class="nfe-ean-unified">'+eanHtml+(typeof nfeRevResumoHtml_==='function'?nfeRevResumoHtml_(it,i):'')+(typeof nfePonteHtml_==='function'?nfePonteHtml_(it,i):'')+'</div>' 
-            +'<div class="nfe-info-line nfe-nf-qtd"><span class="lbl">'+(recebimentoStatus==='RECEBIDO'?'Recebido na NF':'Quantidade na NF')+'</span><b>'+qtdNF+'</b></div>'
-            +'<div class="nfe-info-line nfe-qtd-gravada"><span class="lbl">Quantidade a gravar</span><b class="nfe-qtd-gravada-value '+(qtdAguardando?'pending':'')+'">'+(recebimentoStatus==='NAO_RECEBIDO'?'0':(qtdAguardando?'Aguardando escolha':nfeFmtQtd_(qtd)+(it.unidadeAura||unDestino||it.uCom?' '+nfeEsc_(it.unidadeAura||unDestino||it.uCom):'')))+'</b></div>'
-          +'</div>'
-        +'</div>'
+      +'<div class="nfe-product-wrap nfe-iphone-product">'
+      +'<div class="nfe-item-name"><span class="nfe-source-badge xml"><span class="nfe-source-logo logo-nfe" aria-hidden="true"></span> NF-e</span><span class="nfe-iphone-xml-name">'+nfeEsc_(nomeExibir)+'</span></div>'
+      +infoNF
+      +'<div class="nfe-info-line nfe-fornecedor-code"><span class="lbl">Código fornecedor</span><b>'+nfeEsc_(it.cProd||'—')+'</b></div>'
+      +'<div class="nfe-iphone-media'+(embalagem?' has-conversion':'')+'">'
+      +'<div class="nfe-iphone-photo">'+nfeThumbHtml_(it,i)+'</div>'
+      +conversionHtml
+      +'<div class="nfe-info-list nfe-iphone-qty">'
+      +'<div class="nfe-info-line nfe-nf-qtd"><span class="lbl">'+(recebimentoStatus==='RECEBIDO'?'Recebido na NF':'Quantidade na NF')+'</span><b>'+qtdNF+'</b></div>'
+      +'<div class="nfe-info-line nfe-qtd-gravada"><span class="lbl">Quantidade a gravar</span><b class="nfe-qtd-gravada-value '+(qtdAguardando?'pending':'')+'">'+(recebimentoStatus==='NAO_RECEBIDO'?'0':(qtdAguardando?'Aguardando escolha':nfeFmtQtd_(qtd)+(it.unidadeAura||unDestino||it.uCom?' '+nfeEsc_(it.unidadeAura||unDestino||it.uCom):'')))+'</b></div>'
+      +'</div></div>'
+      +'<div class="nfe-ean-unified">'+eanHtml+(typeof nfeRevResumoHtml_==='function'?nfeRevResumoHtml_(it,i):'')+(typeof nfePonteHtml_==='function'?nfePonteHtml_(it,i):'')+'</div>'
       +'</div>'
-       +conversionHtml
     +'</div>'
     +'<div class="nfe-item-body">'+gravacaoHtml+escudoHtml+recebimentoExtra+'<div class="nfe-grid2"><div class="nfe-lotes-title"><span>'+(it.validadeIndeterminada===true?'Conferência sem lote de validade':'Validade(s) · distribuir a quantidade gravada')+'</span>'+(it.validadeIndeterminada===true?'':'<button class="nfe-add-lote" onclick="nfeAdicionarLote_('+i+')"><i class="ti ti-plus"></i> dividir lote</button>')+'</div>'+lotes+'</div>'
   +'<div class="nfe-review-row nfe-review-bottom '+(confConfirmado?'ok':(confEstado.pronto?'ready':''))+'" id="nfeConfBox'+i+'">'+(it.controlar===false?'<span class="nfe-review-static"><i class="ti ti-infinity"></i> '+(confConfirmado?'VALIDADE INDETERMINADA · CONFERIDA':'AGUARDANDO VALIDADE INDETERMINADA')+'</span>':'<label class="nfe-review-check"><input id="nfeConfCheck'+i+'" type="checkbox" '+(confConfirmado?'checked ':'')+'onchange="nfeMarcarConferido_('+i+',this.checked)"><span><i class="ti ti-circle-check"></i> CONFERIDO</span></label>')+'<span class="nfe-review-msg" id="nfeConfText'+i+'">'+nfeEsc_(confMsg)+'</span></div>'+'</div>'
