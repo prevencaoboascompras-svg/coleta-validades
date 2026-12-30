@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AURA Coleta v8.76.8 — EAN unificado; gravação v8.76.6 preservada -->
+<!-- AURA Coleta v8.77.0 — Tablet M9; ordem do iPhone; gravação v8.76.6 preservada -->
 <!-- AURA Coleta v8.76.2 — navegação pendente e localização inteligente pelo XML -->
 <!-- AURA Coleta v8.76.1 — conciliação automática segura e orientação de recebimento -->
 <!-- AURA Coleta v8.76 — fila central de prioridades por setor; base v8.75.1 -->
@@ -1547,6 +1547,143 @@ html,body{overscroll-behavior-y:none!important;}
 }
 @media(max-width:370px){.nfe-layout-8767 .nfe-ean-unified{padding:7px}.nfe-layout-8767 .nfe-ean-unified .nfe-ean-search-wrap>input{font-size:17px!important}}
 </style>
+<style id="aura-nfe-tablet-8770">
+/* v8.77.0 — Lenovo Tab M9, mesma sequência do iPhone, com controles adaptados à largura útil. */
+#nfeOverlay .nfe-tablet-layout{min-width:0;padding:clamp(9px,1.5vw,14px)!important;border-radius:12px}
+#nfeOverlay .nfe-tablet-layout .nfe-item-hd{padding:0 0 10px!important}
+#nfeOverlay .nfe-tablet-layout .nfe-item-statusrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px;margin:0 0 12px;padding:0 0 11px;align-items:start}
+#nfeOverlay .nfe-tablet-layout .nfe-item-statusleft{grid-column:1;grid-row:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#nfeOverlay .nfe-tablet-layout .nfe-item-status-label{font-size:14px;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;min-height:48px}
+#nfeOverlay .nfe-tablet-layout .nfe-item-statusleft .nfe-check{width:26px;height:26px;margin:0;flex-shrink:0}
+#nfeOverlay .nfe-tablet-layout .nfe-item-statusleft .nfe-mini-btn{margin-left:0!important;min-height:48px;height:auto;padding:6px 10px;font-size:13px;white-space:normal}
+#nfeOverlay .nfe-tablet-layout .nfe-item-statusrow>.nfe-badge{grid-column:2;grid-row:1;align-self:center;margin:0;font-size:10px;padding:6px 8px;max-width:110px;text-align:center;white-space:normal}
+#nfeOverlay .nfe-tablet-layout .nfe-status-controls{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:9px}
+#nfeOverlay .nfe-tablet-layout .nfe-item-receipt,#nfeOverlay .nfe-tablet-layout .nfe-item-sector{grid-template-columns:minmax(0,1fr);align-items:start;gap:4px;min-width:0}
+#nfeOverlay .nfe-tablet-layout .nfe-item-receipt label,#nfeOverlay .nfe-tablet-layout .nfe-item-sector>label{font-size:11px!important}
+#nfeOverlay .nfe-tablet-layout .nfe-item-receipt select,#nfeOverlay .nfe-tablet-layout .nfe-item-sector select{height:48px!important;min-width:0;font-size:16px!important;padding:0 8px!important}
+#nfeOverlay .nfe-tablet-layout .nfe-item-sector .nfe-setor-note.warn{font-size:11px!important;line-height:1.3;white-space:normal}
+#nfeOverlay .nfe-tablet-layout .nfe-tablet-product{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px;align-items:stretch;padding:0;margin:0;border-bottom:0;width:100%}
+#nfeOverlay .nfe-tablet-product>*{grid-column:1/-1!important;grid-row:auto!important;min-width:0;max-width:100%;box-sizing:border-box}
+#nfeOverlay .nfe-tablet-product .nfe-item-name{display:flex;align-items:center;gap:9px;border:1px solid #7eb698;background:rgba(36,151,91,.10);padding:4px;border-radius:9px;font-size:clamp(14px,2.25vw,19px);line-height:1.25;font-weight:850;margin:0;overflow-wrap:anywhere}
+#nfeOverlay .nfe-tablet-product .nfe-tablet-xml-name{min-width:0;overflow-wrap:anywhere}
+#nfeOverlay .nfe-tablet-product .nfe-source-badge.xml{margin:0;align-self:center}
+#nfeOverlay .nfe-tablet-product .nfe-source-badge{font-size:clamp(10px,1.6vw,13px);padding:4px 8px 4px 4px;gap:6px}
+#nfeOverlay .nfe-tablet-product .nfe-source-logo{width:clamp(24px,4vw,32px);height:clamp(24px,4vw,32px);flex-basis:clamp(24px,4vw,32px)}
+#nfeOverlay .nfe-tablet-product .nfe-descricao-banco{flex-direction:row;align-items:stretch;gap:9px}
+#nfeOverlay .nfe-tablet-product .nfe-source-badge.telecon{border-radius:8px 0 0 8px;align-self:stretch}
+#nfeOverlay .nfe-tablet-product .nfe-bank-name{font-size:clamp(14px,2.2vw,19px);line-height:1.25;padding:7px 8px 7px 0}
+#nfeOverlay .nfe-tablet-product .nfe-bank-name.pending{font-size:clamp(13px,2vw,16px)}
+#nfeOverlay .nfe-tablet-product .nfe-fornecedor-code{gap:10px;flex-wrap:wrap;padding:0}
+#nfeOverlay .nfe-tablet-product .nfe-fornecedor-code .lbl{font-size:11px}
+#nfeOverlay .nfe-tablet-product .nfe-fornecedor-code b{font-size:15px}
+#nfeOverlay .nfe-tablet-media{display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:7px 10px;align-items:stretch}
+#nfeOverlay .nfe-tablet-photo{grid-column:1;grid-row:1;position:relative;min-width:0;min-height:clamp(140px,26vw,235px);max-height:310px;align-self:stretch;border:1px solid var(--bds);border-radius:10px;background:#fff}
+#nfeOverlay .nfe-tablet-media.has-conversion .nfe-tablet-photo{grid-row:1/span 2}
+#nfeOverlay .nfe-tablet-photo .nfe-thumb{position:absolute;inset:0;width:100%!important;height:100%!important;min-width:0!important;max-width:none;aspect-ratio:auto!important;margin:0!important;border:0;padding:6px;background:#fff;border-radius:9px;overflow:hidden;text-align:center}
+#nfeOverlay .nfe-tablet-photo .nfe-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+#nfeOverlay .nfe-tablet-media .nfe-conv-box{grid-column:2;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:7px;margin:0;padding:10px;min-width:0}
+#nfeOverlay .nfe-tablet-media .nfe-conv-title{font-size:clamp(12px,1.9vw,15px);line-height:1.25;overflow-wrap:anywhere}
+#nfeOverlay .nfe-tablet-media .nfe-conv-source{text-align:left;justify-self:stretch;background:transparent;padding:0;font-size:13px;line-height:1.35;color:var(--tx)}
+#nfeOverlay .nfe-tablet-media .nfe-conv-decision{font-size:15px;line-height:1.25}
+#nfeOverlay .nfe-tablet-media .nfe-conv-choices{grid-template-columns:minmax(0,1fr);gap:6px}
+#nfeOverlay .nfe-tablet-media .nfe-conv-choice{min-width:0;min-height:44px;height:auto;padding:7px 8px;font-size:clamp(12px,1.9vw,15px);line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+#nfeOverlay .nfe-tablet-media .nfe-conv-choice.yes{background:#11835f;color:#fff;border-color:#11835f}
+#nfeOverlay .nfe-tablet-media .nfe-conv-choice.yes:not(.selected):active{background:#086b4a}
+#nfeOverlay .nfe-tablet-media .nfe-conv-box.decidida .nfe-conv-choice.yes:not(.selected){background:var(--bg);border-color:var(--bds);color:var(--tx)}
+#nfeOverlay .nfe-tablet-media .nfe-conv-row{display:flex;flex-wrap:wrap;gap:6px;min-width:0;align-items:center}
+#nfeOverlay .nfe-tablet-media .nfe-conv-row label{flex:1 1 100%;font-size:12px}
+#nfeOverlay .nfe-tablet-media .nfe-conv-row input{flex:1 1 80px!important;min-width:0!important;width:80px!important;min-height:44px;font-size:16px!important}
+#nfeOverlay .nfe-tablet-media .nfe-tablet-qty{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr);gap:5px!important;align-content:center}
+#nfeOverlay .nfe-tablet-media.has-conversion .nfe-tablet-qty{grid-column:2;grid-row:2;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+#nfeOverlay .nfe-tablet-qty .nfe-info-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px;padding:6px 8px}
+#nfeOverlay .nfe-tablet-qty .nfe-info-line .lbl{font-size:11px;margin:0}
+#nfeOverlay .nfe-tablet-qty .nfe-nf-qtd b{font-size:15px}
+#nfeOverlay .nfe-tablet-qty .nfe-qtd-gravada-value{font-size:18px}
+#nfeOverlay .nfe-tablet-qty .nfe-qtd-gravada-value.pending{font-size:13px}
+#nfeOverlay .nfe-tablet-layout .nfe-ean-unified{padding:11px;gap:9px;box-shadow:0 2px 5px rgba(0,0,0,.045)}
+#nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-ean-field>label{font-size:12px!important;margin-bottom:7px}
+#nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-ean-row{grid-template-columns:minmax(0,1fr) auto;gap:9px}
+#nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-ean-search-wrap>input{height:52px!important;font-size:clamp(17px,2.6vw,22px)!important;padding:0 55px 0 10px!important}
+#nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-ean-search-wrap>input::placeholder{font-size:15px}
+#nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-kbd-toggle{top:3px;right:3px;min-width:46px;height:46px!important;font-size:12px}
+#nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-mini-btn.camera{width:auto;min-width:103px;height:52px!important;font-size:13px!important;padding:0 12px}
+#nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-mini-btn.camera i{font-size:20px}
+#nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-rev-resumo{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;padding-top:8px}
+#nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-rev-codes{display:flex;flex-wrap:wrap;gap:5px 12px}
+#nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-rev-codes>div{min-width:0;flex:1 1 180px}
+#nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-rev-codes span,#nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-rev-codes b{display:inline;overflow-wrap:anywhere;line-height:1.3;font-size:12px}
+#nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-rev-codes b{font-size:14px;margin-left:4px}
+#nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-rev-hint{font-size:12px;line-height:1.35}
+#nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-rev-resumo .nfe-mini-btn{justify-self:end;min-height:44px;background:var(--bg);color:var(--tx);border-color:var(--bds);font-size:12px;padding:7px 12px}
+#nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-ponte .nfe-mini-btn{min-height:48px;font-size:13px}
+#nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-ponte>.nfe-mini-btn:only-child{background:#237dc1;color:#fff;border-color:#237dc1}
+#nfeOverlay .nfe-tablet-layout .nfe-ponte-option{min-height:48px;font-size:13px}
+#nfeOverlay .nfe-tablet-layout .nfe-ponte-option b{font-size:14px}
+#nfeOverlay .nfe-tablet-layout .nfe-item-body{padding-top:11px!important}
+#nfeOverlay .nfe-tablet-layout .nfe-escudo-summary{min-height:48px;font-size:15px;gap:6px}
+#nfeOverlay .nfe-tablet-layout .nfe-lotes-title{gap:8px;font-size:12px;line-height:1.3}
+#nfeOverlay .nfe-tablet-layout .nfe-add-lote{min-height:44px;flex-shrink:0;font-size:12px}
+#nfeOverlay .nfe-tablet-layout .nfe-lote:not(.nfe-lote-indeterminada){grid-template-columns:minmax(0,2.2fr) minmax(0,2.2fr) minmax(80px,1fr) 48px!important;align-items:end!important;gap:8px!important;padding:9px}
+#nfeOverlay .nfe-tablet-layout .nfe-lote:not(.nfe-lote-indeterminada)>.nfe-lote-field:nth-child(1){grid-column:1;grid-row:1}
+#nfeOverlay .nfe-tablet-layout .nfe-lote:not(.nfe-lote-indeterminada)>.nfe-lote-field:nth-child(2){grid-column:2;grid-row:1}
+#nfeOverlay .nfe-tablet-layout .nfe-lote:not(.nfe-lote-indeterminada)>.nfe-lote-field.qtd{grid-column:3;grid-row:1}
+#nfeOverlay .nfe-tablet-layout .nfe-lote:not(.nfe-lote-indeterminada)>.nfe-lote-del{grid-column:4;grid-row:1}
+#nfeOverlay .nfe-tablet-layout .nfe-lote-field{min-width:0}
+#nfeOverlay .nfe-tablet-layout .nfe-lote-field label{font-size:10px;line-height:1.25}
+#nfeOverlay .nfe-tablet-layout .nfe-lote-field input{min-width:0;width:100%;max-width:100%;height:48px!important;min-height:48px!important;font-size:16px!important;padding:0 7px!important}
+#nfeOverlay .nfe-tablet-layout .nfe-lote-del{width:48px;min-width:48px;height:48px!important;min-height:48px!important}
+#nfeOverlay .nfe-tablet-layout .nfe-review-check{min-height:44px}
+#nfeOverlay .nfe-tablet-layout .nfe-review-msg{font-size:13px;line-height:1.3}
+#nfeOverlay .nfe-tablet-layout .nfe-recebimento-extra input,#nfeOverlay .nfe-tablet-layout .nfe-escudo-content input,#nfeOverlay .nfe-tablet-layout .nfe-escudo-content select{font-size:16px!important;min-height:44px;max-width:100%;min-width:0}
+#nfeOverlay .nfe-shell{max-width:1000px;width:100%;padding-bottom:0!important}
+#nfeOverlay .nfe-body{padding:10px 12px calc(280px + env(safe-area-inset-bottom,0px))!important}
+#nfeOverlay:has(#nfeIndDiag:empty) .nfe-body{padding-bottom:calc(185px + env(safe-area-inset-bottom,0px))!important}
+#nfeOverlay .nfe-head{gap:10px;padding:10px 12px}
+#nfeOverlay .nfe-head-back{width:48px;height:48px;flex-shrink:0}
+#nfeOverlay .nfe-head-title{font-size:clamp(15px,2.4vw,19px);line-height:1.25}
+#nfeOverlay .nfe-head-sub{font-size:11px}
+#nfeOverlay #nfeLocalBtn{width:auto;min-width:48px;padding:0 12px;font-size:13px}
+#nfeOverlay #nfeLocalBtn span{display:inline}
+#nfeOverlay #nfeLocalNext{width:auto;min-width:48px;padding:0 8px}
+#nfeOverlay .nfe-actions{padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))!important}
+#nfeOverlay #nfePendNav button{min-height:48px;font-size:14px;line-height:1.3;padding:5px}
+#nfeOverlay .nfe-conf-progress-top{font-size:12px}
+#nfeOverlay .nfe-actions .nfe-save{min-height:56px;font-size:16px}
+@media(min-width:760px){
+ #nfeOverlay .nfe-tablet-layout .nfe-item-statusrow{grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
+ #nfeOverlay .nfe-tablet-layout .nfe-item-statusleft{grid-column:1;grid-row:1;align-self:start;flex-wrap:nowrap}
+ #nfeOverlay .nfe-tablet-layout .nfe-status-controls{grid-column:2;grid-row:1/span 2}
+ #nfeOverlay .nfe-tablet-layout .nfe-item-statusrow>.nfe-badge{grid-column:1;grid-row:2;justify-self:start;align-self:start}
+ #nfeOverlay .nfe-tablet-layout .nfe-item-receipt,#nfeOverlay .nfe-tablet-layout .nfe-item-sector{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px}
+ #nfeOverlay .nfe-tablet-layout .nfe-item-receipt label,#nfeOverlay .nfe-tablet-layout .nfe-item-sector>label{text-transform:none;font-size:12px!important}
+ #nfeOverlay .nfe-tablet-layout .nfe-item-receipt select,#nfeOverlay .nfe-tablet-layout .nfe-item-sector select{font-size:14px!important}
+}
+@media(max-width:650px){
+ #nfeOverlay .nfe-tablet-layout .nfe-lote:not(.nfe-lote-indeterminada){grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(65px,1fr) 44px!important;gap:6px!important;padding:7px}
+ #nfeOverlay .nfe-tablet-layout .nfe-lote-del{width:44px;min-width:44px}
+ #nfeOverlay .nfe-tablet-layout .nfe-lote-field input{font-size:14px!important;padding:0 5px!important}
+ #nfeOverlay .nfe-tablet-layout .nfe-lote-field label{font-size:10px}
+}
+@media(max-width:520px){
+ #nfeOverlay .nfe-tablet-media.has-conversion .nfe-tablet-photo{grid-row:1}
+ #nfeOverlay .nfe-tablet-media.has-conversion .nfe-tablet-qty{grid-column:1/-1}
+ #nfeOverlay .nfe-tablet-layout .nfe-lote:not(.nfe-lote-indeterminada){grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+ #nfeOverlay .nfe-tablet-layout .nfe-lote:not(.nfe-lote-indeterminada)>.nfe-lote-field:nth-child(1){grid-column:1/3;grid-row:1}
+ #nfeOverlay .nfe-tablet-layout .nfe-lote:not(.nfe-lote-indeterminada)>.nfe-lote-field:nth-child(2){grid-column:3/5;grid-row:1}
+ #nfeOverlay .nfe-tablet-layout .nfe-lote:not(.nfe-lote-indeterminada)>.nfe-lote-field.qtd{grid-column:1/4;grid-row:2;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:7px}
+ #nfeOverlay .nfe-tablet-layout .nfe-lote:not(.nfe-lote-indeterminada)>.nfe-lote-del{grid-column:4;grid-row:2;justify-self:end}
+ #nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-mini-btn.camera{min-width:80px;font-size:11px!important;padding:0 7px}
+ #nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-rev-resumo .nfe-mini-btn{max-width:110px;white-space:normal}
+ #nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-ean-search-wrap>input::placeholder{font-size:12px}
+ #nfeOverlay .nfe-head:has(#nfeLocalNext:not([hidden])) #nfeLocalBtn span{display:none}
+}
+@media(max-width:400px){
+ #nfeOverlay #nfeLocalBtn span{display:none}
+ #nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-rev-resumo{grid-template-columns:minmax(0,1fr)}
+ #nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-rev-resumo .nfe-mini-btn{max-width:none;justify-self:stretch}
+ #nfeOverlay .nfe-tablet-layout .nfe-ean-unified .nfe-mini-btn.camera{font-size:0!important;min-width:48px;width:48px;padding:0}
+}
+</style>
 </head>
 <body>
 
@@ -1602,7 +1739,7 @@ html,body{overscroll-behavior-y:none!important;}
 <header class="hdr">
   <div>
     <div class="hdr-title">Coleta de <span>Validades</span></div>
-    <div class="hdr-sub">Bipagem de produtos · v8.76.8</div>
+    <div class="hdr-sub">Bipagem de produtos · v8.77.0</div>
   </div>
   <div style="display:flex;gap:8px;align-items:center">
     <button class="hdr-btn" id="trocaUsuarioBtn" onclick="iniciarModoTablet(true)" title="Trocar usuário" style="display:none">
@@ -6071,27 +6208,26 @@ function nfeItemHtml_(it,i){
     ?('<div style="margin:0 0 10px;padding:10px 12px;border:1px solid #e24b4a;border-radius:9px;background:rgba(226,75,74,.10);color:#e24b4a;font-size:11px;font-weight:800"><i class="ti ti-alert-triangle"></i> PENDENTE: '+nfeEsc_(it._erroGravacao)+'</div>')
     :(it._salvoParcial?'<div style="margin:0 0 10px;padding:10px 12px;border:1px solid #1D9E75;border-radius:9px;background:rgba(29,158,117,.10);color:#1D9E75;font-size:11px;font-weight:800"><i class="ti ti-circle-check"></i> ESTE ITEM JÁ FOI GRAVADO — não será enviado novamente.</div>':'');
 
-  return '<div class="nfe-item nfe-layout-8767 '+(it.controlar===false?'off ':'')+(confConfirmado?'conferido ':(confEstado.pronto?'pronto-conferencia ':''))+'" id="nfeItem'+i+'">'
+  return '<div class="nfe-item nfe-layout-8767 nfe-tablet-layout '+(it.controlar===false?'off ':'')+(confConfirmado?'conferido ':(confEstado.pronto?'pronto-conferencia ':''))+'" id="nfeItem'+i+'">'
     +'<div class="nfe-item-hd">'
       +'<div class="nfe-item-statusrow">'
-        +'<div class="nfe-item-statusleft"><input class="nfe-check" type="checkbox" id="nfeControlar_'+i+'" '+(it.controlar===false?'':'checked')+' onchange="nfeToggleItem_('+i+',this.checked)"><span class="nfe-item-status-label">Controlar validade</span>'+(it.controlar===false?'':'<button type="button" class="nfe-mini-btn" style="margin-left:8px" onclick="nfeDefinirValidadeIndeterminada_('+i+')" title="Registrar recebimento sem informar data de validade"><i class="ti ti-infinity"></i> Validade indeterminada</button>')+'</div>'
+        +'<div class="nfe-item-statusleft"><input class="nfe-check" type="checkbox" id="nfeControlar_'+i+'" '+(it.controlar===false?'':'checked')+' onchange="nfeToggleItem_('+i+',this.checked)"><label class="nfe-item-status-label" for="nfeControlar_'+i+'">Validade</label>'+(it.controlar===false?'':'<button type="button" class="nfe-mini-btn" style="margin-left:8px" onclick="nfeDefinirValidadeIndeterminada_('+i+')" title="Registrar recebimento sem informar data de validade"><i class="ti ti-infinity"></i> Indeterminada</button>')+'</div>'
         +'<div class="nfe-status-controls">'+recebimentoHtml+setorHtml+'</div>'
         +'<span class="nfe-badge '+(ok?'ok':(aguardando?'wait':'err'))+'">'+(ok?'VINCULADO':(aguardando?'AGUARDA TELECON':'EAN / CADASTRO'))+'</span>'
       +'</div>'
-      +'<div class="nfe-product-wrap">'
-        +nfeThumbHtml_(it,i)
-        +'<div class="nfe-item-main">'
-          +'<div class="nfe-item-name"><span class="nfe-source-badge xml"><span class="nfe-source-logo logo-nfe" aria-hidden="true"></span> NF-e</span>'+nfeEsc_(nomeExibir)+'</div>'
-          +infoNF
-          +'<div class="nfe-info-list">'
-            +'<div class="nfe-info-line nfe-fornecedor-code"><span class="lbl">Código fornecedor</span><b>'+nfeEsc_(it.cProd||'—')+'</b></div>'
-            +'<div class="nfe-ean-unified">'+eanHtml+(typeof nfeRevResumoHtml_==='function'?nfeRevResumoHtml_(it,i):'')+(typeof nfePonteHtml_==='function'?nfePonteHtml_(it,i):'')+'</div>' 
-            +'<div class="nfe-info-line nfe-nf-qtd"><span class="lbl">'+(recebimentoStatus==='RECEBIDO'?'Recebido na NF':'Quantidade na NF')+'</span><b>'+qtdNF+'</b></div>'
-            +'<div class="nfe-info-line nfe-qtd-gravada"><span class="lbl">Quantidade a gravar</span><b class="nfe-qtd-gravada-value '+(qtdAguardando?'pending':'')+'">'+(recebimentoStatus==='NAO_RECEBIDO'?'0':(qtdAguardando?'Aguardando escolha':nfeFmtQtd_(qtd)+(it.unidadeAura||unDestino||it.uCom?' '+nfeEsc_(it.unidadeAura||unDestino||it.uCom):'')))+'</b></div>'
-          +'</div>'
-        +'</div>'
+      +'<div class="nfe-product-wrap nfe-tablet-product">'
+      +'<div class="nfe-item-name"><span class="nfe-source-badge xml"><span class="nfe-source-logo logo-nfe" aria-hidden="true"></span> NF-e</span><span class="nfe-tablet-xml-name">'+nfeEsc_(nomeExibir)+'</span></div>'
+      +infoNF
+      +'<div class="nfe-info-line nfe-fornecedor-code"><span class="lbl">Código fornecedor</span><b>'+nfeEsc_(it.cProd||'—')+'</b></div>'
+      +'<div class="nfe-tablet-media'+(embalagem?' has-conversion':'')+'">'
+      +'<div class="nfe-tablet-photo">'+nfeThumbHtml_(it,i)+'</div>'
+      +conversionHtml
+      +'<div class="nfe-info-list nfe-tablet-qty">'
+      +'<div class="nfe-info-line nfe-nf-qtd"><span class="lbl">'+(recebimentoStatus==='RECEBIDO'?'Recebido na NF':'Quantidade na NF')+'</span><b>'+qtdNF+'</b></div>'
+      +'<div class="nfe-info-line nfe-qtd-gravada"><span class="lbl">Quantidade a gravar</span><b class="nfe-qtd-gravada-value '+(qtdAguardando?'pending':'')+'">'+(recebimentoStatus==='NAO_RECEBIDO'?'0':(qtdAguardando?'Aguardando escolha':nfeFmtQtd_(qtd)+(it.unidadeAura||unDestino||it.uCom?' '+nfeEsc_(it.unidadeAura||unDestino||it.uCom):'')))+'</b></div>'
+      +'</div></div>'
+      +'<div class="nfe-ean-unified">'+eanHtml+(typeof nfeRevResumoHtml_==='function'?nfeRevResumoHtml_(it,i):'')+(typeof nfePonteHtml_==='function'?nfePonteHtml_(it,i):'')+'</div>'
       +'</div>'
-       +conversionHtml
     +'</div>'
     +'<div class="nfe-item-body">'+gravacaoHtml+escudoHtml+recebimentoExtra+'<div class="nfe-grid2"><div class="nfe-lotes-title"><span>'+(it.validadeIndeterminada===true?'Conferência sem lote de validade':'Validade(s) · distribuir a quantidade gravada')+'</span>'+(it.validadeIndeterminada===true?'':'<button class="nfe-add-lote" onclick="nfeAdicionarLote_('+i+')"><i class="ti ti-plus"></i> dividir lote</button>')+'</div>'+lotes+'</div>'
   +'<div class="nfe-review-row nfe-review-bottom '+(confConfirmado?'ok':(confEstado.pronto?'ready':''))+'" id="nfeConfBox'+i+'">'+(it.controlar===false?'<span class="nfe-review-static"><i class="ti ti-infinity"></i> '+(confConfirmado?'VALIDADE INDETERMINADA · CONFERIDA':'AGUARDANDO VALIDADE INDETERMINADA')+'</span>':'<label class="nfe-review-check"><input id="nfeConfCheck'+i+'" type="checkbox" '+(confConfirmado?'checked ':'')+'onchange="nfeMarcarConferido_('+i+',this.checked)"><span><i class="ti ti-circle-check"></i> CONFERIDO</span></label>')+'<span class="nfe-review-msg" id="nfeConfText'+i+'">'+nfeEsc_(confMsg)+'</span></div>'+'</div>'
