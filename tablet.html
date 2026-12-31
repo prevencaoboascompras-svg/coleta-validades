@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AURA Coleta v8.77.1 — Lenovo Tab M9; proporções do print; gravação v8.76.6 preservada -->
+<!-- AURA Coleta v8.77.2 — layout aprovado; gravação v8.76.6 preservada -->
 <!-- AURA Coleta v8.76.2 — navegação pendente e localização inteligente pelo XML -->
 <!-- AURA Coleta v8.76.1 — conciliação automática segura e orientação de recebimento -->
 <!-- AURA Coleta v8.76 — fila central de prioridades por setor; base v8.75.1 -->
@@ -1684,6 +1684,81 @@ html,body{overscroll-behavior-y:none!important;}
 #nfeOverlay .nfe-compact-layout .nfe-item-statusleft{justify-self:start}
 #nfeOverlay .nfe-compact-qty .nfe-info-line .lbl{text-transform:uppercase}
 </style>
+<style id="aura-nfe-ref-8772">
+/* v8.77.2 — distribuição aprovada; escala v8.77.1 preservada. */
+#nfeOverlay{--photo-share:31%;--ref-status-h:calc(24 * var(--nu));--ref-max:1000px}
+#nfeOverlay .nfe-body{padding-bottom:calc(170 * var(--nu) + env(safe-area-inset-bottom,0px))!important}
+#nfeOverlay:has(#nfeTabletDiag:empty) .nfe-body{padding-bottom:calc(79 * var(--nu) + env(safe-area-inset-bottom,0px))!important}
+#nfeOverlay #nfeLocalBtn{background:#11835f;color:#fff;border-color:#11835f}
+#nfeOverlay .nfe-compact-layout .nfe-item-hd{padding-bottom:calc(3 * var(--nu))!important;border-bottom:0}
+#nfeOverlay .nfe-compact-layout .nfe-item-statusrow{padding-bottom:calc(5 * var(--nu));margin-bottom:calc(5 * var(--nu));gap:calc(4 * var(--nu));border-bottom:0}
+#nfeOverlay .nfe-compact-layout .nfe-item-statusleft{gap:calc(3 * var(--nu))}
+#nfeOverlay .nfe-compact-layout .nfe-ref-validade-toggle{min-height:var(--ref-status-h);display:inline-flex;align-items:center;gap:calc(3 * var(--nu));border:1px solid var(--bd);border-radius:calc(4 * var(--nu));padding:0 calc(4 * var(--nu));background:var(--bg);cursor:pointer;white-space:nowrap}
+#nfeOverlay .nfe-compact-layout .nfe-ref-validade-toggle:has(input:checked){background:rgba(24,151,100,.11);border-color:rgba(24,151,100,.35)}
+#nfeOverlay .nfe-compact-layout .nfe-item-statusleft .nfe-check{width:calc(13 * var(--nu));height:calc(13 * var(--nu))}
+#nfeOverlay .nfe-compact-layout .nfe-item-status-label{min-height:0;font-size:var(--small);font-weight:650}
+#nfeOverlay .nfe-compact-layout .nfe-item-statusleft .nfe-mini-btn{height:var(--ref-status-h)!important;border-radius:calc(4 * var(--nu));background:var(--bg);color:var(--tx);border-color:var(--bds);padding:0 calc(4 * var(--nu))}
+#nfeOverlay .nfe-compact-layout .nfe-status-controls{gap:calc(4 * var(--nu))}
+#nfeOverlay .nfe-compact-layout .nfe-item-receipt,#nfeOverlay .nfe-compact-layout .nfe-item-sector{border:1px solid var(--bd);border-radius:calc(4 * var(--nu));background:var(--bg);padding-left:calc(4 * var(--nu));gap:calc(2 * var(--nu))}
+#nfeOverlay .nfe-compact-layout .nfe-item-receipt.nfe-missing-field,#nfeOverlay .nfe-compact-layout .nfe-item-sector.nfe-missing-field{border-color:#ff3b50}
+#nfeOverlay .nfe-compact-layout .nfe-item-receipt select,#nfeOverlay .nfe-compact-layout .nfe-item-sector select{height:var(--ref-status-h)!important;border:0;background:transparent;font-size:var(--small)!important;font-weight:650;padding:0 calc(2 * var(--nu))!important}
+#nfeOverlay .nfe-compact-layout .nfe-compact-product{gap:calc(5 * var(--nu))}
+#nfeOverlay .nfe-compact-product .nfe-item-name,#nfeOverlay .nfe-compact-product .nfe-descricao-banco{min-height:calc(25 * var(--nu))}
+#nfeOverlay .nfe-compact-media{grid-template-columns:minmax(0,var(--photo-share)) minmax(0,1fr);grid-template-rows:auto;gap:calc(6 * var(--nu));margin:calc(2 * var(--nu)) 0;align-items:stretch}
+#nfeOverlay .nfe-compact-media.has-conversion .nfe-compact-photo{grid-row:1}
+#nfeOverlay .nfe-compact-media .nfe-compact-photo{align-self:start;min-height:0}
+#nfeOverlay .nfe-compact-media .nfe-ref-media-right{grid-column:2;grid-row:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:calc(4 * var(--nu));padding:calc(7 * var(--nu));background:var(--bg);border:1px solid var(--bd);border-radius:var(--corner)}
+#nfeOverlay .nfe-compact-media.has-conversion .nfe-ref-media-right{justify-content:space-between}
+#nfeOverlay .nfe-compact-media .nfe-conv-box{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:calc(4 * var(--nu));margin:0;padding:0;background:transparent;border:0;border-radius:0}
+#nfeOverlay .nfe-compact-media .nfe-conv-title{color:var(--tx)}
+#nfeOverlay .nfe-compact-media .nfe-conv-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(4 * var(--nu));margin:calc(2 * var(--nu)) 0 0}
+#nfeOverlay .nfe-compact-media .nfe-conv-choices>.nfe-conv-choice.yes{grid-column:1/-1}
+#nfeOverlay .nfe-compact-media .nfe-conv-choices>.nfe-conv-choice{min-height:calc(23 * var(--nu));padding:calc(3 * var(--nu)) calc(3 * var(--nu));font-size:calc(8 * var(--nu));border-radius:calc(4 * var(--nu))}
+#nfeOverlay .nfe-compact-media .nfe-compact-qty,#nfeOverlay .nfe-compact-media.has-conversion .nfe-compact-qty{display:flex!important;flex-wrap:wrap;align-items:baseline;align-content:center;justify-content:flex-start;gap:calc(3 * var(--nu)) calc(4 * var(--nu))!important;margin:0;border-top:1px solid var(--bd);padding-top:calc(4 * var(--nu))}
+#nfeOverlay .nfe-compact-media:not(.has-conversion) .nfe-compact-qty{border-top:0;padding-top:0}
+#nfeOverlay .nfe-compact-qty .nfe-info-line,#nfeOverlay .nfe-compact-qty .nfe-info-line.nfe-qtd-gravada{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:calc(2 * var(--nu));padding:0;background:transparent;border:0;min-width:0;border-radius:0}
+#nfeOverlay .nfe-compact-qty .nfe-info-line .lbl{font-size:calc(7.5 * var(--nu));text-transform:none;letter-spacing:0}
+#nfeOverlay .nfe-compact-qty .nfe-qtd-gravada .lbl{color:var(--tx2)}
+#nfeOverlay .nfe-compact-qty .nfe-qtd-gravada-value{font-size:calc(8.3 * var(--nu));color:var(--tx)}
+#nfeOverlay .nfe-compact-qty .nfe-qtd-gravada-value.pending{font-size:calc(7.8 * var(--nu));color:var(--tx)}
+#nfeOverlay .nfe-compact-layout .nfe-ean-unified{background:var(--bg);padding:calc(7 * var(--nu));gap:calc(4 * var(--nu))}
+#nfeOverlay .nfe-compact-layout .nfe-ean-unified .nfe-rev-resumo{padding-top:calc(3 * var(--nu));gap:calc(4 * var(--nu));align-items:start}
+#nfeOverlay .nfe-compact-layout .nfe-rev-resumo .nfe-rev-codes{gap:calc(2 * var(--nu))}
+#nfeOverlay .nfe-compact-layout .nfe-rev-code-line{display:flex;flex-wrap:wrap;align-items:center;gap:calc(3 * var(--nu));min-width:0}
+#nfeOverlay .nfe-compact-layout .nfe-rev-code-line .nfe-rev-code-text{min-width:0;line-height:1.2;overflow-wrap:anywhere}
+#nfeOverlay .nfe-compact-layout .nfe-rev-codes .nfe-ref-supplier{display:inline-flex;align-items:baseline;gap:calc(2 * var(--nu));min-width:0;max-width:100%;padding:calc(2 * var(--nu)) calc(4 * var(--nu));border:1px solid #b7c4d4;border-radius:calc(3 * var(--nu));background:rgba(85,123,173,.13);color:var(--tx);font-size:calc(7 * var(--nu));line-height:1.15;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}
+#nfeOverlay .nfe-compact-layout .nfe-ref-supplier b{font-size:calc(7.2 * var(--nu))!important;line-height:1.2;margin:0!important}
+#nfeOverlay .nfe-compact-layout .nfe-rev-codes .nfe-ref-linkstatus{display:inline-flex;align-items:center;padding:calc(1.5 * var(--nu)) calc(3 * var(--nu));font-size:calc(6.5 * var(--nu));margin:0;white-space:normal}
+#nfeOverlay .nfe-compact-layout .nfe-ean-unified .nfe-rev-resumo .nfe-mini-btn{min-height:calc(23 * var(--nu));align-self:start}
+#nfeOverlay .nfe-compact-layout .nfe-ean-unified .nfe-ponte:has(>.nfe-mini-btn:only-child){padding:0;background:transparent;border:0;border-radius:0;margin:0}
+#nfeOverlay .nfe-compact-layout .nfe-ean-unified .nfe-ponte>.nfe-mini-btn:only-child{justify-self:start;min-height:calc(23 * var(--nu));width:auto;max-width:100%;padding:calc(3 * var(--nu)) calc(6 * var(--nu));font-size:calc(8 * var(--nu));border-radius:calc(4 * var(--nu));white-space:normal}
+#nfeOverlay .nfe-compact-layout .nfe-item-body{padding:calc(3 * var(--nu)) 0 0!important}
+#nfeOverlay .nfe-compact-layout .nfe-escudo-field{margin:0 0 calc(5 * var(--nu));border:1px solid var(--bd);border-radius:var(--corner);background:var(--bg)}
+#nfeOverlay .nfe-compact-layout .nfe-escudo-summary{min-height:calc(25 * var(--nu));padding:calc(4 * var(--nu)) calc(6 * var(--nu));gap:calc(3 * var(--nu));justify-content:flex-start;font-size:calc(9 * var(--nu))}
+#nfeOverlay .nfe-compact-layout .nfe-escudo-optional{font-size:calc(8.7 * var(--nu))}
+#nfeOverlay .nfe-compact-layout .nfe-escudo-optional i{margin-left:calc(3 * var(--nu))}
+#nfeOverlay .nfe-compact-layout .nfe-ref-lotes-panel{min-width:0;padding:calc(5 * var(--nu));border:1px solid var(--bd);border-radius:var(--corner);background:var(--bg);gap:calc(3 * var(--nu))!important}
+#nfeOverlay .nfe-compact-layout .nfe-lotes-title{margin:0 0 calc(1 * var(--nu));gap:calc(3 * var(--nu))}
+#nfeOverlay .nfe-compact-layout .nfe-add-lote{min-height:calc(16 * var(--nu))}
+#nfeOverlay .nfe-compact-layout .nfe-lote:not(.nfe-lote-indeterminada){padding:0;margin:0;border:0;border-radius:0;background:transparent}
+#nfeOverlay .nfe-compact-layout .nfe-review-row.nfe-review-bottom{min-height:calc(29 * var(--nu));margin-top:calc(5 * var(--nu));padding:calc(4 * var(--nu)) calc(6 * var(--nu));border-radius:var(--corner);justify-content:flex-start;gap:calc(3 * var(--nu)) calc(5 * var(--nu));background:var(--bg)}
+#nfeOverlay .nfe-compact-layout .nfe-review-row.ready,#nfeOverlay .nfe-compact-layout .nfe-review-row.ok{background:rgba(24,151,100,.12);border-color:rgba(24,151,100,.42);color:var(--tx)}
+#nfeOverlay .nfe-compact-layout .nfe-review-check{gap:calc(4 * var(--nu));font-size:calc(9 * var(--nu));font-weight:700;max-width:100%;min-width:0;white-space:normal}
+#nfeOverlay .nfe-compact-layout .nfe-review-check input{width:calc(14 * var(--nu));height:calc(14 * var(--nu));margin:0;flex-shrink:0;accent-color:#11835f}
+#nfeOverlay .nfe-compact-layout .nfe-review-msg{font-size:calc(7.4 * var(--nu));line-height:1.25;min-width:0;overflow-wrap:anywhere}
+#nfeOverlay .nfe-compact-layout .nfe-review-row.ok .nfe-review-msg{color:var(--tx2)}
+#nfeOverlay .nfe-actions{padding:calc(5 * var(--nu)) calc(11 * var(--nu)) calc(5 * var(--nu) + env(safe-area-inset-bottom,0px))!important}
+#nfeOverlay #nfePendNav{display:grid;grid-template-columns:auto auto;justify-content:space-between;max-width:var(--ref-max);margin:0 auto calc(4 * var(--nu))}
+#nfeOverlay #nfePendNav button{min-height:calc(25 * var(--nu));padding:calc(3 * var(--nu)) calc(7 * var(--nu));font-size:calc(8 * var(--nu));border-radius:calc(4 * var(--nu))}
+#nfeOverlay .nfe-ref-action-bottom{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:calc(9 * var(--nu));align-items:center;max-width:var(--ref-max);margin:0 auto;padding-top:calc(4 * var(--nu));border-top:1px solid var(--bd)}
+#nfeOverlay .nfe-ref-action-bottom .nfe-conf-progress{min-width:0;max-width:none;width:100%;margin:0!important;padding:calc(2 * var(--nu)) 0!important;background:transparent;border:0}
+#nfeOverlay .nfe-ref-action-bottom .nfe-conf-progress-top{display:flex;flex-wrap:wrap;gap:calc(2 * var(--nu)) calc(3 * var(--nu));justify-content:flex-start;font-size:calc(7 * var(--nu));line-height:1.15}
+#nfeOverlay .nfe-ref-action-bottom .nfe-conf-progress-top #nfeConfCount{white-space:nowrap;font-weight:850}
+#nfeOverlay .nfe-ref-action-bottom .nfe-conf-progress-bar{height:calc(5 * var(--nu));margin-top:calc(4 * var(--nu))}
+#nfeOverlay .nfe-ref-action-bottom .nfe-save{width:100%;min-width:0;max-width:none;min-height:calc(31 * var(--nu));height:auto;font-size:calc(8.4 * var(--nu))!important;border-radius:calc(5 * var(--nu));padding:calc(4 * var(--nu)) calc(5 * var(--nu))!important;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+#nfeOverlay .nfe-tablet-diag:not(:empty){margin:0 auto calc(4 * var(--nu))!important}
+@media(max-width:330px){#nfeOverlay .nfe-ref-action-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(5 * var(--nu))}}
+</style>
 </head>
 <body>
 
@@ -1739,7 +1814,7 @@ html,body{overscroll-behavior-y:none!important;}
 <header class="hdr">
   <div>
     <div class="hdr-title">Coleta de <span>Validades</span></div>
-    <div class="hdr-sub">Bipagem de produtos · v8.77.1</div>
+    <div class="hdr-sub">Bipagem de produtos · v8.77.2</div>
   </div>
   <div style="display:flex;gap:8px;align-items:center">
     <button class="hdr-btn" id="trocaUsuarioBtn" onclick="iniciarModoTablet(true)" title="Trocar usuário" style="display:none">
@@ -2078,9 +2153,11 @@ html,body{overscroll-behavior-y:none!important;}
   </div>
   <div class="nfe-actions" id="nfeActions">
     <div id="nfePendNav" hidden aria-label="Navegação entre produtos pendentes"><button type="button" id="nfePendPrev" onclick="nfeNavManual_(-1)"><i class="ti ti-chevron-left"></i> Anterior</button><button type="button" id="nfePendNext" onclick="nfeNavManual_(1)">Próximo pendente <i class="ti ti-chevron-right"></i></button></div>
-    <div class="nfe-conf-progress" id="nfeConfProgress"><div class="nfe-conf-progress-top"><span><i class="ti ti-list-check"></i> Progresso da conferência</span><span id="nfeConfCount">0 / 0 conferidos</span></div><div class="nfe-conf-progress-bar"><div class="nfe-conf-progress-fill" id="nfeConfFill"></div></div></div>
     <div class="nfe-tablet-diag" id="nfeTabletDiag"></div>
-    <button class="nfe-save" id="nfeSaveBtn" onclick="nfeColetaSalvar()"><i class="ti ti-device-floppy"></i> GRAVAR VALIDADES DA NF-e</button>
+    <div class="nfe-ref-action-bottom">
+      <div class="nfe-conf-progress" id="nfeConfProgress"><div class="nfe-conf-progress-top"><span>Progresso da conferência:</span><span id="nfeConfCount">0 / 0 conferidos</span></div><div class="nfe-conf-progress-bar"><div class="nfe-conf-progress-fill" id="nfeConfFill"></div></div></div>
+      <button class="nfe-save" id="nfeSaveBtn" onclick="nfeColetaSalvar()"><i class="ti ti-device-floppy"></i> GRAVAR VALIDADES DA NF-e</button>
+    </div>
   </div>
 </div>
 
@@ -6006,7 +6083,7 @@ function nfeAtualizarVisualConferenciaItem_(i){
   if(box){box.classList.toggle('ok',confirmado);box.classList.toggle('ready',estado.pronto&&!confirmado);}
   if(cb){cb.checked=confirmado;cb.disabled=it.controlar===false&&!estado.pronto;}
   var lbl=cb&&cb.parentElement?cb.parentElement.querySelector('span'):null;
-  if(lbl)lbl.innerHTML=it.controlar===false?'<i class="ti ti-circle-minus"></i> NÃO CONTROLAR VALIDADE':'<i class="ti ti-circle-check"></i> CONFERIDO';
+  if(lbl)lbl.innerHTML=it.controlar===false?'<i class="ti ti-circle-minus"></i> NÃO CONTROLAR VALIDADE':'Confirmar item como conferido';
   if(msg){
     msg.textContent=confirmado?(it.controlar===false?'Validade indeterminada · mercadoria conferida':'Item conferido · não precisa revisar novamente'):(it.controlar===false?(estado.pronto?'Validade indeterminada · mercadoria conferida':'Desmarque Controlar validade para concluir sem lote'):(estado.pronto?'Tudo certo · marque Conferido':'Falta: '+estado.faltas.join(' · ')));
   }
@@ -6178,15 +6255,15 @@ function nfeItemHtml_(it,i){
   var conversionHtml=embalagem?('<div class="nfe-conv-box '+(decisaoFeita?'decidida':'pendente')+'"><div class="nfe-conv-title"><i class="ti ti-arrows-exchange"></i> Conversão de unidade (lote)</div>'
     +'<div class="nfe-conv-source">'+(it.conversaoFatorFracionadoIgnorado?'O fator salvo anteriormente era fracionado para '+nfeEsc_(unDestino)+'. Revise a embalagem ou informe o total; a sugestão inválida foi descartada.':(fator>1?('Conversão sugerida: '+nfeFmtQtd_(qtdBaseConversao)+' '+nfeEsc_(unNF)+' × '+nfeFmtQtd_(fator)+' = <b>'+nfeFmtQtd_(totalSugConversao)+' '+nfeEsc_(unDestino)+'</b>'):'A NF-e informa '+nfeFmtQtd_(qtdBaseConversao)+' '+nfeEsc_(unNF)+'. Confirme se essa quantidade deve ser convertida para '+nfeEsc_(unDestino)+'.'))+'</div>'
     +(decisaoFeita?('<div class="nfe-conv-decision">'+(decisao==='converter'?'Conversão aplicada: ':'Sem conversão: ')+nfeFmtQtd_(Number(it.qtdEstoque)||qtdBaseConversao)+' '+nfeEsc_(it.unidadeAura||unDestino)+'</div>'):'')
-    +'<div class="nfe-conv-choices"><button type="button" class="nfe-conv-choice yes '+(decisao==='converter'?'selected':'')+'" onclick="nfeEscolherConversao_('+i+',true)">SIM · CONFIRMAR '+nfeFmtQtd_(totalSugConversao)+' '+nfeEsc_(unDestino)+'</button><button type="button" class="nfe-conv-choice no '+(decisao==='nao_converter'?'selected':'')+'" onclick="nfeEscolherConversao_('+i+',false)">NÃO · manter '+nfeFmtQtd_(qtdBaseConversao)+' '+nfeEsc_(unDestino)+'</button><button type="button" class="nfe-conv-choice manual" onclick="nfeAbrirQtdManual_('+i+')">DIGITAR TOTAL</button></div>'
+    +'<div class="nfe-conv-choices"><button type="button" class="nfe-conv-choice yes '+(decisao==='converter'?'selected':'')+'" onclick="nfeEscolherConversao_('+i+',true)">'+(fator>1?'SIM · CONFIRMAR '+nfeFmtQtd_(totalSugConversao)+' '+nfeEsc_(unDestino):'SIM · CONVERTER PARA '+nfeEsc_(unDestino))+'</button><button type="button" class="nfe-conv-choice no '+(decisao==='nao_converter'?'selected':'')+'" onclick="nfeEscolherConversao_('+i+',false)">NÃO · MANTER '+nfeFmtQtd_(qtdBaseConversao)+' '+nfeEsc_(unDestino)+'</button><button type="button" class="nfe-conv-choice manual" onclick="nfeAbrirQtdManual_('+i+')">DIGITAR TOTAL</button></div>'
     +'<div class="nfe-conv-manual">'
     +(it.conversaoManualAberta?('<div class="nfe-conv-row"><label for="nfeQtdManual_'+i+'">Total a gravar ('+nfeEsc_(unDestino)+')</label><input id="nfeQtdManual_'+i+'" type="number" min="0.001" step="any" inputmode="decimal" placeholder="Ex.: '+nfeEsc_(nfeFmtQtd_(totalSugConversao))+'" value="" onkeydown="if(event.key===&quot;Enter&quot;){event.preventDefault();nfeAplicarQtdManual_('+i+');}"><button type="button" class="nfe-conv-choice yes" onclick="nfeAplicarQtdManual_('+i+')">APLICAR</button></div>'):'')
     +'</div></div>'):'';
 
 
   var escudoHtml='<details class="nfe-field nfe-escudo-field" style="grid-column:1/-1" '+(String(it.escudoCodigo||'').trim()?'open':'')+'><summary class="nfe-escudo-summary"><span><i class="ti ti-shield-check"></i> Vínculo com o estoque do Escudo Padaria</span><span class="nfe-escudo-optional">'+(String(it.escudoCodigo||'').trim()?nfeEsc_(it.escudoNome||it.escudoCodigo):'(Opcional)')+' <i class="ti ti-chevron-down"></i></span></summary><div class="nfe-escudo-content"><select id="nfeEscudo_'+i+'" onchange="nfeEscudoSelecionarProduto_('+i+',this.value)">'+nfeEscudoOptions_(it)+'</select><small id="nfeEscudoHint_'+i+'" style="display:block;margin-top:5px;color:var(--tx2);font-size:10px">Opcional. Selecione o item próprio do Escudo. Os lotes conferidos serão enviados em kg.</small><div class="nfe-field" style="margin-top:8px"><label>Kg por unidade da NF-e</label><input id="nfeEscudoFator_'+i+'" type="number" min="0.001" step="any" inputmode="decimal" value="'+nfeEscudoFatorValor_(it)+'" placeholder="Ex.: 2,8" oninput="nfeEscudoFatorAlterar_('+i+',this.value)"><small style="display:block;margin-top:4px;color:var(--tx2);font-size:10px">Informe o peso de cada pacote/unidade. Ex.: 50 pacotes × 2,8 kg = 140 kg. O fator fica salvo para as próximas notas deste fornecedor.</small></div></div></details>';
-  var recebimentoHtml='<div class="nfe-item-receipt"><label for="nfeRecebimento_'+i+'">Recebimento</label><select id="nfeRecebimento_'+i+'" onchange="nfeSetRecebimento_('+i+',this.value)"><option value="RECEBIDO" '+(recebimentoStatus==='RECEBIDO'?'selected':'')+'>Integral</option><option value="PARCIAL" '+(recebimentoStatus==='PARCIAL'?'selected':'')+'>Parcial</option><option value="NAO_RECEBIDO" '+(recebimentoStatus==='NAO_RECEBIDO'?'selected':'')+'>Faltante</option></select></div>';
-  var setorHtml='<div class="nfe-item-sector"><label for="nfeSetor_'+i+'">Setor</label><select id="nfeSetor_'+i+'" onchange="nfeSetSetor_('+i+',this.value)">'+nfeSetorOptions_(it.setor||it.setorSugerido||'Outros')+'</select></div>';
+  var recebimentoHtml='<div class="nfe-item-receipt"><label for="nfeRecebimento_'+i+'">Recebimento:</label><select id="nfeRecebimento_'+i+'" onchange="nfeSetRecebimento_('+i+',this.value)"><option value="RECEBIDO" '+(recebimentoStatus==='RECEBIDO'?'selected':'')+'>Integral</option><option value="PARCIAL" '+(recebimentoStatus==='PARCIAL'?'selected':'')+'>Parcial</option><option value="NAO_RECEBIDO" '+(recebimentoStatus==='NAO_RECEBIDO'?'selected':'')+'>Faltante</option></select></div>';
+  var setorHtml='<div class="nfe-item-sector"><label for="nfeSetor_'+i+'">Setor:</label><select id="nfeSetor_'+i+'" onchange="nfeSetSetor_('+i+',this.value)">'+nfeSetorOptions_(it.setor||it.setorSugerido||'Outros')+'</select></div>';
   var recebimentoExtra='';
   if(recebimentoStatus==='PARCIAL') recebimentoExtra='<div class="nfe-grid2 nfe-recebimento-extra"><div class="nfe-field"><label>Quantidade recebida ('+nfeEsc_(it.uCom||'un')+')</label><input id="nfeQtdRecebida_'+i+'" type="number" min="0" step="any" value="'+(it.qtdRecebida!==undefined?it.qtdRecebida:it.qCom)+'" oninput="nfeQtdRecebidaAlterar_('+i+',this.value)" onchange="nfeRenderNota_()"></div><div class="nfe-field"><label>Motivo / observação</label><input id="nfeMotivoRecebimento_'+i+'" value="'+nfeEsc_(it.motivoDivergencia||'')+'" placeholder="Ex.: entrega incompleta" oninput="_nfeColetaNota.itens['+i+'].motivoDivergencia=this.value;nfeAgendarRascunho_()"></div></div>';
   else if(recebimentoStatus==='NAO_RECEBIDO') recebimentoExtra='<div class="nfe-field nfe-recebimento-extra"><label>Motivo / observação</label><input id="nfeMotivoRecebimento_'+i+'" value="'+nfeEsc_(it.motivoDivergencia||'')+'" placeholder="Ex.: item faltante" oninput="_nfeColetaNota.itens['+i+'].motivoDivergencia=this.value;nfeAgendarRascunho_()"></div>';
@@ -6211,26 +6288,26 @@ function nfeItemHtml_(it,i){
   return '<div class="nfe-item nfe-layout-8767 nfe-compact-layout '+(it.controlar===false?'off ':'')+(confConfirmado?'conferido ':(confEstado.pronto?'pronto-conferencia ':''))+'" id="nfeItem'+i+'">'
     +'<div class="nfe-item-hd">'
       +'<div class="nfe-item-statusrow">'
-        +'<div class="nfe-item-statusleft"><input class="nfe-check" type="checkbox" id="nfeControlar_'+i+'" '+(it.controlar===false?'':'checked')+' onchange="nfeToggleItem_('+i+',this.checked)"><label class="nfe-item-status-label" for="nfeControlar_'+i+'">Validade</label>'+(it.controlar===false?'':'<button type="button" class="nfe-mini-btn" style="margin-left:8px" onclick="nfeDefinirValidadeIndeterminada_('+i+')" title="Registrar recebimento sem informar data de validade"><i class="ti ti-infinity"></i> Indeterminada</button>')+'</div>'
+        +'<div class="nfe-item-statusleft"><label class="nfe-ref-validade-toggle" for="nfeControlar_'+i+'"><input class="nfe-check" type="checkbox" id="nfeControlar_'+i+'" '+(it.controlar===false?'':'checked')+' onchange="nfeToggleItem_('+i+',this.checked)"><span class="nfe-item-status-label">Validade</span></label>'+(it.controlar===false?'':'<button type="button" class="nfe-mini-btn" style="margin-left:8px" onclick="nfeDefinirValidadeIndeterminada_('+i+')" title="Registrar recebimento sem informar data de validade"><i class="ti ti-infinity"></i> Indeterminada</button>')+'</div>'
         +'<div class="nfe-status-controls">'+recebimentoHtml+setorHtml+'</div>'
         +nfeSetorNotaHtml_(it)
       +'</div>'
       +'<div class="nfe-product-wrap nfe-compact-product">'
       +'<div class="nfe-item-name"><span class="nfe-source-badge xml"><span class="nfe-source-logo logo-nfe" aria-hidden="true"></span> NF-e</span><span class="nfe-compact-xml-name">'+nfeEsc_(nomeExibir)+'</span></div>'
       +infoNF
-      +'<div class="nfe-info-line nfe-fornecedor-code"><span class="lbl">Código fornecedor</span><b>'+nfeEsc_(it.cProd||'—')+'</b>'+'<span class="nfe-badge '+(ok?'ok':(aguardando?'wait':'err'))+'">'+(ok?'VINCULADO':(aguardando?'AGUARDA TELECON':'EAN / CADASTRO'))+'</span>'+'</div>'
       +'<div class="nfe-compact-media'+(embalagem?' has-conversion':'')+'">'
       +'<div class="nfe-compact-photo">'+nfeThumbHtml_(it,i)+'</div>'
+      +'<div class="nfe-ref-media-right">'
       +conversionHtml
       +'<div class="nfe-info-list nfe-compact-qty">'
-      +'<div class="nfe-info-line nfe-nf-qtd"><span class="lbl">'+(recebimentoStatus==='RECEBIDO'?'Recebido na NF:':'Quantidade na NF:')+'</span><b>'+qtdNF+'</b></div>'
-      +'<div class="nfe-info-line nfe-qtd-gravada"><span class="lbl">Quantidade a gravar:</span><b class="nfe-qtd-gravada-value '+(qtdAguardando?'pending':'')+'">'+(recebimentoStatus==='NAO_RECEBIDO'?'0':(qtdAguardando?'Aguardando escolha':nfeFmtQtd_(qtd)+(it.unidadeAura||unDestino||it.uCom?' '+nfeEsc_(it.unidadeAura||unDestino||it.uCom):'')))+'</b></div>'
-      +'</div></div>'
+      +'<div class="nfe-info-line nfe-nf-qtd"><span class="lbl">'+(recebimentoStatus==='RECEBIDO'?'Recebido:':'Qtd. NF:')+'</span><b>'+qtdNF+'</b></div>'
+      +'<div class="nfe-info-line nfe-qtd-gravada"><span class="lbl">A gravar:</span><b class="nfe-qtd-gravada-value '+(qtdAguardando?'pending':'')+'">'+(recebimentoStatus==='NAO_RECEBIDO'?'0':(qtdAguardando?'Aguardando escolha':nfeFmtQtd_(qtd)+(it.unidadeAura||unDestino||it.uCom?' '+nfeEsc_(it.unidadeAura||unDestino||it.uCom):'')))+'</b></div>'
+      +'</div></div></div>'
       +'<div class="nfe-ean-unified">'+eanHtml+(typeof nfeRevResumoHtml_==='function'?nfeRevResumoHtml_(it,i):'')+(typeof nfePonteHtml_==='function'?nfePonteHtml_(it,i):'')+'</div>'
       +'</div>'
     +'</div>'
-    +'<div class="nfe-item-body">'+gravacaoHtml+escudoHtml+recebimentoExtra+'<div class="nfe-grid2"><div class="nfe-lotes-title"><span>'+(it.validadeIndeterminada===true?'Conferência sem lote de validade':'Validade(s) · distribuir a quantidade gravada')+'</span>'+(it.validadeIndeterminada===true?'':'<button class="nfe-add-lote" onclick="nfeAdicionarLote_('+i+')"><i class="ti ti-plus"></i> dividir lote</button>')+'</div>'+lotes+'</div>'
-  +'<div class="nfe-review-row nfe-review-bottom '+(confConfirmado?'ok':(confEstado.pronto?'ready':''))+'" id="nfeConfBox'+i+'">'+(it.controlar===false?'<span class="nfe-review-static"><i class="ti ti-infinity"></i> '+(confConfirmado?'VALIDADE INDETERMINADA · CONFERIDA':'AGUARDANDO VALIDADE INDETERMINADA')+'</span>':'<label class="nfe-review-check"><input id="nfeConfCheck'+i+'" type="checkbox" '+(confConfirmado?'checked ':'')+'onchange="nfeMarcarConferido_('+i+',this.checked)"><span><i class="ti ti-circle-check"></i> CONFERIDO</span></label>')+'<span class="nfe-review-msg" id="nfeConfText'+i+'">'+nfeEsc_(confMsg)+'</span></div>'+'</div>'
+    +'<div class="nfe-item-body">'+gravacaoHtml+escudoHtml+recebimentoExtra+'<div class="nfe-grid2 nfe-ref-lotes-panel"><div class="nfe-lotes-title"><span><i class="ti ti-calendar"></i> '+(it.validadeIndeterminada===true?'Conferência sem lote de validade':'Validade(s) · distribuir a quantidade gravada')+'</span>'+(it.validadeIndeterminada===true?'':'<button class="nfe-add-lote" onclick="nfeAdicionarLote_('+i+')"><i class="ti ti-plus"></i> dividir lote</button>')+'</div>'+lotes+'</div>'
+  +'<div class="nfe-review-row nfe-review-bottom '+(confConfirmado?'ok':(confEstado.pronto?'ready':''))+'" id="nfeConfBox'+i+'">'+(it.controlar===false?'<span class="nfe-review-static"><i class="ti ti-infinity"></i> '+(confConfirmado?'VALIDADE INDETERMINADA · CONFERIDA':'AGUARDANDO VALIDADE INDETERMINADA')+'</span>':'<label class="nfe-review-check"><input id="nfeConfCheck'+i+'" type="checkbox" '+(confConfirmado?'checked ':'')+'onchange="nfeMarcarConferido_('+i+',this.checked)"><span>Confirmar item como conferido</span></label>')+'<span class="nfe-review-msg" id="nfeConfText'+i+'">'+nfeEsc_(confMsg)+'</span></div>'+'</div>'
   +'</div>';
 }
 function nfeAtualizarThumb_(i){
@@ -8038,7 +8115,7 @@ function nfePontePode_(it,nota){return !!(it&&nfeLocalPendente_(it,nota)&&nfeLoc
 function nfePonteOpcoes_(it){var arr=Array.isArray(it.sugestoesBanco)?it.sugestoesBanco:[];if(!arr.length){var idx=nfePonteLocalIndex_();if(idx){var key=String(it.nome||'');if(!_nfePonteMemo_[key])_nfePonteMemo_[key]=nfePonteRank_(idx,key,4);arr=_nfePonteMemo_[key];}}return arr;}
 function nfePonteHtml_(it,i){
   if(!nfePontePode_(it,_nfeColetaNota))return '';
-  var arr=nfePonteOpcoes_(it);if(!arr.length)return '<div class="nfe-ponte"><button type="button" class="nfe-mini-btn" onclick="nfePonteBuscar_('+i+')">Buscar no Banco pela descrição</button></div>';
+  var arr=nfePonteOpcoes_(it);if(!arr.length)return '<div class="nfe-ponte"><button type="button" class="nfe-mini-btn" onclick="nfePonteBuscar_('+i+')"><i class="ti ti-search"></i> Buscar no Banco pela descrição</button></div>';
   return '<div class="nfe-ponte"><div class="nfe-ponte-title">Possíveis produtos do Banco AURA</div><div class="nfe-ponte-hint">Confira marca, versão e tamanho. Toque em Vincular somente se for o mesmo produto.</div>'+arr.map(function(p){return '<button type="button" class="nfe-ponte-option" data-ean="'+nfeEsc_(p.ean)+'" onclick="nfePonteVincular_('+i+',this.dataset.ean)"><b>'+nfeEsc_(p.descricao)+'</b><span>EAN '+nfeEsc_(p.ean)+' · '+(p.score===100?'Descrição compatível':'Descrição semelhante')+' · Vincular</span></button>';}).join('')+'</div>';
 }
 function nfePonteVincular_(i,ean){var n=_nfeColetaNota,it=n&&n.itens[i];if(!nfePontePode_(it,n))return;var p=nfePonteOpcoes_(it).find(function(x){return String(x.ean)===String(ean);});if(!p)return;if(!confirm('Vincular este produto do Banco AURA?\n\nNF-e: '+it.nome+'\nCadastro: '+p.descricao+'\nEAN: '+p.ean+'\n\nConfirme marca, versão e tamanho.'))return;nfeAplicarProdutoSelecionado_(i,p);}
@@ -8083,22 +8160,24 @@ function nfeRevEstado_(it){var x=nfeRevXml_(it),ean=nfeRevCodigo_(it.eanAura),v=
 var _nfeRevSessao_=null,_nfeRevCamera_=null,_nfeRevSeq_=0;
 function nfeRevValido_(it,n){return !!(it&&n&&!n.jaProcessada&&!_nfeLiveFinal_&&!_nfeLiveClosed_&&!it._salvoParcial&&String(it.recebimentoStatus||'').toUpperCase()!=='NAO_RECEBIDO');}
 // Apresenta o GTIN do XML sem repetir o EAN já visível no campo de vínculo.
-function nfeRevDetalhesHtml_(r){
+function nfeRevDetalhesHtml_(r,it){
   var x=r.xml||{},com=String(x.com||''),trib=String(x.trib||''),ean=String(r.ean||'');
-  function linha(lbl,code){
+  var forn=it?'<span class="nfe-ref-supplier" title="Código do fornecedor (cProd do XML)">CÓD. FORN: <b>'+nfeEsc_(String(it.cProd==null?'':it.cProd)||'—')+'</b></span>':'';
+  var vinc=it&&ean&&(it.status==='encontrado'||it.status==='aguardando_cadastro')?'<span class="nfe-badge nfe-ref-linkstatus '+(it.status==='encontrado'?'ok':'wait')+'">'+(it.status==='encontrado'?'VINCULADO':'AGUARDA TELECON')+'</span>':'';
+  function linha(lbl,code,extra,titulo){
     var igual=!!code&&code===ean;
-    return '<div><span>'+nfeEsc_(lbl)+'</span><b'+(igual?' class="same"':'')+'>'+nfeEsc_(igual?'Igual ao EAN vinculado':(code||'SEM GTIN'))+'</b></div>';
+    return '<div class="nfe-rev-code-line"><span class="nfe-rev-code-text" title="'+nfeEsc_(titulo||lbl)+'"><span>'+nfeEsc_(lbl)+':</span><b'+(igual?' class="same"':'')+'>'+nfeEsc_(igual?'Igual ao EAN vinculado':(code||'SEM GTIN'))+'</b></span>'+(extra||'')+'</div>';
   }
-  var codigos=(!com&&!trib)?linha('EAN comercial e tributável XML',''):(com&&com===trib?linha('EAN comercial e tributável XML',com):linha('EAN comercial XML',com)+linha('EAN tributável XML',trib));
+  var codigos=(!com&&!trib)?linha('EAN XML','',forn+vinc,'EAN comercial e tributável XML'):(com&&com===trib?linha('EAN XML',com,forn+vinc,'EAN comercial e tributável XML'):linha('EAN comercial XML',com,'')+linha('EAN tributável XML',trib,forn+vinc));
   var avisos=(r.msgs||[]).filter(function(m){return !(m==='EAN do XML corresponde ao Banco AURA'&&ean&&(com===ean||trib===ean));}).map(function(m){return !com&&!trib&&m==='XML sem GTIN · vínculo depende do cadastro'?'Vínculo depende do cadastro':m;});
   return '<div class="nfe-rev-codes">'+codigos+'</div>'+(avisos.length?'<div class="nfe-rev-hint">'+avisos.map(nfeEsc_).join(' · ')+'</div>':'');
 }
 function nfeRevChaveVisual_(it){
-  return JSON.stringify([it.eanAura,it.status,it.nomeAura,it.nome,it.cEAN,it.gtinXmlCom,it.cEANTrib,it.gtinXmlTrib,it.eanVinculoFornecedor,it.revisaoEAN,it.revisaoEANAnterior]);
+  return JSON.stringify([it.eanAura,it.status,it.nomeAura,it.nome,it.cProd,it.cEAN,it.gtinXmlCom,it.cEANTrib,it.gtinXmlTrib,it.eanVinculoFornecedor,it.revisaoEAN,it.revisaoEANAnterior]);
 }
 function nfeRevResumoHtml_(it,i){
   var r=nfeRevEstado_(it);
-  return '<div id="nfeRevResumo_'+i+'" class="nfe-rev-resumo '+r.nivel+'" data-estado="'+nfeEsc_(nfeRevChaveVisual_(it))+'"><div id="nfeRevDetalhes_'+i+'" class="nfe-rev-detalhes">'+nfeRevDetalhesHtml_(r)+'</div>'+(nfeRevValido_(it,_nfeColetaNota)?'<button type="button" class="nfe-mini-btn" onclick="nfeRevAbrir_('+i+')"><i class="ti ti-barcode"></i> Revisar vínculo</button>':'')+'</div>';
+  return '<div id="nfeRevResumo_'+i+'" class="nfe-rev-resumo '+r.nivel+'" data-estado="'+nfeEsc_(nfeRevChaveVisual_(it))+'"><div id="nfeRevDetalhes_'+i+'" class="nfe-rev-detalhes">'+nfeRevDetalhesHtml_(r,it)+'</div>'+(nfeRevValido_(it,_nfeColetaNota)?'<button type="button" class="nfe-mini-btn" onclick="nfeRevAbrir_('+i+')"><i class="ti ti-barcode"></i> Revisar vínculo</button>':'')+'</div>';
 }
 function nfeRevResumoAtualizar_(it,i){
   var box=document.getElementById('nfeRevResumo_'+i),det=document.getElementById('nfeRevDetalhes_'+i);
@@ -8106,7 +8185,7 @@ function nfeRevResumoAtualizar_(it,i){
   var key=nfeRevChaveVisual_(it);if(box.dataset.estado===key)return;
   var r=nfeRevEstado_(it);box.dataset.estado=key;
   box.classList.remove('warn','ok','neutro');box.classList.add(r.nivel);
-  det.innerHTML=nfeRevDetalhesHtml_(r);
+  det.innerHTML=nfeRevDetalhesHtml_(r,it);
 }
 function nfeRevItemAtual_(s){var n=_nfeColetaNota;if(!s||!n||String(n.chave)!==s.chave||nfeOperadorAtual_()!==s.actor)return null;var i=n.itens.findIndex(function(it){return String(it.nItem)===s.id&&String(it.cProd||'')===s.cp;});var it=n.itens[i];if(!nfeRevValido_(it,n)||String(it.eanAura||'')!==s.ean||nfeRevChave_(n.cnpjFornecedor,it)!==s.xmlKey)return null;return {n:n,it:it,i:i};}
 function nfeRevFechar_(){_nfeRevSeq_++;var el=document.getElementById('nfeRevisaoEANModal');if(el)el.remove();_nfeRevSessao_=null;}
