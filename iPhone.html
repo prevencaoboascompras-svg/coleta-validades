@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AURA Coleta v8.77.2 — layout aprovado; gravação v8.76.6 preservada -->
+<!-- AURA Coleta v8.77.3 — histórico compacto; conferência e gravação preservadas -->
 <!-- AURA Coleta v8.76.2 — navegação pendente e localização inteligente pelo XML -->
 <!-- AURA Coleta v8.76.1 — conciliação automática segura e orientação de recebimento -->
 <!-- AURA Coleta v8.76 — fila central de prioridades por setor; base v8.75.1 -->
@@ -1755,6 +1755,58 @@ body.tarefas-hist-aberta{overflow:hidden}
 #nfeOverlay .nfe-ind-diag:not(:empty){margin:0 auto calc(4 * var(--nu))!important}
 @media(max-width:330px){#nfeOverlay .nfe-ref-action-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(5 * var(--nu))}}
 </style>
+<style id="aura-nfe-hist-8773">
+/* v8.77.3 — detalhe histórico: mesmas proporções e ordem visual da conferência. */
+#nfeHistView #nfeHistDetail{--hu:clamp(.78px,.254453vw,1.27px);--hp:35%;--hr:calc(6 * var(--hu));--hg:calc(6 * var(--hu));--hs:calc(9 * var(--hu));--hn:calc(11 * var(--hu));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#nfeHistDetail .nh-card{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--hg);padding:calc(8 * var(--hu));margin:0 0 calc(12 * var(--hu));border:1px solid var(--bd);border-radius:calc(9 * var(--hu));background:var(--surf);color:var(--tx);font-size:var(--hn);line-height:1.3;min-width:0}
+#nfeHistDetail .nh-card *{box-sizing:border-box}
+#nfeHistDetail .nh-card>*{min-width:0}
+#nfeHistDetail .nh-status{display:flex;align-items:center;flex-wrap:wrap;gap:calc(3 * var(--hu));font-size:var(--hs)}
+#nfeHistDetail .nh-chip{display:inline-flex;align-items:center;gap:calc(3 * var(--hu));padding:calc(3 * var(--hu)) calc(5 * var(--hu));background:var(--bg);border:1px solid var(--bd);border-radius:calc(4 * var(--hu));line-height:1.2;max-width:100%;overflow-wrap:anywhere}
+#nfeHistDetail .nh-chip:last-child{margin-left:auto;font-size:calc(8 * var(--hu));font-weight:750}
+#nfeHistDetail .nh-ok{background:rgba(24,151,100,.12);border-color:rgba(24,151,100,.38)}
+#nfeHistDetail .nh-wait{background:rgba(239,159,39,.13);border-color:rgba(239,159,39,.43)}
+#nfeHistDetail .nh-author{color:var(--tx2);font-size:var(--hs);overflow-wrap:anywhere}
+#nfeHistDetail .nh-source{display:flex;align-items:center;gap:calc(5 * var(--hu));border:1px solid #7eb698;border-radius:var(--hr);overflow:hidden;min-height:calc(25 * var(--hu));background:rgba(36,151,91,.10);font-size:calc(10.5 * var(--hu));line-height:1.24}
+#nfeHistDetail .nh-source>strong,#nfeHistDetail .nh-source>span:not(.nfe-source-badge){min-width:0;overflow-wrap:anywhere;padding:calc(4 * var(--hu)) calc(4 * var(--hu)) calc(4 * var(--hu)) 0}
+#nfeHistDetail .nh-source.nh-xml{padding:calc(2 * var(--hu))}
+#nfeHistDetail .nh-source.nh-banco{background:rgba(239,159,39,.13);border-color:#dfa45e}
+#nfeHistDetail .nh-source .nfe-source-badge{display:inline-flex;align-items:center;gap:calc(3 * var(--hu));font-size:calc(7.5 * var(--hu));padding:calc(2 * var(--hu)) calc(5 * var(--hu)) calc(2 * var(--hu)) calc(2 * var(--hu));border-radius:calc(4 * var(--hu));margin:0;flex-shrink:0}
+#nfeHistDetail .nh-source .nfe-source-badge.telecon{border-radius:calc(5 * var(--hu)) 0 0 calc(5 * var(--hu))}
+#nfeHistDetail .nh-source .nfe-source-logo{width:calc(18 * var(--hu));height:calc(18 * var(--hu));flex-basis:calc(18 * var(--hu));border-radius:calc(3 * var(--hu))}
+#nfeHistDetail .nh-media{display:grid;grid-template-columns:minmax(0,var(--hp)) minmax(0,1fr);align-items:stretch;gap:var(--hg)}
+#nfeHistDetail .nh-photo{position:relative;min-width:0;aspect-ratio:1;align-self:start;border:1px solid var(--bds);border-radius:var(--hr);background:#fff}
+#nfeHistDetail .nh-photo .nfe-thumb{position:absolute;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;border:0;margin:0!important;padding:calc(5 * var(--hu));border-radius:var(--hr);background:#fff;overflow:hidden}
+#nfeHistDetail .nh-photo .nfe-thumb img{width:100%;height:100%;object-fit:contain}
+#nfeHistDetail .nh-panel{border:1px solid var(--bd);border-radius:var(--hr);background:var(--bg);padding:calc(7 * var(--hu));display:grid;gap:calc(4 * var(--hu));min-width:0}
+#nfeHistDetail .nh-title{display:flex;align-items:center;justify-content:space-between;gap:calc(4 * var(--hu));font-size:calc(8.7 * var(--hu));font-weight:800;overflow-wrap:anywhere;line-height:1.25}
+#nfeHistDetail .nh-title i{font-size:calc(12 * var(--hu))}
+#nfeHistDetail .nh-conv{align-content:center}
+#nfeHistDetail .nh-conv .nh-title{justify-content:flex-start}
+#nfeHistDetail .nh-conv-text{font-size:var(--hs);color:var(--tx2)}
+#nfeHistDetail .nh-qty{display:flex;align-items:baseline;justify-content:space-between;gap:calc(4 * var(--hu));flex-wrap:wrap;font-size:var(--hs)}
+#nfeHistDetail .nh-qty b{font-size:var(--hn);overflow-wrap:anywhere}
+#nfeHistDetail .nh-total{padding:calc(5 * var(--hu));background:rgba(24,151,100,.10);border:1px solid rgba(24,151,100,.25);border-radius:calc(4 * var(--hu))}
+#nfeHistDetail .nh-ean .nh-title{justify-content:flex-start}
+#nfeHistDetail .nh-code{border:1px solid var(--bds);border-radius:calc(4 * var(--hu));padding:calc(5 * var(--hu));font-size:calc(13.8 * var(--hu));font-variant-numeric:tabular-nums;overflow-wrap:anywhere;background:var(--card)}
+#nfeHistDetail .nh-code-info{display:flex;align-items:center;flex-wrap:wrap;gap:calc(3 * var(--hu)) calc(5 * var(--hu));font-size:var(--hs);overflow-wrap:anywhere;min-width:0}
+#nfeHistDetail .nh-code-info:empty{display:none}
+#nfeHistDetail .nh-code-info>span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#nfeHistDetail .nh-supplier{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:calc(2 * var(--hu));padding:calc(2 * var(--hu)) calc(4 * var(--hu));border:1px solid #b7c4d4;border-radius:calc(3 * var(--hu));background:rgba(85,123,173,.13);font-size:calc(8 * var(--hu))}
+#nfeHistDetail .nh-link-wait{font-size:var(--hs);color:var(--tx2);font-weight:650}
+#nfeHistDetail .nh-lote-count{white-space:nowrap;font-weight:500;color:var(--tx2)}
+#nfeHistDetail .nh-lotes-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,.65fr);gap:calc(5 * var(--hu));align-items:stretch;min-width:0}
+#nfeHistDetail .nh-lotes-head{font-size:calc(7.4 * var(--hu));color:var(--tx2);line-height:1.2}
+#nfeHistDetail .nh-lote>*{min-width:0;min-height:calc(25 * var(--hu));border:1px solid var(--bd);border-radius:calc(4 * var(--hu));padding:calc(4 * var(--hu));background:var(--card);font-size:calc(10 * var(--hu));display:flex;align-items:center;overflow-wrap:anywhere;word-break:break-word}
+#nfeHistDetail .nh-lote>b{background:rgba(24,151,100,.08);border-color:rgba(24,151,100,.23);justify-content:center;font-variant-numeric:tabular-nums}
+#nfeHistDetail .nh-no-lotes{font-size:var(--hs);color:var(--tx2)}
+#nfeHistDetail .nh-confirm{display:flex;align-items:center;gap:calc(5 * var(--hu));border:1px solid var(--bd);border-radius:var(--hr);padding:calc(5 * var(--hu)) calc(7 * var(--hu));background:var(--bg);font-size:var(--hn)}
+#nfeHistDetail .nh-confirm.nh-ok{background:rgba(24,151,100,.12);border-color:rgba(24,151,100,.38)}
+#nfeHistDetail .nh-confirm i{font-size:calc(15 * var(--hu));flex-shrink:0}
+#nfeHistDetail .nh-confirm>div{min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:calc(2 * var(--hu)) calc(6 * var(--hu))}
+#nfeHistDetail .nh-confirm span{font-size:var(--hs);overflow-wrap:anywhere;color:var(--tx2)}
+#nfeHistDetail .nh-card .nfe-hist-edit-btn{max-width:100%;white-space:normal}
+</style>
 </head>
 <body>
 
@@ -1810,7 +1862,7 @@ body.tarefas-hist-aberta{overflow:hidden}
 <header class="hdr">
   <div>
     <div class="hdr-title">Coleta de <span>Validades</span></div>
-    <div class="hdr-sub">Bipagem de produtos · v8.77.2</div>
+    <div class="hdr-sub">Bipagem de produtos · v8.77.3</div>
   </div>
   <div style="display:flex;gap:8px;align-items:center">
     <button class="hdr-btn" id="trocaUsuarioBtn" onclick="iniciarModoTablet()" title="Trocar usuário" style="display:none">
@@ -7384,6 +7436,52 @@ function nfeHistCarregarFotosPendentes_(){
   var j=_nfeHistDetalhe;if(!j||!Array.isArray(j.itens))return;
   j.itens.forEach(function(x,idx){if(x&&(x.ean||x.eanAura))nfeHistCarregarFotoItem_(idx);});
 }
+function nfeHistTemValor_(v){return v!==undefined&&v!==null&&String(v).trim()!=='';}
+function nfeHistDataLote_(v){
+  if(!nfeHistTemValor_(v))return '—';
+  var s=String(v),m=s.match(/^(\d{4})-(\d{2})-(\d{2})(?:$|T|\s)/);
+  return m?m[3]+'/'+m[2]+'/'+m[1]:s;
+}
+function nfeHistItemCompactHtml_(x,idx){
+  var esc=nfeHistEsc_,tem=nfeHistTemValor_;
+  var nomeNF=String(x.nomeNFe||'').trim(),nomeBanco=String(x.nomeBanco||'').trim(),ean=String(x.ean||x.eanAura||x.eanCanonico||'').trim();
+  var lotes=Array.isArray(x.lotes)?x.lotes:[],gravado=!!x.gravado,wait=!x.cadastrado;
+  var qtd=function(v,u){return tem(v)&&isFinite(Number(v))?esc(nfeFmtQtd_(v))+(u?' '+esc(u):''):'—';};
+  var totalLotes=lotes.reduce(function(a,l){return a+(Number(l.quantidade)||0);},0);
+  var temTotal=lotes.length>0&&lotes.every(function(l){return tem(l.quantidade)&&isFinite(Number(l.quantidade));});
+  var total=tem(x.qtdEstoque)?x.qtdEstoque:(temTotal?totalLotes:null);
+  var uNF=x.unidadeNFe||x.uCom||'',uAura=x.unidadeAura||x.unidadeBanco||'';
+  var rec=String(x.recebimentoStatus||'').toUpperCase(),recLabel={RECEBIDO:'Integral',PARCIAL:'Parcial',NAO_RECEBIDO:'Não recebido'}[rec]||'';
+  var conv=String(x.conversaoDecisao||'').toLowerCase(),convTexto=conv==='converter'?'Conversão aplicada'+(Number(x.fatorConversao)>0?' · × '+nfeFmtQtd_(x.fatorConversao):''):conv==='nao_converter'?'Mantida a unidade da NF-e':conv==='nao_aplicavel'?'Sem necessidade de conversão':'';
+  var qtdHtml=(tem(x.qCom)?'<div class="nh-qty"><span>Quantidade na NF-e</span><b>'+qtd(x.qCom,uNF)+'</b></div>':'')
+    +(tem(x.qtdRecebida)?'<div class="nh-qty"><span>Recebido</span><b>'+qtd(x.qtdRecebida,uNF)+'</b></div>':'')
+    +'<div class="nh-qty nh-total"><span>'+(gravado?'Quantidade gravada':tem(x.qtdEstoque)?'Quantidade a gravar':'Total dos lotes')+'</span><b>'+qtd(total,uAura)+'</b></div>';
+  var xmlCom=String(x.gtinXmlCom||x.cEAN||'').trim(),xmlTrib=String(x.gtinXmlTrib||x.cEANTrib||'').trim();
+  var xml=xmlCom&&xmlTrib&&xmlCom===xmlTrib?'<span>EAN XML: <b>'+esc(xmlCom)+'</b></span>':(xmlCom?'<span>EAN comercial XML: <b>'+esc(xmlCom)+'</b></span>':'')+(xmlTrib?'<span>EAN tributável XML: <b>'+esc(xmlTrib)+'</b></span>':'');
+  var lotesHtml=lotes.length?'<div class="nh-lotes-grid nh-lotes-head"><span>VALIDADE</span><span>FABRICAÇÃO (OPCIONAL)</span><span>QUANTIDADE</span></div>'+lotes.map(function(l){
+    return '<div class="nh-lotes-grid nh-lote"><span class="nh-lote-data">'+esc(nfeHistDataLote_(l.validade))+'</span><span class="nh-lote-data" title="Fabricação">'+esc(nfeHistDataLote_(l.fabricacao))+'</span><b>'+qtd(l.quantidade,'')+'</b></div>';
+  }).join(''):'<div class="nh-no-lotes">'+(x.controlar===false?'Sem controle de validade.':rec==='NAO_RECEBIDO'?'Item não recebido.':'Nenhum lote/validade registrado neste histórico.')+'</div>';
+  var status=gravado?'Gravado':x.conferido===true?'Conferido · rascunho':x.conferido===false?'Pendente · rascunho':'Rascunho';
+  return '<article class="nh-card nfe-layout-8767" id="nfeHistItem'+idx+'">'
+    +'<div class="nh-status"><span class="nh-chip '+(gravado?'nh-ok':'')+'"><i class="ti '+(gravado?'ti-circle-check':'ti-eye')+'"></i> '+status+'</span>'
+    +(x.controlar===false?'<span class="nh-chip">Sem controle de validade</span>':'')
+    +(recLabel?'<span class="nh-chip">Recebimento: <b>'+esc(recLabel)+'</b></span>':'')
+    +(tem(x.setor)?'<span class="nh-chip">Setor: <b>'+esc(x.setor)+'</b></span>':'')
+    +'<span class="nh-chip '+(wait?'nh-wait':'nh-ok')+'">'+(wait?'AGUARDA TELECON':'VINCULADO')+'</span></div>'
+    +(x.autorNome||x.autor?'<div class="nh-author">Última edição: '+esc(x.autorNome||x.autor)+(x.autorEm?' · '+esc(nfeHistDataFmt_(x.autorEm)):'')+'</div>':'')
+    +'<div class="nh-source nh-xml"><span class="nfe-source-badge xml"><span class="nfe-source-logo logo-nfe" aria-hidden="true"></span> NF-e</span><strong>'+esc(nomeNF||'Descrição não disponível no histórico')+'</strong></div>'
+    +'<div class="nh-source nh-banco"><span class="nfe-source-badge telecon"><span class="nfe-source-logo logo-telecon" aria-hidden="true"></span> BANCO TELECON</span><span>'+esc(nomeBanco||(wait?'Produto ainda não vinculado':'Descrição não disponível no histórico'))+'</span></div>'
+    +'<div class="nh-media"><div class="nh-photo">'+nfeHistThumbHtml_(x,idx)+'</div><div class="nh-panel nh-conv"><div class="nh-title"><i class="ti '+(convTexto?'ti-arrows-exchange':'ti-box')+'"></i> '+(convTexto?'CONVERSÃO DE UNIDADE (LOTE)':'QUANTIDADES')+'</div>'
+    +(convTexto?'<div class="nh-conv-text">'+esc(convTexto)+'</div>':'')+qtdHtml+'</div></div>'
+    +'<div class="nh-panel nh-ean"><div class="nh-title"><i class="ti ti-barcode"></i> EAN / CÓDIGO DE BARRAS</div><div class="nh-code"><b>'+esc(ean||'Não informado')+'</b></div>'
+    +'<div class="nh-code-info">'+xml+(tem(x.cProd)?'<span class="nh-supplier" title="Código do fornecedor">CÓD. FORN.: <b>'+esc(x.cProd)+'</b></span>':'')+'</div>'
+    +(x.eanCanonico&&String(x.eanCanonico)!==ean?'<div class="nh-code-info">EAN canônico: <b>'+esc(x.eanCanonico)+'</b></div>':'')
+    +(wait?'<div class="nh-link-wait">Sem vínculo no Banco Telecon</div>':'')+'</div>'
+    +'<div class="nh-panel nh-lotes"><div class="nh-title"><span><i class="ti ti-calendar"></i> VALIDADE(S) / QUANTIDADES</span><span class="nh-lote-count">'+lotes.length+' lote(s)</span></div>'+lotesHtml+'</div>'
+    +'<div class="nh-confirm '+(gravado?'nh-ok':'')+'"><i class="ti '+(gravado?'ti-circle-check':'ti-eye')+'"></i><div><b>'+status+'</b><span>'+(gravado?'Gravado em Respostas ao formulário 1':'Registro disponível somente como rascunho')+'</span></div></div>'
+    +(x.podeEditar?nfeHistItemEditarHtml_(x,idx):'')+'</article>';
+}
+
 function renderDetalheNFe_(){
   var d=document.getElementById('nfeHistDetail'),j=_nfeHistDetalhe;if(!d||!j)return;
   var n=j.nota||{},it=Array.isArray(j.itens)?j.itens:[];
@@ -7396,37 +7494,7 @@ function renderDetalheNFe_(){
   }else if(precisaRetomar){
     html='<div class="nfe-hist-resume-bar"><div class="txt"><b><i class="ti ti-eye"></i> Conferência pendente</b><br>Você pode consultar os itens. Para retomar e alterar o lançamento, entre com o usuário que iniciou esta nota.</div></div>'+html;
   }
-  html+=it.map(function(x,idx){
-    var nomeBanco=String(x.nomeBanco||'').trim(),nomeNF=String(x.nomeNFe||'').trim(),nome=nomeBanco||nomeNF||('Item '+(x.nItem||''));
-    var wait=!x.cadastrado,ean=x.ean||x.eanAura||'';
-    var lotesArr=Array.isArray(x.lotes)?x.lotes:[];
-    var totalLotes=lotesArr.reduce(function(a,l){return a+(Number(l.quantidade)||0);},0);
-    var qtdGrav=Number(x.qtdEstoque);if(!isFinite(qtdGrav)||qtdGrav===0)qtdGrav=totalLotes;
-    var qtdNF=(x.qCom!==undefined&&x.qCom!==null&&x.qCom!=='')?(nfeFmtQtd_(x.qCom)+' '+nfeHistEsc_(x.uCom||'')):'—';
-    var qtdAura=qtdGrav? nfeFmtQtd_(qtdGrav)+' '+nfeHistEsc_(x.unidadeAura||x.uCom||'') : (totalLotes? nfeFmtQtd_(totalLotes):'—');
-    var lotes=lotesArr.length?lotesArr.map(function(l){return '<div class="nfe-hist-lote-ro"><div><i class="ti ti-calendar" style="margin-right:6px;color:var(--tx2)"></i>'+nfeHistEsc_(l.validade||'Sem validade')+'</div><div class="qtd">'+nfeHistEsc_(l.quantidade||0)+'</div></div>';}).join(''):'<div class="nfe-hist-warning">Nenhum lote/validade registrado para este item.</div>';
-    return '<div class="nfe-item '+(x.gravado?'conferido ':'')+'" id="nfeHistItem'+idx+'">'
-      +'<div class="nfe-item-hd">'
-        +'<div class="nfe-hist-ro-status"><div class="nfe-hist-ro-status-left"><i class="ti ti-circle-check"></i> HISTÓRICO DA CONFERÊNCIA</div><span class="nfe-badge '+(wait?'wait':'ok')+'">'+(wait?'AGUARDA TELECON':'VINCULADO')+'</span></div>'
-        +'<div class="nfe-product-wrap">'
-          +nfeHistThumbHtml_(x,idx)
-          +'<div class="nfe-item-main"><div class="nfe-item-name">'+nfeHistEsc_(nome)+'</div>'
-            +(nomeBanco?'<div class="nfe-bank-tag"><i class="ti ti-database"></i> Banco AURA / Telecon</div>':(wait?'<div class="nfe-bank-tag" style="color:#B76E00"><i class="ti ti-hourglass"></i> Aguardando vínculo Telecon</div>':''))
-            +'<div class="nfe-info-list">'
-              +(nomeBanco&&nomeNF&&nomeBanco!==nomeNF?'<div class="nfe-info-line"><span class="lbl">Descrição na NF-e</span>'+nfeHistEsc_(nomeNF)+'</div>':'')
-              +'<div class="nfe-info-line"><span class="lbl">Código fornecedor</span>'+nfeHistEsc_(x.cProd||'—')+'</div>'
-              +'<div class="nfe-info-line"><span class="lbl">Recebido na NF</span><b>'+qtdNF+'</b></div>'
-              +'<div class="nfe-info-line"><span class="lbl">Quantidade gravada</span><b>'+qtdAura+'</b></div>'
-            +'</div></div>'
-        +'</div>'
-      +'</div>'
-      +'<div class="nfe-item-body">'
-        +'<div class="nfe-grid2"><div class="nfe-field"><label>EAN / código de barras</label><input type="text" value="'+nfeHistEsc_(ean||'')+'" readonly></div><div class="nfe-field"><label>Setor</label><input type="text" value="'+nfeHistEsc_(x.setor||'Outros')+'" readonly></div></div>'
-        +'<div class="nfe-hist-lotes-title"><span>Validade(s) / quantidades</span><span>'+lotesArr.length+' lote(s)</span></div>'+lotes
-        +'<div class="nfe-hist-gravacao"><i class="ti ti-device-floppy"></i> '+(x.gravado?'Gravado em Respostas ao formulário 1':'Registro disponível somente como rascunho')+'</div>'
-        +(x.podeEditar?nfeHistItemEditarHtml_(x,idx):'')
-      +'</div></div>';
-  }).join('');
+  html+=it.map(nfeHistItemCompactHtml_).join('');
   html+='<div class="nfe-hist-audit"><i class="ti ti-shield-check"></i> Histórico visível para todos os usuários do Coleta. Edições e retomadas da conferência ficam restritas ao responsável pelo lançamento.</div>';
   d.innerHTML=html;
   setTimeout(nfeHistCarregarFotosPendentes_,0);
